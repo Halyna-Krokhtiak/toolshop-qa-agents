@@ -57,6 +57,28 @@ const verdict = `${envs.map((e) => {
 const badge = (status) => `<span class="badge ${esc(status.toLowerCase().replace(/\s+/g, '-'))}">${esc(status)}</span>`;
 const bugLink = (id) => `<a href="#${esc(id)}">${esc(id)}</a>`;
 
+// Plain text from a bug report: numbered lines, "- " lines and paragraphs.
+function richText(text) {
+  const lines = text.split('\n').filter((l) => l.trim());
+  const numbered = /^\s*\d+[.)]\s+/;
+  const bullet = /^\s*[-*]\s+/;
+  const item = (marker, isChild) => {
+    let html = '';
+    while (lines.length && marker.test(lines[0])) {
+      html += `<li>${esc(lines.shift().replace(marker, ''))}${isChild ? '' : block(bullet, 'ul', true)}</li>`;
+    }
+    return html;
+  };
+  const block = (marker, tag, isChild) => (lines.length && marker.test(lines[0]) ? `<${tag}>${item(marker, isChild)}</${tag}>` : '');
+  let html = '';
+  while (lines.length) {
+    if (numbered.test(lines[0])) html += block(numbered, 'ol', false);
+    else if (bullet.test(lines[0])) html += block(bullet, 'ul', true);
+    else html += `<p>${esc(lines.shift().trim())}</p>`;
+  }
+  return html;
+}
+
 function image(file) {
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return `<p class="muted">Screenshot not found: ${esc(file)}</p>`;
@@ -121,12 +143,11 @@ function matrix() {
 function defects() {
   if (!bugs.length) return '<p>No defects were reported in this run.</p>';
   return bugs.map((b) => {
-    const steps = b.steps.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => `<li>${esc(s.replace(/^\d+[.)]\s*/, ''))}</li>`).join('');
     return `<article id="${esc(b.id)}"><h3>${esc(b.id)}: ${esc(b.title)}</h3>
       <p><span class="badge sev-${esc(b.severity.toLowerCase())}">${esc(b.severity)}</span>
       <span class="muted">${esc([...b.testCases, ...b.requirements].join(' · '))} · ${esc(b.environment)} · ${esc(b.role)} · ${esc(b.browser)} · reproduced ${esc(b.reproducibility)}</span></p>
-      <h4>Steps to reproduce</h4><ol>${steps}</ol>
-      <div class="pair"><div><h4>Expected</h4><p>${esc(b.expected)}</p></div><div><h4>Actual</h4><p>${esc(b.actual)}</p></div></div>
+      <h4>Steps to reproduce</h4>${richText(b.steps)}
+      <div class="pair"><div><h4>Expected</h4>${richText(b.expected)}</div><div><h4>Actual</h4>${richText(b.actual)}</div></div>
       <details><summary>${plural(b.evidence.length, 'screenshot')}</summary>${b.evidence.map(image).join('')}</details></article>`;
   }).join('');
 }
