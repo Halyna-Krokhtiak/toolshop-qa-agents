@@ -96,3 +96,13 @@
 **Given** a guest is on the sign-in page, has typed "abc" in the "Password *" field and the field shows three dots
 **When** the guest selects the page's eye button to the right of the field and outside it (not the reveal icon that Microsoft Edge may show inside the field)
 **Then** the field shows the text "abc" instead of the dots
+
+### REQ-AUTH-011: Only the empty field is reported when the other one is filled in
+- Priority: P2
+- Source: Observed
+- Rationale: The customer must see which single field is missing and must not be sent back to a field that is already filled in.
+
+**Given** a guest is on the sign-in page, the email field contains "qa.guest.unknown@example.com" and the password field is empty
+**When** the guest selects "Login"
+**Then** the message "Password is required" is shown under the "Password *" field
+**And** no message is shown under the "Email address *" field
