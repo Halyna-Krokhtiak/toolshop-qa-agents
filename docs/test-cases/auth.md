@@ -51,13 +51,13 @@
 - Type: Positive
 - Technique: Equivalence partitioning
 - Role: Guest
-- Preconditions: A new browser session is open. Nobody is signed in. The eye button has not been selected. "The eye button" is the page's button to the right of the password field and outside it, not the icon that Microsoft Edge shows inside the field.
+- Preconditions: A new browser session is open. Nobody is signed in. Neither the page's eye button (to the right of the "Password *" field, outside it) nor the reveal icon that Microsoft Edge may show inside the field has been selected.
 - Test data: Password "Invented-Pass-482" (17 characters: letters, hyphens and digits)
 
 | # | Action | Expected result |
 |---|--------|-----------------|
 | 1 | Open `<base URL>/auth/login` | The heading "Login" is shown and the "Password *" field is empty |
-| 2 | Type "Invented-Pass-482" in the "Password *" field and do not select the eye button (the page's button to the right of the field and outside it, not the icon that Microsoft Edge shows inside the field) | The field shows 17 dots, one for each character, and no letter, hyphen or digit of the password can be read |
+| 2 | Type "Invented-Pass-482" in the "Password *" field and look at the field. Before this check select neither the page's eye button (to the right of the field, outside it) nor the reveal icon that Microsoft Edge may show inside the field | The field shows 17 dots, one for each character, and no letter, hyphen or digit of the password can be read |
 
 ### TC-AUTH-005: Sign-in with an unknown account is rejected
 - Requirement: REQ-AUTH-005
@@ -151,3 +151,18 @@
 | 1 | Open `<base URL>/auth/login` | The heading "Login" is shown and the "Password *" field is empty |
 | 2 | Type "abc" in the "Password *" field | The field shows three dots |
 | 3 | Select the eye button (the page's button to the right of the "Password *" field and outside it, not the icon that Microsoft Edge shows inside the field) | The field shows the text "abc" instead of the dots |
+
+### TC-AUTH-011: Only the empty password is reported when the email is filled in
+- Requirement: REQ-AUTH-011
+- Priority: P2
+- Type: Negative
+- Technique: Decision table
+- Role: Guest
+- Preconditions: A new browser session is open. Nobody is signed in.
+- Test data: Email address "qa.guest.unknown@example.com", password empty
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/auth/login` | The heading "Login" is shown and the fields "Email address *" and "Password *" are empty |
+| 2 | Type "qa.guest.unknown@example.com" in the "Email address *" field | The field shows "qa.guest.unknown@example.com" |
+| 3 | Leave the "Password *" field empty and select "Login" | The message "Password is required" is shown under the "Password *" field and no message is shown under the "Email address *" field |
