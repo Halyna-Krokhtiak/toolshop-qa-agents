@@ -1,0 +1,303 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-001",
+    "requirementId": "REQ-CATALOG-001",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products with prices, and the page navigation of the list offers more than one page",
+        "actual": "The home page shows 9 products with prices ($14.15, $12.01, $48.41, $14.24, $9.17, $13.41, $12.58, $11.48, $11.14) and the page navigation offers pages 1, 2 and 3",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The price of every product on page 1 is equal to or higher than the price of the product before it",
+        "actual": "With \"Price (Low - High)\" selected the prices on page 1 go down: $125.23, $119.24, $100.79, $80.19, $73.59, $66.54, $58.48, $48.41, $46.50. Every price is lower than the one before it",
+        "status": "Fail"
+      },
+      {
+        "number": 3,
+        "expected": "LAST_PRICE_1 is noted",
+        "actual": "LAST_PRICE_1 = $46.50 (Cordless Drill 12V)",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The first price on page 2 is equal to or higher than LAST_PRICE_1",
+        "actual": "The first price on page 2 is $38.51 (Open-end Spanners (Set)), lower than $46.50",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-001_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-001_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-001_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-001_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:06:28Z",
+    "finishedAt": "2026-12-17T15:07:53Z",
+    "notes": "Same prices in both attempts. The heading above the list is \"Sorth\" instead of \"Sort\". Outside the expected results: some product names are aligned to the right and others to the left, and this changes between page loads; products above $100.00 are listed while the price slider shows 1 to 100."
+  },
+  {
+    "testCaseId": "TC-CATALOG-002",
+    "requirementId": "REQ-CATALOG-002",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the checkbox \"Hammer\" under \"By category:\" is not selected",
+        "actual": "The home page shows a list of products and the checkbox \"Hammer\" under \"By category:\" is not selected",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The checkbox \"Hammer\" is selected and the list shows at least one product",
+        "actual": "The checkbox \"Hammer\" is selected and the list shows 7 products on one page, without page navigation",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The names of all listed products are noted",
+        "actual": "Noted: Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer, Sledgehammer, Claw Hammer with Fiberglass Handle, Court Hammer",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "Every noted product has the category label \"Hammer\" under its name",
+        "actual": "All 7 product pages were opened; each shows the category label \"Hammer\" under the product name",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-002_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T15:08:16Z",
+    "finishedAt": "2026-12-17T15:10:06Z",
+    "notes": "The step 4 screenshot shows one of the 7 product pages (Claw Hammer with Shock Reduction Grip); the labels of the other 6 were read from the page. After Back the checkbox was no longer selected and was selected again each time, as the case allows. Outside the expected results: the product page shows the heading \"Reltded products\"."
+  },
+  {
+    "testCaseId": "TC-CATALOG-003",
+    "requirementId": "REQ-CATALOG-003",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100",
+        "actual": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The slider shows 1 and 20",
+        "actual": "After dragging the upper handle to the left with the mouse the slider shows \"1 - 20\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "Every product on every page has a price from $1.00 to $20.00, both included",
+        "actual": "The list still has 26 products on 3 pages and 12 of them cost more than $20.00. Page 1: Bolt Cutters $48.41. Page 2: Claw Hammer with Fiberglass Handle $20.14, Adjustable Wrench $20.33, Open-end Spanners (Set) $38.51. Page 3, all 8 products: Sheet Sander $58.48, Belt Sander $73.59, Circular Saw $80.19, Random Orbit Sander $100.79, Cordless Drill 20V $125.23, Cordless Drill 24V $66.54, Cordless Drill 18V $119.24, Cordless Drill 12V $46.50",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-003_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-003_step3_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:10:31Z",
+    "finishedAt": "2026-12-17T15:12:23Z",
+    "notes": "Same products and prices in both attempts. In both attempts the handle was released twice: first at 40, then at 20. The screenshots show page 1; the prices on pages 2 and 3 were read from the page."
+  },
+  {
+    "testCaseId": "TC-CATALOG-004",
+    "requirementId": "REQ-CATALOG-003",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100",
+        "actual": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The slider shows 1 and 20",
+        "actual": "The upper handle got the focus after 10 presses of Tab; after 80 presses of Left Arrow the slider shows \"1 - 20\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "Every product on every page has a price from $1.00 to $20.00, both included",
+        "actual": "The list still has 26 products on 3 pages and 12 of them cost more than $20.00. Page 1: Bolt Cutters $48.41. Page 2: Claw Hammer with Fiberglass Handle $20.14, Adjustable Wrench $20.33, Open-end Spanners (Set) $38.51. Page 3, all 8 products: Sheet Sander $58.48, Belt Sander $73.59, Circular Saw $80.19, Random Orbit Sander $100.79, Cordless Drill 20V $125.23, Cordless Drill 24V $66.54, Cordless Drill 18V $119.24, Cordless Drill 12V $46.50",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-004_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-004_step3_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:12:55Z",
+    "finishedAt": "2026-12-17T15:15:37Z",
+    "notes": "Same products and prices in both attempts. The screenshots show page 1; the prices on pages 2 and 3 were read from the page."
+  },
+  {
+    "testCaseId": "TC-CATALOG-005",
+    "requirementId": "REQ-CATALOG-004",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the \"Search\" field is empty",
+        "actual": "The home page shows a list of products and the field under the heading \"Search\" is empty",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The heading \"Searched for: saw\" is shown",
+        "actual": "The heading \"Searched for: saw\" is shown",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The name of every listed product contains \"saw\" in upper or lower case",
+        "actual": "The result list has one page with the products \"Wood Saw\" and \"Circular Saw\"; both names contain \"Saw\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The number in the text equals the number of listed products",
+        "actual": "The text is \"2 products found for 'saw'\" and 2 products are listed",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-005_step4.png"
+    ],
+    "startedAt": "2026-12-17T15:16:11Z",
+    "finishedAt": "2026-12-17T15:16:17Z",
+    "notes": "The search button is named \"Serch\" instead of \"Search\". Outside the expected results: the search field is empty again after the search."
+  },
+  {
+    "testCaseId": "TC-CATALOG-007",
+    "requirementId": "REQ-CATALOG-006",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Blocked",
+    "attempts": 1,
+    "blockedBy": "Other",
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and no checkbox under \"By category:\" or \"By brand:\" is selected",
+        "actual": "The home page shows a list of products and no checkbox under \"By category:\" or \"By brand:\" is selected",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "Only the checkbox \"Pliers\" is selected and the list shows products",
+        "actual": "Only the checkbox \"Pliers\" is selected and the list shows 5 products: Combination Pliers, Pliers, Long Nose Pliers, Bolt Cutters, Slip Joint Pliers",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "Both checkboxes are selected and the list shows at least one product",
+        "actual": "There is no checkbox \"ForgeFlex Tools\"; it did not appear within 30 seconds. Under \"By brand:\" there are only the checkboxes \"Brand name 1\" to \"Brand name 10\"",
+        "status": "Blocked"
+      },
+      {
+        "number": 4,
+        "expected": "The count and the names of all listed products are noted",
+        "actual": "Not carried out",
+        "status": "Not run"
+      },
+      {
+        "number": 5,
+        "expected": "Every listed product has both labels \"Pliers\" and \"ForgeFlex Tools\" under its name",
+        "actual": "Not carried out",
+        "status": "Not run"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-007_step3.png"
+    ],
+    "startedAt": "2026-12-17T15:16:57Z",
+    "finishedAt": "2026-12-17T15:17:30Z",
+    "notes": "The brand \"ForgeFlex Tools\" from the test data does not exist in this environment, and nothing on the page shows which of \"Brand name 1\" to \"Brand name 10\" would stand for it, so no other brand was used instead. The combination of a category and a brand filter was not checked."
+  },
+  {
+    "testCaseId": "TC-CATALOG-008",
+    "requirementId": "REQ-CATALOG-007",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the page navigation below the list offers more than one page",
+        "actual": "The home page shows 9 products and the page navigation below the list offers pages 1, 2 and 3",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "One path that starts with `/product/` is noted for every product on page 1",
+        "actual": "PATHS_1, 9 paths for 9 products: /product/1, /product/2, /product/3, /product/4, /product/5, /product/6, /product/7, /product/8, /product/9",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "\"2\" is highlighted in the page navigation and at least one product is shown",
+        "actual": "\"2\" is highlighted in the page navigation and 9 products are shown",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "One path that starts with `/product/` is noted for every product on page 2",
+        "actual": "PATHS_2, 9 paths for 9 products: /product/10, /product/11, /product/12, /product/13, /product/14, /product/15, /product/16, /product/17, /product/18",
+        "status": "Pass"
+      },
+      {
+        "number": 5,
+        "expected": "The path of the first product on page 1 is the same as the first path in PATHS_1",
+        "actual": "After returning to page 1 the first product is Combination Pliers with the path /product/1, the same as the first path in PATHS_1",
+        "status": "Pass"
+      },
+      {
+        "number": 6,
+        "expected": "Every path in PATHS_2 is different from all paths in PATHS_1",
+        "actual": "None of the paths /product/10 to /product/18 is among /product/1 to /product/9",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-008_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-008_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CATALOG-008_step5.png"
+    ],
+    "startedAt": "2026-12-17T15:18:11Z",
+    "finishedAt": "2026-12-17T15:18:40Z",
+    "notes": "The paths are the link addresses of the cards, read from the page without the \"#\" of this environment; they are not visible in the screenshots, which show the product names."
+  }
+]
