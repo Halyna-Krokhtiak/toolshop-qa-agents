@@ -182,3 +182,19 @@
 | 4 | Replace the quantity in the second line with 4 and press the Tab key | The "Total" of the second line equals PRICE_B × 4 |
 | 5 | Replace the quantity in the second line with 2 and press the Tab key | The "Total" of the second line equals PRICE_B × 2 |
 | 6 | Calculate TOTAL_A + PRICE_B × 2 and compare it with the cart "Total" below the lines | The cart "Total" equals TOTAL_A + PRICE_B × 2 |
+
+### TC-CART-012: Removing the last product leaves an empty cart
+- Requirement: REQ-CART-008
+- Priority: P2
+- Type: Boundary
+- Technique: State transition
+- Role: Guest
+- Preconditions: A new browser session is open. The cart is empty.
+- Test data: The first product in the list without the label "Out of stock", quantity 1
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/`, select the first card without the label "Out of stock" and select "Add to cart" once | The cart icon in the header shows the number 1 |
+| 2 | Select the cart icon in the header | The cart (path `/checkout`) shows exactly one line and the button "Proceed to checkout" |
+| 3 | Select the red button with the cross in this line | The text "The cart is empty. Nothing to display." is shown instead of the product list |
+| 4 | Look at the whole page and the header | The button "Proceed to checkout" and the cart icon in the header are no longer shown |

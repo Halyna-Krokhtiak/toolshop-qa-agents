@@ -77,3 +77,53 @@
 | 2 | Type "saw" in the "Search" field and select the button "Search" | The heading "Searched for: saw" is shown |
 | 3 | Read the name of every product on every page of the result list | The name of every listed product contains "saw" in upper or lower case |
 | 4 | Count the listed products on all pages of the result list and compare the count with the number in the text "products found for 'saw'" | The number in the text equals the number of listed products |
+
+### TC-CATALOG-006: A search without a match says that nothing was found
+- Requirement: REQ-CATALOG-005
+- Priority: P3
+- Type: Negative
+- Technique: Equivalence partitioning
+- Role: Guest
+- Preconditions: A new browser session is open. The cart is empty. No filter, search or sort order has been selected.
+- Test data: Search term "zzqxnothing"
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/` | The home page shows a list of products and the "Search" field is empty |
+| 2 | Type "zzqxnothing" in the "Search" field and select the button "Search" | The heading "Searched for: zzqxnothing" and the texts "0 products found for 'zzqxnothing'" and "There are no products found." are shown |
+| 3 | Look at the whole result list | No product card is shown |
+
+### TC-CATALOG-007: Category and brand filters together list only products that meet both
+- Requirement: REQ-CATALOG-006
+- Priority: P2
+- Type: Positive
+- Technique: Decision table
+- Role: Guest
+- Preconditions: A new browser session is open. The cart is empty. No filter, search or sort order has been selected.
+- Test data: Category "Pliers", brand "ForgeFlex Tools"
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/` | The home page shows a list of products and no checkbox under "By category:" or "By brand:" is selected |
+| 2 | Select the checkbox "Pliers" under "By category:" and wait until the list has been updated (at most 30 seconds) | Only the checkbox "Pliers" is selected and the list shows products |
+| 3 | Select the checkbox "ForgeFlex Tools" under "By brand:" and wait until the list has been updated (at most 30 seconds) | Both checkboxes are selected and the list shows at least one product |
+| 4 | Count the products on every page of the filtered list and note the count and the names | The count and the names of all listed products are noted |
+| 5 | Open the product page of every counted product by selecting its card, also when two cards have the same name, and look at the labels under the product name. Return to the list with the Back button of the browser after each product; if one of the two checkboxes is no longer selected, select it again | Every listed product has both labels "Pliers" and "ForgeFlex Tools" under its name |
+
+### TC-CATALOG-008: Page 2 shows no product from page 1
+- Requirement: REQ-CATALOG-007
+- Priority: P2
+- Type: Positive
+- Technique: State transition
+- Role: Guest
+- Preconditions: A new browser session is open. The cart is empty. No filter, search or sort order has been selected.
+- Test data: None. The paths are noted during the case. To read the path of a product, point at its card, which is a link, and read the link address that the browser shows. If no address is shown, open the product page, note the path from the address bar and return with the Back button of the browser; if the list then shows another page, select the page you were on again. The path starts with `/product/` and ends with an identifier.
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/` | The home page shows a list of products and the page navigation below the list offers more than one page |
+| 2 | Note the product page path of every product on page 1 as PATHS_1, in the order of the list | One path that starts with `/product/` is noted for every product on page 1 |
+| 3 | Select "2" in the page navigation below the list and wait until the list has been updated (at most 30 seconds) | "2" is highlighted in the page navigation and at least one product is shown |
+| 4 | Note the product page path of every product on page 2 as PATHS_2 | One path that starts with `/product/` is noted for every product on page 2 |
+| 5 | Select "1" in the page navigation, wait until the list has been updated (at most 30 seconds) and compare the path of the first product with the first path in PATHS_1. If it is different, the data was reset during the case: discard all noted paths and repeat the case once from step 1 in a new browser session. If the first path is different again in the repeat, stop, record the case as Blocked and give the reason in the notes | The path of the first product on page 1 is the same as the first path in PATHS_1 |
+| 6 | Compare every path in PATHS_2 with all paths in PATHS_1 | Every path in PATHS_2 is different from all paths in PATHS_1 |

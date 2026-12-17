@@ -107,3 +107,21 @@
 | 5 | Choose the country "Austria", enter the postal code "1010" and the house number "42", press the Tab key and wait until the form has filled in the street, the city and the state (at most 30 seconds) | All fields are filled in and the button "Proceed to checkout" is enabled |
 | 6 | Select "Proceed to checkout" | The step "Payment" is shown |
 | 7 | Look for an amount on the whole step "Payment" and compare it with CART_TOTAL. Do not select "Check payment" or "Confirm" | The step "Payment" displays an amount equal to CART_TOTAL |
+
+### TC-CHECKOUT-007: An empty guest form reports every field and does not continue
+- Requirement: REQ-CHECKOUT-007
+- Priority: P2
+- Type: Negative
+- Technique: Decision table
+- Role: Guest
+- Preconditions: A new browser session is open. The cart is empty. Nobody is signed in.
+- Test data: The first product in the list without the label "Out of stock", quantity 1. Email, first name and last name empty
+
+| # | Action | Expected result |
+|---|--------|-----------------|
+| 1 | Open `<base URL>/`, select the first card without the label "Out of stock" and select "Add to cart" once | The cart icon in the header shows the number 1 |
+| 2 | Select the cart icon in the header, select "Proceed to checkout" in the cart and open the tab "Continue as Guest" | The form "Continue as Guest" is shown and the fields "Email address *", "First name *" and "Last name *" are empty |
+| 3 | Leave all three fields empty, select the button "Continue as Guest" and look under the "Email address *" field | The message "Email is required" is shown under the "Email address *" field |
+| 4 | Look under the "First name *" field | The message "First name is required" is shown under the "First name *" field |
+| 5 | Look under the "Last name *" field | The message "Last name is required" is shown under the "Last name *" field |
+| 6 | Look at the whole checkout step | The form "Continue as Guest" is still shown and the text "Continuing as guest:" is not shown |
