@@ -64,6 +64,7 @@ Entry in `docs/open-questions.md`:
 - Then must be checkable by eye: exact text, URL, number or element state. Quote interface text exactly.
 - Do not use words such as "correctly", "properly", "fast", "quickly", "appropriate", "user-friendly", "as expected" in When, Then or And.
 - No CSS selectors or implementation details.
+- Microsoft Edge adds its own controls, such as a reveal icon inside password fields. Describe the control of the page so that it cannot be confused with them.
 - Cover positive, negative and boundary behaviour.
 - Products, prices and stock change. Refer to "the price shown on the product page", not to a number.
 - **Do not legalise bugs.** If the site contradicts common sense, write the requirement as it should be, set `Source: Expected standard` and add an open question.

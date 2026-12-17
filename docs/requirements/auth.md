@@ -35,7 +35,7 @@
 - Source: Observed
 - Rationale: People near the screen must not be able to read the password.
 
-**Given** a guest is on the sign-in page and has not selected the eye button next to the password field
+**Given** a guest is on the sign-in page and has selected neither the page's eye button (to the right of the "Password *" field, outside it) nor the reveal icon that Microsoft Edge may show inside the field
 **When** the guest types the invented password "Invented-Pass-482" in the "Password *" field
 **Then** the field shows one dot for each character and none of the typed characters can be read
 
@@ -94,5 +94,5 @@
 - Rationale: The customer can check the password for typing mistakes. Without the button the customer can still type the password again, so the effect is a minor inconvenience.
 
 **Given** a guest is on the sign-in page, has typed "abc" in the "Password *" field and the field shows three dots
-**When** the guest selects the eye button next to the field
+**When** the guest selects the page's eye button to the right of the field and outside it (not the reveal icon that Microsoft Edge may show inside the field)
 **Then** the field shows the text "abc" instead of the dots
