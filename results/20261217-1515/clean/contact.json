@@ -1,0 +1,72 @@
+[
+  {
+    "testCaseId": "TC-CONTACT-001",
+    "requirementId": "REQ-CONTACT-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown with the field \"Message *\" and the button \"Send\"", "actual": "The form \"Contact\" is shown with the field \"Message *\" and the button \"Send\"", "status": "Pass" },
+      { "number": 2, "expected": "The fields show the entered values and the subject is \"Warranty\"", "actual": "The fields show \"Quinn\", \"Tester\" and \"quinn.tester@example.com\"; the subject is \"Warranty\"", "status": "Pass" },
+      { "number": 3, "expected": "The field shows exactly this text", "actual": "The field \"Message *\" shows \"QA training message, please ignore it. Thank you!!\"", "status": "Pass" },
+      { "number": 4, "expected": "The text \"Thanks for your message! We will contact you shortly.\" is shown instead of the form", "actual": "The text \"Thanks for your message! We will contact you shortly.\" is shown under the heading \"Contact\"; the form is no longer shown", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CONTACT-001_step1.png",
+      "evidence/20261217-1515_clean_TC-CONTACT-001_step3.png",
+      "evidence/20261217-1515_clean_TC-CONTACT-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:53:06Z",
+    "finishedAt": "2026-12-17T14:53:19Z",
+    "notes": "One message was sent. The screenshot of step 3 also shows the values of step 2. Outside the expected results: the hint under \"Attachment\" says \"files must be 0kb\"."
+  },
+  {
+    "testCaseId": "TC-CONTACT-002",
+    "requirementId": "REQ-CONTACT-002",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown with the field \"Message *\" and the button \"Send\"", "actual": "The form \"Contact\" is shown with the field \"Message *\" and the button \"Send\"", "status": "Pass" },
+      { "number": 2, "expected": "The fields show the entered values and the subject is \"Warranty\"", "actual": "The fields show \"Quinn\", \"Tester\" and \"quinn.tester@example.com\"; the subject is \"Warranty\"", "status": "Pass" },
+      { "number": 3, "expected": "The field shows exactly this text", "actual": "The field \"Message *\" shows \"1234567890123456789012345678901234567890123456789\"", "status": "Pass" },
+      { "number": 4, "expected": "The text \"Message must be minimal 50 characters\" is shown under the \"Message *\" field and the form is still shown", "actual": "The text \"Message must be minimal 50 characters\" is shown under the field \"Message *\"; the form is still shown with the entered values", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CONTACT-002_step3.png",
+      "evidence/20261217-1515_clean_TC-CONTACT-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:53:42Z",
+    "finishedAt": "2026-12-17T14:53:46Z",
+    "notes": "The full-page screenshot of step 3 also shows the form of step 1 and the values of step 2."
+  },
+  {
+    "testCaseId": "TC-CONTACT-003",
+    "requirementId": "REQ-CONTACT-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown, no field is filled in and no subject is selected", "actual": "The form \"Contact\" is shown; the name, email and message fields are empty (only the hints \"Your first name *\", \"Your last name *\" and \"Your email *\" are visible) and the subject list shows \"Select a subject *\"", "status": "Pass" },
+      { "number": 2, "expected": "The message \"First name is required\" is shown under the field \"First name\"", "actual": "The message \"First name is required\" is shown under the field \"First name\"", "status": "Pass" },
+      { "number": 3, "expected": "The message \"Last name is required\" is shown under the field \"Last name\"", "actual": "The message \"Last name is required\" is shown under the field \"Last name\"", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Email is required\" is shown under the field \"Email address\"", "actual": "The message \"Email is required\" is shown under the field \"Email address\"", "status": "Pass" },
+      { "number": 5, "expected": "The message \"Subject is required\" is shown under the field \"Subject\"", "actual": "The message \"Subject is required\" is shown under the field \"Subject\"", "status": "Pass" },
+      { "number": 6, "expected": "The message \"Message is required\" is shown under the field \"Message *\"", "actual": "The message \"Message is required\" is shown under the field \"Message *\"", "status": "Pass" },
+      { "number": 7, "expected": "The form is still shown and the text \"Thanks for your message! We will contact you shortly.\" is not shown", "actual": "The form with all its fields and the button \"Send\" is still shown; the text \"Thanks for your message! We will contact you shortly.\" is not on the page", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CONTACT-003_step1.png",
+      "evidence/20261217-1515_clean_TC-CONTACT-003_step7.png"
+    ],
+    "startedAt": "2026-12-17T14:54:04Z",
+    "finishedAt": "2026-12-17T14:54:09Z",
+    "notes": "The full-page screenshot of step 7 also shows the five messages of steps 2 to 6."
+  }
+]

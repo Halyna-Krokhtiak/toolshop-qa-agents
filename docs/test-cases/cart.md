@@ -163,7 +163,7 @@
 | 2 | Return to the home page with the Back button of the browser, select the second card without the label "Out of stock" and select "Add to cart" once | The message "Product added to shopping cart." is shown |
 | 3 | Select the cart icon in the header, replace the quantity in the first line with 3 and press the Tab key | The cart (path `/checkout`) shows two lines with different products and the message "Product quantity updated." is shown |
 | 4 | Note the name and quantity of both lines and the cart "Total" below the lines | Both names, both quantities and the cart "Total" are noted |
-| 5 | Reload the page with the F5 key | The cart shows the same two names, the same quantities and the same cart "Total" as noted in step 4 |
+| 5 | Reload the cart without the F5 key: in the same tab open the blank page `about:blank`, then open `<base URL>/checkout` again, so that the page is loaded completely anew | The cart shows the same two names, the same quantities and the same cart "Total" as noted in step 4 |
 
 ### TC-CART-011: Lowering a quantity reduces the line total and the cart total
 - Requirement: REQ-CART-003

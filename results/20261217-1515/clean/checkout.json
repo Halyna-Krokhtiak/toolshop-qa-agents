@@ -1,0 +1,200 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "requirementId": "REQ-CHECKOUT-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"", "actual": "The checkout step 2 \"Sign in\" is shown with the tabs \"Sign in\" and \"Continue as Guest\"", "status": "Pass" },
+      { "number": 3, "expected": "The three fields show the entered values", "actual": "The fields show \"quinn.tester@example.com\", \"Quinn\" and \"Tester\"", "status": "Pass" },
+      { "number": 4, "expected": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown and the button \"Proceed to checkout\" is shown below it", "actual": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown with the button \"Proceed to checkout\" below it", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-001_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-001_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-001_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:40:23Z",
+    "finishedAt": "2026-12-17T14:40:48Z",
+    "notes": ""
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-002",
+    "requirementId": "REQ-CHECKOUT-002",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"", "actual": "The checkout step 2 \"Sign in\" is shown with the tabs \"Sign in\" and \"Continue as Guest\"", "status": "Pass" },
+      { "number": 3, "expected": "The three fields show the entered values", "actual": "The fields show \"quinn.example.com\", \"Quinn\" and \"Tester\"", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Email format is invalid\" is shown under the \"Email address *\" field and the form \"Continue as Guest\" is still shown", "actual": "The message \"Email format is invalid\" is shown under the field \"Email address *\" and the form \"Continue as Guest\" is still shown with the entered values", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-002_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-002_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-002_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:41:12Z",
+    "finishedAt": "2026-12-17T14:41:21Z",
+    "notes": ""
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-003",
+    "requirementId": "REQ-CHECKOUT-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "The form \"Continue as Guest\" is shown with the fields \"Email address *\", \"First name *\" and \"Last name *\"", "status": "Pass" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "The step 3 \"Billing Address\" is shown with the address form", "status": "Pass" },
+      { "number": 4, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Country \"Austria\", postal code \"1010\", house number \"42\", street \"Marvin-Krenn-Gasse\", city \"Mittersill\", state \"Vorarlberg\"; the button \"Proceed to checkout\" is enabled", "status": "Pass" },
+      { "number": 5, "expected": "The field \"City\" is empty and the button \"Proceed to checkout\" is disabled", "actual": "The field \"City\" is empty and the button \"Proceed to checkout\" is disabled", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-003_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-003_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-003_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-003_step4.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-003_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:41:51Z",
+    "finishedAt": "2026-12-17T14:42:40Z",
+    "notes": "The first screenshot of step 4 was taken while \"Looking up your address...\" was still shown and was replaced after the fields had been filled in. Outside the expected results: the form filled in the city \"Mittersill\" and the state \"Vorarlberg\" for the Austrian postal code 1010."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-004",
+    "requirementId": "REQ-CHECKOUT-004",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "The form \"Continue as Guest\" is shown with the fields \"Email address *\", \"First name *\" and \"Last name *\"", "status": "Pass" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "The step 3 \"Billing Address\" is shown with the address form", "status": "Pass" },
+      { "number": 4, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Country \"Austria\", postal code \"1010\", house number \"42\", street \"Marvin-Krenn-Gasse\", city \"Mittersill\", state \"Vorarlberg\"; the button \"Proceed to checkout\" is enabled", "status": "Pass" },
+      { "number": 5, "expected": "The step \"Payment\" is shown", "actual": "The step 4 \"Payment\" is shown with the list \"Choose your payment method\"", "status": "Pass" },
+      { "number": 6, "expected": "The button \"Confirm\" can be selected", "actual": "With \"Cash on Delivery\" the text \"Payment was successful\" and the enabled button \"Confirm\" are shown after \"Check payment\"", "status": "Pass" },
+      { "number": 7, "expected": "A text that starts with \"Thanks for your order! Your invoice number is INV-\" and ends with a number is shown", "actual": "The text \"Thanks for your order! Your invoice number is INV-2026000015.\" is shown", "status": "Pass" },
+      { "number": 8, "expected": "The cart icon is no longer shown in the header", "actual": "The header shows only Home, Categories, Contact, Sign in and EN; the cart icon is not shown", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step4.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step5.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step6.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-004_step8.png"
+    ],
+    "startedAt": "2026-12-17T14:43:17Z",
+    "finishedAt": "2026-12-17T14:44:02Z",
+    "notes": "One order was submitted. The screenshot of step 8 also shows the text of step 7. The text ends with a full stop after the invoice number; the expected \"ends with a number\" was read as the invoice number."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-005",
+    "requirementId": "REQ-CHECKOUT-005",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "The form \"Continue as Guest\" is shown with the fields \"Email address *\", \"First name *\" and \"Last name *\"", "status": "Pass" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "The step 3 \"Billing Address\" is shown with the address form", "status": "Pass" },
+      { "number": 4, "expected": "All fields are filled in", "actual": "Country \"Austria\", postal code \"1010\", house number \"42\", street \"Marvin-Krenn-Gasse\", city \"Mittersill\", state \"Vorarlberg\"", "status": "Pass" },
+      { "number": 5, "expected": "The field \"City\" shows \"Wien\", the street and the state are still filled in and the button \"Proceed to checkout\" is enabled", "actual": "The field \"City\" shows \"Wien\", the street \"Marvin-Krenn-Gasse\" and the state \"Vorarlberg\" are still filled in and the button \"Proceed to checkout\" is enabled", "status": "Pass" },
+      { "number": 6, "expected": "The step \"Payment\" is shown", "actual": "The step 4 \"Payment\" is shown with the list \"Choose your payment method\"", "status": "Pass" },
+      { "number": 7, "expected": "The button \"Confirm\" can be selected", "actual": "With \"Cash on Delivery\" the text \"Payment was successful\" and the enabled button \"Confirm\" are shown after \"Check payment\"", "status": "Pass" },
+      { "number": 8, "expected": "Either a text that starts with \"Thanks for your order!\" or an error message that names the address as the problem is shown", "actual": "Within 30 seconds after \"Confirm\" neither a confirmation nor an error message is shown; the step \"Payment\" stays unchanged with \"Payment was successful\" and the button \"Confirm\", and the cart icon still shows 1", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step4.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step5.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step6.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step7.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step8.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step1_attempt2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step5_attempt2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-005_step8_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T14:44:48Z",
+    "finishedAt": "2026-12-17T14:47:41Z",
+    "notes": "Same result in both attempts. \"Confirm\" was selected once per attempt. In the second attempt the page was also read about 1, 2, 3 and 4 seconds after \"Confirm\"; no short message appeared. In both attempts the request to create the order was answered with status 422. The answer was opened in the first attempt and says: \"The billing_country does not match the entered address. The city does not belong to the selected country.\" This text is not shown on the page."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006",
+    "requirementId": "REQ-CHECKOUT-006",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 2", "actual": "After adding \"Combination Pliers\" with quantity 2 the cart icon in the header shows 2", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2, and CART_TOTAL is noted", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 2, \"Price\" $14.15; CART_TOTAL = $28.30", "status": "Pass" },
+      { "number": 3, "expected": "The form \"Continue as Guest\" is shown", "actual": "The form \"Continue as Guest\" is shown with the fields \"Email address *\", \"First name *\" and \"Last name *\"", "status": "Pass" },
+      { "number": 4, "expected": "The step \"Billing Address\" is shown", "actual": "The step 3 \"Billing Address\" is shown with the address form", "status": "Pass" },
+      { "number": 5, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Country \"Austria\", postal code \"1010\", house number \"42\", street \"Marvin-Krenn-Gasse\", city \"Mittersill\", state \"Vorarlberg\"; the button \"Proceed to checkout\" is enabled", "status": "Pass" },
+      { "number": 6, "expected": "The step \"Payment\" is shown", "actual": "The step 4 \"Payment\" is shown", "status": "Pass" },
+      { "number": 7, "expected": "The step \"Payment\" displays an amount equal to CART_TOTAL", "actual": "No amount is shown on the step \"Payment\" within 30 seconds; it shows only the heading \"Payment\", the list \"Choose your payment method\" and the disabled button \"Check payment\"", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step3.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step4.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step5.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step7.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step1_attempt2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step2_attempt2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step5_attempt2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-006_step7_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T14:48:27Z",
+    "finishedAt": "2026-12-17T14:50:54Z",
+    "notes": "Same result in both attempts. The full-page screenshots of step 7 also show step 6. No payment method was chosen, because the case does not ask for it. The browser tool found the line price $28.30 of the cart step in the page as a hidden element; it is not visible to the user. No order was submitted."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-007",
+    "requirementId": "REQ-CHECKOUT-007",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown and the fields \"Email address *\", \"First name *\" and \"Last name *\" are empty", "actual": "The form \"Continue as Guest\" is shown; the fields \"Email address *\", \"First name *\" and \"Last name *\" are empty and show only the hints \"Your email\", \"Your first name\" and \"Your last name\"", "status": "Pass" },
+      { "number": 3, "expected": "The message \"Email is required\" is shown under the \"Email address *\" field", "actual": "The message \"Email is required\" is shown under the field \"Email address *\"", "status": "Pass" },
+      { "number": 4, "expected": "The message \"First name is required\" is shown under the \"First name *\" field", "actual": "The message \"First name is required\" is shown under the field \"First name *\"", "status": "Pass" },
+      { "number": 5, "expected": "The message \"Last name is required\" is shown under the \"Last name *\" field", "actual": "The message \"Last name is required\" is shown under the field \"Last name *\"", "status": "Pass" },
+      { "number": 6, "expected": "The form \"Continue as Guest\" is still shown and the text \"Continuing as guest:\" is not shown", "actual": "The form \"Continue as Guest\" with its three fields and the button is still shown; the text \"Continuing as guest:\" is not on the page", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CHECKOUT-007_step1.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-007_step2.png",
+      "evidence/20261217-1515_clean_TC-CHECKOUT-007_step6.png"
+    ],
+    "startedAt": "2026-12-17T14:51:53Z",
+    "finishedAt": "2026-12-17T14:52:04Z",
+    "notes": "The full-page screenshot of step 6 also shows the three messages of steps 3 to 5."
+  }
+]

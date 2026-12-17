@@ -1,0 +1,294 @@
+[
+  {
+    "testCaseId": "TC-CART-001",
+    "requirementId": "REQ-CART-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page opens and the quantity field shows 1", "actual": "The product page \"Combination Pliers\" opens and the quantity field shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The quantity field shows 2", "actual": "The quantity field shows 2", "status": "Pass" },
+      { "number": 3, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "The message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 4, "expected": "The cart icon shows the number 2", "actual": "The cart icon in the header shows 2", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-001_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-001_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:26:10Z",
+    "finishedAt": "2026-12-17T14:26:22Z",
+    "notes": "The screenshot of step 4 also shows the message of step 3."
+  },
+  {
+    "testCaseId": "TC-CART-002",
+    "requirementId": "REQ-CART-002",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page opens", "actual": "The product page \"Combination Pliers\" opens", "status": "Pass" },
+      { "number": 2, "expected": "NAME_A and PRICE_A are noted", "actual": "NAME_A = \"Combination Pliers\", PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The cart icon in the header shows the number 2", "actual": "The cart icon in the header shows 2", "status": "Pass" },
+      { "number": 4, "expected": "The cart (path `/checkout`) shows exactly one line, with the name NAME_A, quantity 2 and PRICE_A in the column \"Price\"", "actual": "The cart at /checkout shows one line: \"Combination Pliers\", quantity 2, \"Price\" $14.15", "status": "Pass" },
+      { "number": 5, "expected": "The line \"Total\" equals PRICE_A × 2", "actual": "$14.15 × 2 = $28.30; the line \"Total\" is $28.30", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-002_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-002_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-002_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:26:46Z",
+    "finishedAt": "2026-12-17T14:26:54Z",
+    "notes": "The screenshot of step 5 also shows the cart line of step 4."
+  },
+  {
+    "testCaseId": "TC-CART-003",
+    "requirementId": "REQ-CART-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows \"Combination Pliers\" (quantity 1) and \"Pliers\" (quantity 1); PRICE_A = $14.15, TOTAL_B = $12.01", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product quantity updated.\" is shown and the \"Total\" of the first line equals PRICE_A × 5", "actual": "The message \"Product quantity updated.\" is shown; $14.15 × 5 = $70.75 and the \"Total\" of the first line is $70.75", "status": "Pass" },
+      { "number": 5, "expected": "The cart \"Total\" equals PRICE_A × 5 + TOTAL_B", "actual": "$70.75 + $12.01 = $82.76; the cart \"Total\" is $82.76", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-003_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-003_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-003_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-003_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:27:23Z",
+    "finishedAt": "2026-12-17T14:27:51Z",
+    "notes": "Directly after the Tab key the line \"Total\" already showed $70.75 while the cart \"Total\" still showed the old $26.16; it changed to $82.76 within about 6 seconds without any action. The first screenshot of step 5 showed this moment and was replaced by one with the final values. The message of step 4 was read from the page and is not on a screenshot."
+  },
+  {
+    "testCaseId": "TC-CART-004",
+    "requirementId": "REQ-CART-004",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page is shown and the quantity field shows 2", "actual": "The product page \"Combination Pliers\" is shown and the quantity field shows 2", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 2; PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The quantity field shows 1", "actual": "The quantity field shows 1", "status": "Pass" },
+      { "number": 4, "expected": "The line \"Total\" and the cart \"Total\" both equal PRICE_A", "actual": "The line \"Total\" is $14.15 and the cart \"Total\" is $14.15", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-004_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-004_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-004_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:28:20Z",
+    "finishedAt": "2026-12-17T14:28:30Z",
+    "notes": "The screenshot of step 4 also shows the quantity of step 3. The message \"Product quantity updated.\" was shown after the change to -3."
+  },
+  {
+    "testCaseId": "TC-CART-005",
+    "requirementId": "REQ-CART-004",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page is shown and the quantity field shows 2", "actual": "The product page \"Combination Pliers\" is shown and the quantity field shows 2", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 2; PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The quantity field shows 1", "actual": "The quantity field shows 1", "status": "Pass" },
+      { "number": 4, "expected": "The line \"Total\" and the cart \"Total\" both equal PRICE_A", "actual": "The line \"Total\" is $14.15 and the cart \"Total\" is $14.15", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-005_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-005_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-005_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:29:07Z",
+    "finishedAt": "2026-12-17T14:29:19Z",
+    "notes": "The screenshot of step 4 also shows the quantity of step 3. It was taken twice; the first one was made while the totals were still being updated and was replaced."
+  },
+  {
+    "testCaseId": "TC-CART-006",
+    "requirementId": "REQ-CART-005",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 1", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 1; PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "actual": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "status": "Pass" },
+      { "number": 4, "expected": "The line \"Total\" equals PRICE_A × 99", "actual": "$14.15 × 99 = $1,400.85; the line \"Total\" is $1,400.85", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-006_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-006_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-006_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-006_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:29:58Z",
+    "finishedAt": "2026-12-17T14:30:08Z",
+    "notes": "The screenshot of step 3 was taken while the message was appearing, so the message is faint and the cart \"Total\" still shows the old $14.15; the screenshot of step 4 shows the final values."
+  },
+  {
+    "testCaseId": "TC-CART-007",
+    "requirementId": "REQ-CART-005",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 1", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 1; PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "actual": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "status": "Pass" },
+      { "number": 4, "expected": "The line \"Total\" equals PRICE_A × 99", "actual": "$14.15 × 99 = $1,400.85; the line \"Total\" is $1,400.85", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-007_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-007_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-007_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-007_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:30:51Z",
+    "finishedAt": "2026-12-17T14:31:01Z",
+    "notes": "The screenshot of step 3 was taken while the message was appearing, so the cart \"Total\" still shows the old $14.15; the screenshot of step 4 shows the final values."
+  },
+  {
+    "testCaseId": "TC-CART-008",
+    "requirementId": "REQ-CART-003, REQ-CART-005",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows \"Combination Pliers\" (quantity 1) and \"Pliers\" (quantity 1); PRICE_A = $14.15, TOTAL_B = $12.01", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product quantity updated.\" is shown and the quantity field shows 99", "actual": "The message \"Product quantity updated.\" is shown and the quantity field shows 99", "status": "Pass" },
+      { "number": 5, "expected": "The \"Total\" of the first line equals PRICE_A × 99 and the cart \"Total\" equals PRICE_A × 99 + TOTAL_B", "actual": "$14.15 × 99 = $1,400.85 and the \"Total\" of the first line is $1,400.85; $1,400.85 + $12.01 = $1,412.86 and the cart \"Total\" is $1,412.86", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-008_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-008_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-008_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-008_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:31:53Z",
+    "finishedAt": "2026-12-17T14:32:10Z",
+    "notes": "The screenshot of step 5 also shows the message and the quantity of step 4."
+  },
+  {
+    "testCaseId": "TC-CART-009",
+    "requirementId": "REQ-CART-006",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 2", "actual": "After adding \"Combination Pliers\" with quantity 2 the cart icon in the header shows 2", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products", "actual": "The cart at /checkout shows \"Combination Pliers\" (quantity 2) and \"Pliers\" (quantity 1); NAME_A = \"Combination Pliers\", TOTAL_A = $28.30", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product deleted.\" is shown and the cart lists only NAME_A", "actual": "The message \"Product deleted.\" is shown and the cart lists only \"Combination Pliers\"", "status": "Pass" },
+      { "number": 5, "expected": "The cart \"Total\" equals the \"Total\" of the remaining line, which is still TOTAL_A", "actual": "The cart \"Total\" is $28.30 and the \"Total\" of the remaining line is $28.30, the same as TOTAL_A", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-009_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-009_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-009_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-009_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:33:09Z",
+    "finishedAt": "2026-12-17T14:33:25Z",
+    "notes": "The screenshot of step 5 also shows the message (fading out) and the single remaining line of step 4."
+  },
+  {
+    "testCaseId": "TC-CART-010",
+    "requirementId": "REQ-CART-007",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and the message \"Product quantity updated.\" is shown", "actual": "The cart at /checkout shows the lines \"Combination Pliers\" and \"Pliers\"; the message \"Product quantity updated.\" is shown", "status": "Pass" },
+      { "number": 4, "expected": "Both names, both quantities and the cart \"Total\" are noted", "actual": "\"Combination Pliers\" quantity 3, \"Pliers\" quantity 1, cart \"Total\" $54.46", "status": "Pass" },
+      { "number": 5, "expected": "The cart shows the same two names, the same quantities and the same cart \"Total\" as noted in step 4", "actual": "After about:blank and opening /checkout again the cart shows \"Combination Pliers\" quantity 3, \"Pliers\" quantity 1 and the cart \"Total\" $54.46", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-010_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-010_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-010_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-010_step4.png",
+      "evidence/20261217-1515_clean_TC-CART-010_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:54:40Z",
+    "finishedAt": "2026-12-17T14:55:05Z",
+    "notes": "This result and its screenshots replace an earlier execution of the same run (2026-12-17T14:34:28Z to 14:35:06Z, also Pass). Reason: in that execution F5 did not reload the page and /checkout was opened by address instead, which the step did not allow; step 5 was then clarified by its author and the case was executed again from a clean session. The screenshot of step 3 was taken too early: the message is not visible on it yet and the cart \"Total\" still shows the old $26.16. The screenshot of step 4 shows the message of step 3 and the final values."
+  },
+  {
+    "testCaseId": "TC-CART-011",
+    "requirementId": "REQ-CART-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the message \"Product added to shopping cart.\" is shown", "status": "Pass" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows \"Combination Pliers\" (quantity 1) and \"Pliers\" (quantity 1); TOTAL_A = $14.15, PRICE_B = $12.01", "status": "Pass" },
+      { "number": 4, "expected": "The \"Total\" of the second line equals PRICE_B × 4", "actual": "$12.01 × 4 = $48.04; the \"Total\" of the second line is $48.04", "status": "Pass" },
+      { "number": 5, "expected": "The \"Total\" of the second line equals PRICE_B × 2", "actual": "$12.01 × 2 = $24.02; the \"Total\" of the second line is $24.02", "status": "Pass" },
+      { "number": 6, "expected": "The cart \"Total\" equals TOTAL_A + PRICE_B × 2", "actual": "$14.15 + $24.02 = $38.17; the cart \"Total\" is $38.17", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-011_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-011_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-011_step3.png",
+      "evidence/20261217-1515_clean_TC-CART-011_step4.png",
+      "evidence/20261217-1515_clean_TC-CART-011_step6.png"
+    ],
+    "startedAt": "2026-12-17T14:36:16Z",
+    "finishedAt": "2026-12-17T14:36:49Z",
+    "notes": "Directly after the change to 2 the line \"Total\" already showed $24.02 while the cart \"Total\" still showed the old $62.19; at the next reading, within 8 seconds and without any action, it was $38.17. The screenshot of step 6 was taken again after that and also shows the line \"Total\" of step 5."
+  },
+  {
+    "testCaseId": "TC-CART-012",
+    "requirementId": "REQ-CART-008",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon in the header shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows exactly one line and the button \"Proceed to checkout\"", "actual": "The cart at /checkout shows one line, \"Combination Pliers\" (quantity 1, $14.15), and the button \"Proceed to checkout\"", "status": "Pass" },
+      { "number": 3, "expected": "The text \"The cart is empty. Nothing to display.\" is shown instead of the product list", "actual": "The text \"The cart is empty. Nothing to display.\" is shown and the product list is gone", "status": "Pass" },
+      { "number": 4, "expected": "The button \"Proceed to checkout\" and the cart icon in the header are no longer shown", "actual": "There is no button \"Proceed to checkout\" on the page; the header shows only Home, Categories, Contact, Sign in and EN, without the cart icon", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CART-012_step1.png",
+      "evidence/20261217-1515_clean_TC-CART-012_step2.png",
+      "evidence/20261217-1515_clean_TC-CART-012_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:38:02Z",
+    "finishedAt": "2026-12-17T14:38:13Z",
+    "notes": "The full-page screenshot of step 4 also shows the text of step 3. This case was started before the result of TC-CART-011 was saved, because that write was refused by the file tool; both results were saved together afterwards. The sessions were separate."
+  }
+]
