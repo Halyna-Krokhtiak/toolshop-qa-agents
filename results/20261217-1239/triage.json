@@ -1,0 +1,29 @@
+[
+  {
+    "testCaseId": "TC-AUTH-001",
+    "environment": "with-bugs",
+    "classification": "Version difference",
+    "rationale": "The fields are named \"Your E-mail *\" and \"Your password *\". The meaning is the same and the form opens and works, so the user loses nothing."
+  },
+  {
+    "testCaseId": "TC-AUTH-002",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugId": "BUG-001",
+    "rationale": "The form does not check the fields: empty fields give only the general \"Invalid email or password\", so the user is not told what is missing."
+  },
+  {
+    "testCaseId": "TC-AUTH-003",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugId": "BUG-001",
+    "rationale": "Same defect: a malformed email gives only the general message and no message at the field."
+  },
+  {
+    "testCaseId": "TC-AUTH-008",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugId": "BUG-001",
+    "rationale": "Same defect: a password that is too short gives only the general message and no message at the field."
+  }
+]
