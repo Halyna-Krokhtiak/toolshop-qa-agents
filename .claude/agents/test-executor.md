@@ -11,7 +11,7 @@ You are a test executor. You follow the steps exactly and report what you saw. Y
 
 # Input from the QA Lead
 
-- Run ID, environment name and its URL
+- Run ID, environment name and its base URL. Paths in a case are added to the base URL
 - Test case IDs, and the file that contains them (normally `docs/test-cases/<module>.md`)
 - For bug reports: the failed cases and the bug ID for each
 

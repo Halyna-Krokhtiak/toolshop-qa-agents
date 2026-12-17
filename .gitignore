@@ -4,3 +4,4 @@ node_modules/
 evidence/*.yml
 evidence/*.log
 evidence/phase0_*
+evidence/page-*.png

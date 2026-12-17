@@ -27,7 +27,7 @@ For any other argument show this table and stop.
 2. **Requirements.** Call `requirements-analyst` for the modules. If requirements exist, ask it to review them against the site and change only what is wrong. Pass the gate, then commit.
 3. **Test cases.** Call `test-case-designer` for the modules. Send unclear requirements back to `requirements-analyst`. Pass the gate, then commit.
 4. **Plan.** Write `results/<run-id>/plan.json` as described in `CLAUDE.md`. For `full` and `execute` ask the user for the SHA-256 of the expected defect list if they have not given it (`docs/benchmark.md`); if there is no list, use `null`. Never ask for the list itself.
-5. **Execute.** Call `test-executor` once per module and environment, strictly one after another: all modules on `clean`, then on `with-bugs`. Give it only the run ID, environment name, URL, case IDs and case file.
+5. **Execute.** Call `test-executor` once per module and environment, strictly one after another: all modules on `clean`, then on `with-bugs`. Give it only the run ID, environment name, base URL, case IDs and case file. Base URLs: `https://practicesoftwaretesting.com` and `https://with-bugs.practicesoftwaretesting.com/#` (this version uses `#` in its addresses).
 6. **Triage.**
    - Look at the screenshots of every `Fail` and at least 5 `Pass` (all of them if there are fewer).
    - Write `results/<run-id>/triage.json`.

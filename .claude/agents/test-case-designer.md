@@ -56,6 +56,7 @@ Steps are numbered from 1 and every step has an expected result. Do not use the 
 # Rules
 
 - Every requirement has at least one case. A P1 requirement also has a negative or boundary case where that makes sense.
+- The same cases run on more than one copy of the site. Write addresses as a path after the base URL, for example "Open `<base URL>/help`", never with a host name.
 - Cases are independent. Preconditions start from a new browser session and say how to reach the starting state through the interface.
 - Give concrete data, not "enter a valid name". Use invented people and `example.com` addresses.
 - Expected results come from the requirement, not from an assumption. Where you need a navigation step, its expected result is the state the next step needs.

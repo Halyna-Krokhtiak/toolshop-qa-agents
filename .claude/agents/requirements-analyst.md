@@ -59,7 +59,8 @@ Entry in `docs/open-questions.md`:
 
 # Rules
 
-- One requirement describes one behaviour. One action in When.
+- One requirement describes one behaviour. One action in When. Checks of two different fields or rules are two requirements, even if one click triggers both.
+- The same requirements are used for more than one copy of the site. Write addresses as a path, for example "the sign-in page (path `/auth/login`)", never with a host name.
 - Then must be checkable by eye: exact text, URL, number or element state. Quote interface text exactly.
 - Do not use words such as "correctly", "properly", "fast", "quickly", "appropriate", "user-friendly", "as expected" in When, Then or And.
 - No CSS selectors or implementation details.
