@@ -18,3 +18,13 @@
 **When** the guest selects "Send"
 **Then** the text "Message must be minimal 50 characters" is shown under the "Message *" field
 **And** the form is still shown
+
+### REQ-CONTACT-003: An empty contact form is not sent
+- Priority: P2
+- Source: Observed
+- Rationale: The shop cannot answer a message without a sender or a question, and the customer must see which fields are missing.
+
+**Given** a guest is on the contact page (path `/contact`), no field is filled in and no subject is selected
+**When** the guest selects "Send"
+**Then** "First name is required" is shown under "First name", "Last name is required" under "Last name", "Email is required" under "Email address", "Subject is required" under "Subject" and "Message is required" under "Message *"
+**And** the form is still shown and the text "Thanks for your message! We will contact you shortly." is not shown

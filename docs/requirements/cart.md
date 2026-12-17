@@ -68,3 +68,13 @@
 **Given** the cart (path `/checkout`) contains two different products and the guest has noted their names, quantities and the cart "Total"
 **When** the guest reloads the page
 **Then** the cart shows the noted names, quantities and "Total"
+
+### REQ-CART-008: Removing the last product leaves an empty cart
+- Priority: P2
+- Source: Observed
+- Rationale: The customer must see that nothing is left to order, and must not be able to continue to checkout without a product.
+
+**Given** the cart (path `/checkout`) contains exactly one product
+**When** the guest selects the red button with the cross in the line of this product
+**Then** the text "The cart is empty. Nothing to display." is shown instead of the product list
+**And** the button "Proceed to checkout" and the cart icon in the header are no longer shown

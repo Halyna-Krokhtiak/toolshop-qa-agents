@@ -56,3 +56,13 @@
 **Given** a guest has noted the cart "Total" and is on the checkout step "Billing Address" with all fields filled in
 **When** the guest selects "Proceed to checkout"
 **Then** the step "Payment" is shown and displays an amount equal to the noted cart "Total"
+
+### REQ-CHECKOUT-007: An empty guest form does not let the guest continue
+- Priority: P2
+- Source: Observed
+- Rationale: The shop cannot process an order without knowing who placed it, and the customer must see which fields are missing.
+
+**Given** a guest has a product in the cart and is on the checkout step "Sign in", tab "Continue as Guest", with all three fields empty
+**When** the guest selects the button "Continue as Guest"
+**Then** "Email is required" is shown under "Email address *", "First name is required" under "First name *" and "Last name is required" under "Last name *"
+**And** the form "Continue as Guest" is still shown and the text "Continuing as guest:" is not shown
