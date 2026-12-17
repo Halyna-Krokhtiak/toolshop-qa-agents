@@ -1,0 +1,66 @@
+[
+  {
+    "testCaseId": "TC-PRODUCT-001",
+    "requirementId": "REQ-PRODUCT-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of product cards with names and prices", "actual": "The home page shows 9 product cards, each with a name and a price", "status": "Pass" },
+      { "number": 2, "expected": "NAME_A and PRICE_A are noted", "actual": "The first card has no label \"Out of stock\": NAME_A = \"Combination Pliers\", PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "A page with a path that starts with `/product/` opens and its heading is NAME_A", "actual": "The page /product/01MA24VHBTQ3BZXPBN79E2NTJZ opens with the heading \"Combination Pliers\"", "status": "Pass" },
+      { "number": 4, "expected": "The price equals PRICE_A", "actual": "The product page shows $14.15", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-PRODUCT-001_step2.png",
+      "evidence/20261217-1515_clean_TC-PRODUCT-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:23:21Z",
+    "finishedAt": "2026-12-17T14:23:35Z",
+    "notes": ""
+  },
+  {
+    "testCaseId": "TC-PRODUCT-002",
+    "requirementId": "REQ-PRODUCT-002",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of product cards", "actual": "The home page shows 9 product cards", "status": "Pass" },
+      { "number": 2, "expected": "A card with the label \"Out of stock\" is visible", "actual": "The card \"Long Nose Pliers\" ($14.24) on page 1 has the label \"Out of stock\"", "status": "Pass" },
+      { "number": 3, "expected": "The product page opens and shows the text \"Out of stock\"", "actual": "The product page \"Long Nose Pliers\" opens and shows the text \"Out of stock\" under the quantity", "status": "Pass" },
+      { "number": 4, "expected": "All three buttons are disabled", "actual": "\"Add to cart\", minus and plus are shown in a faded colour and are disabled. A click was tried on each for 5 seconds and was not possible because the button was not enabled; the quantity stayed 1 and no cart appeared in the menu", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-PRODUCT-002_step2.png",
+      "evidence/20261217-1515_clean_TC-PRODUCT-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T14:23:47Z",
+    "finishedAt": "2026-12-17T14:24:22Z",
+    "notes": "The browser tool waits until a button is enabled before it clicks, so no click reached the disabled buttons."
+  },
+  {
+    "testCaseId": "TC-PRODUCT-003",
+    "requirementId": "REQ-PRODUCT-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page opens and the quantity field shows 1", "actual": "The product page \"Combination Pliers\" opens and the quantity field shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The quantity field still shows 1", "actual": "After one click on the minus button the quantity field shows 1", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-PRODUCT-003_step1.png",
+      "evidence/20261217-1515_clean_TC-PRODUCT-003_step2.png"
+    ],
+    "startedAt": "2026-12-17T14:24:38Z",
+    "finishedAt": "2026-12-17T14:24:53Z",
+    "notes": "The minus button is enabled at quantity 1; the click had no effect on the quantity."
+  }
+]

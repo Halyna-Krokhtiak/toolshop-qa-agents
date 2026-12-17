@@ -1,0 +1,185 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-001",
+    "requirementId": "REQ-CATALOG-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products with prices, and the page navigation of the list offers more than one page", "actual": "The home page shows 9 products with prices (first: Combination Pliers $14.15); the page navigation offers pages 1 to 5", "status": "Pass" },
+      { "number": 2, "expected": "The price of every product on page 1 is equal to or higher than the price of the product before it", "actual": "Page 1 prices in order: $3.55, $3.95, $4.65, $4.92, $5.55, $6.25, $7.23, $7.99, $9.17; each is higher than the one before it", "status": "Pass" },
+      { "number": 3, "expected": "LAST_PRICE_1 is noted", "actual": "LAST_PRICE_1 = $9.17 (Slip Joint Pliers)", "status": "Pass" },
+      { "number": 4, "expected": "The first price on page 2 is equal to or higher than LAST_PRICE_1", "actual": "The first product on page 2 is Measuring Tape, $10.07, which is higher than $9.17", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-001_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-001_step2.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T13:22:08Z",
+    "finishedAt": "2026-12-17T13:22:34Z",
+    "notes": "The first screenshot of step 2 was taken before the list had been updated and was replaced by one taken after the update, before step 4."
+  },
+  {
+    "testCaseId": "TC-CATALOG-002",
+    "requirementId": "REQ-CATALOG-002",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the checkbox \"Hammer\" under \"By category:\" is not selected", "actual": "The home page shows 9 products; the checkbox \"Hammer\" under \"By category:\" is not selected", "status": "Pass" },
+      { "number": 2, "expected": "The checkbox \"Hammer\" is selected and the list shows at least one product", "actual": "The checkbox \"Hammer\" is selected and the list shows 7 products", "status": "Pass" },
+      { "number": 3, "expected": "The names of all listed products are noted", "actual": "One page without page navigation, 7 products: Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer, Sledgehammer, Claw Hammer with Fiberglass Handle, Court Hammer", "status": "Pass" },
+      { "number": 4, "expected": "Every noted product has the category label \"Hammer\" under its name", "actual": "All 7 product pages were opened from their cards; each shows the category label \"Hammer\" under the product name", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-002_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-002_step3.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T13:22:52Z",
+    "finishedAt": "2026-12-17T13:24:02Z",
+    "notes": "The checkbox \"Hammer\" was no longer selected after the Back button and was selected again each time, as the case allows. The screenshot of step 4 shows the last opened product, Court Hammer; the labels of the other six were read from the page text."
+  },
+  {
+    "testCaseId": "TC-CATALOG-003",
+    "requirementId": "REQ-CATALOG-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100", "actual": "The home page shows 9 products and the \"Price Range\" slider shows 1 and 100", "status": "Pass" },
+      { "number": 2, "expected": "The slider shows 1 and 20", "actual": "The slider shows \"1 - 20\"", "status": "Pass" },
+      { "number": 3, "expected": "Every product on every page has a price from $1.00 to $20.00, both included", "actual": "3 pages, 26 products. Page 1: $14.15, $12.01, $14.24, $9.17, $13.41, $12.58, $11.48, $11.14, $17.75. Page 2: $18.63, $12.18, $14.14, $4.92, $13.96, $12.96, $7.23, $10.07, $12.91. Page 3: $15.75, $18.58, $6.25, $5.55, $7.99, $3.95, $4.65, $3.55. The lowest price is $3.55 and the highest is $18.63", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-003_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-003_step2.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-003_step3.png"
+    ],
+    "startedAt": "2026-12-17T13:24:23Z",
+    "finishedAt": "2026-12-17T13:25:28Z",
+    "notes": "The handle was moved with two mouse drags, first from 100 to 40 and then from 40 to 20, because the browser tool can only drop on an element and not on a free position. The keyboard was not used. The screenshot of step 2 shows page 1 of the filtered list and the one of step 3 shows page 3; the prices of page 2 were read from a screenshot that was then replaced."
+  },
+  {
+    "testCaseId": "TC-CATALOG-004",
+    "requirementId": "REQ-CATALOG-003",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the \"Price Range\" slider shows 1 and 100", "actual": "The home page shows 9 products and the \"Price Range\" slider shows 1 and 100", "status": "Pass" },
+      { "number": 2, "expected": "The slider shows 1 and 20", "actual": "After 13 presses of Tab the upper handle had the focus; after 80 presses of Left Arrow the slider shows \"1 - 20\"", "status": "Pass" },
+      { "number": 3, "expected": "Every product on every page has a price from $1.00 to $20.00, both included", "actual": "3 pages, 26 products. Page 1: $14.15, $12.01, $14.24, $9.17, $13.41, $12.58, $11.48, $11.14, $17.75. Page 2: $18.63, $12.18, $14.14, $4.92, $13.96, $12.96, $7.23, $10.07, $12.91. Page 3: $15.75, $18.58, $6.25, $5.55, $7.99, $3.95, $4.65, $3.55. The lowest price is $3.55 and the highest is $18.63", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-004_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-004_step2.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-004_step3.png"
+    ],
+    "startedAt": "2026-12-17T13:25:57Z",
+    "finishedAt": "2026-12-17T13:27:13Z",
+    "notes": "The mouse was not used for the slider, only for the page navigation in step 3. The screenshot of step 2 shows page 1 of the filtered list and the one of step 3 shows page 3; the prices of page 2 were read from a screenshot that was then replaced."
+  },
+  {
+    "testCaseId": "TC-CATALOG-005",
+    "requirementId": "REQ-CATALOG-004",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the \"Search\" field is empty", "actual": "The home page shows 9 products; the \"Search\" field has no value, only the placeholder \"Search\"", "status": "Pass" },
+      { "number": 2, "expected": "The heading \"Searched for: saw\" is shown", "actual": "The heading \"Searched for: saw\" is shown above the list", "status": "Pass" },
+      { "number": 3, "expected": "The name of every listed product contains \"saw\" in upper or lower case", "actual": "One page without page navigation; the listed products are \"Wood Saw\" and \"Circular Saw\", both contain \"Saw\"", "status": "Pass" },
+      { "number": 4, "expected": "The number in the text equals the number of listed products", "actual": "The text is \"2 products found for 'saw'\" and 2 products are listed", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-005_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-005_step4.png"
+    ],
+    "startedAt": "2026-12-17T13:27:44Z",
+    "finishedAt": "2026-12-17T13:27:55Z",
+    "notes": "Outside the expected results: the \"Search\" field is empty again after the search."
+  },
+  {
+    "testCaseId": "TC-CATALOG-006",
+    "requirementId": "REQ-CATALOG-005",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the \"Search\" field is empty", "actual": "The home page shows 9 products; the \"Search\" field shows only the placeholder \"Search\"", "status": "Pass" },
+      { "number": 2, "expected": "The heading \"Searched for: zzqxnothing\" and the texts \"0 products found for 'zzqxnothing'\" and \"There are no products found.\" are shown", "actual": "The heading \"Searched for: zzqxnothing\" and the texts \"0 products found for 'zzqxnothing'\" and \"There are no products found.\" are shown", "status": "Pass" },
+      { "number": 3, "expected": "No product card is shown", "actual": "The result area contains only the heading and the two texts; there is no product card and no page navigation", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-006_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-006_step3.png"
+    ],
+    "startedAt": "2026-12-17T13:28:29Z",
+    "finishedAt": "2026-12-17T13:28:39Z",
+    "notes": "Outside the expected results: the \"Search\" field is empty again after the search."
+  },
+  {
+    "testCaseId": "TC-CATALOG-007",
+    "requirementId": "REQ-CATALOG-006",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and no checkbox under \"By category:\" or \"By brand:\" is selected", "actual": "The home page shows 9 products; no checkbox under \"By category:\" or \"By brand:\" is selected", "status": "Pass" },
+      { "number": 2, "expected": "Only the checkbox \"Pliers\" is selected and the list shows products", "actual": "Only \"Pliers\" is selected; the list shows 5 products: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers", "status": "Pass" },
+      { "number": 3, "expected": "Both checkboxes are selected and the list shows at least one product", "actual": "\"Pliers\" and \"ForgeFlex Tools\" are selected and the list shows 2 products", "status": "Pass" },
+      { "number": 4, "expected": "The count and the names of all listed products are noted", "actual": "One page without page navigation, 2 products: Combination Pliers, Pliers", "status": "Pass" },
+      { "number": 5, "expected": "Every listed product has both labels \"Pliers\" and \"ForgeFlex Tools\" under its name", "actual": "Combination Pliers and Pliers were opened from their cards; both show the labels \"Pliers\" and \"ForgeFlex Tools\" under the name", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-007_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-007_step2.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-007_step4.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-007_step5.png"
+    ],
+    "startedAt": "2026-12-17T13:29:20Z",
+    "finishedAt": "2026-12-17T13:29:56Z",
+    "notes": "Both checkboxes were no longer selected after the Back button and were selected again, as the case allows. The screenshot of step 5 shows the product Pliers; the labels of Combination Pliers were read from the page text."
+  },
+  {
+    "testCaseId": "TC-CATALOG-008",
+    "requirementId": "REQ-CATALOG-007",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The home page shows a list of products and the page navigation below the list offers more than one page", "actual": "The home page shows 9 products and the page navigation offers pages 1 to 5", "status": "Pass" },
+      { "number": 2, "expected": "One path that starts with `/product/` is noted for every product on page 1", "actual": "PATHS_1, 9 paths: /product/01MA24VHBTQ3BZXPBN79E2NTJZ, /product/01MA24VHC9BQ7HPHBB2R52EC87, /product/01MA24VHCC07P5J30R3ERG5737, /product/01MA24VHCFZP8EJ2PTYSQK9TB0, /product/01MA24VHCH2B0EVXSRQ5VAHAVR, /product/01MA24VHCM36GRXJRM2WYQFVW7, /product/01MA24VHCPSVBZ0NVP3P026RQG, /product/01MA24VHCR8XZ0XAC2YA9XTNY5, /product/01MA24VHCT3SCC448PS3QWJW0R", "status": "Pass" },
+      { "number": 3, "expected": "\"2\" is highlighted in the page navigation and at least one product is shown", "actual": "\"2\" is highlighted in the page navigation and 9 products are shown, the first is Sledgehammer", "status": "Pass" },
+      { "number": 4, "expected": "One path that starts with `/product/` is noted for every product on page 2", "actual": "PATHS_2, 9 paths: /product/01MA24VHCW0WVHN9HFVE1NRN0Y, /product/01MA24VHCYDB8HS5202H2VVTFW, /product/01MA24VHD0AVN0BFCKGGVGBNZC, /product/01MA24VHD22G64YS0DY7BPF7Y3, /product/01MA24VHD5QX2852TZPVY2FAVT, /product/01MA24VHD963D5TT60P7PH2YXP, /product/01MA24VHDCJXG95AVE11AM4DD1, /product/01MA24VHDG63PYCQ294KZVKG1B, /product/01MA24VHDPQHXB5ZGPGKHSDWHQ", "status": "Pass" },
+      { "number": 5, "expected": "The path of the first product on page 1 is the same as the first path in PATHS_1", "actual": "The first product on page 1 is Combination Pliers with the path /product/01MA24VHBTQ3BZXPBN79E2NTJZ, the same as the first path in PATHS_1", "status": "Pass" },
+      { "number": 6, "expected": "Every path in PATHS_2 is different from all paths in PATHS_1", "actual": "None of the 9 paths in PATHS_2 is in PATHS_1; the 18 paths are all different", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_clean_TC-CATALOG-008_step1.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-008_step3.png",
+      "evidence/20261217-1515_clean_TC-CATALOG-008_step5.png"
+    ],
+    "startedAt": "2026-12-17T14:22:07Z",
+    "finishedAt": "2026-12-17T14:22:26Z",
+    "notes": "The case was executed completely once before, at 13:30 UTC, also without a difference, but that result was not saved; at the request of the QA Lead it was executed again and the screenshots were replaced. This entry describes only the second execution. The paths were read from the link addresses of the cards, where they are written without the leading slash (\"product/...\"); the screenshots show the product names, not the paths."
+  }
+]
