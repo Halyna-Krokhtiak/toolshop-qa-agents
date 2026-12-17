@@ -182,10 +182,13 @@ function checkResults(runId) {
     oneOf(where, 'classification', t.classification, CLASSIFICATIONS);
     if (!t.rationale) error(where, 'rationale is missing');
     if (t.classification === 'Defect') {
-      const bug = bugById.get(t.bugId);
-      if (!bug) error(where, `bug report "${t.bugId ?? ''}" not found`);
-      else if (!bug.testCases.includes(t.testCaseId)) error(where, `${t.bugId} does not list this test case`);
-    } else if (t.bugId) error(where, `${t.classification} must not have a bug`);
+      if (!t.bugIds.length) error(where, 'no bug ID');
+      for (const id of t.bugIds) {
+        const bug = bugById.get(id);
+        if (!bug) error(where, `bug report "${id}" not found`);
+        else if (!bug.testCases.includes(t.testCaseId)) error(where, `${id} does not list this test case`);
+      }
+    } else if (t.bugIds.length) error(where, `${t.classification} must not have a bug`);
   }
   for (const [where, r] of byKey) if (r.status === 'Fail' && !triaged.has(`triage ${where}`)) error(where, 'Fail is not triaged');
 
@@ -196,7 +199,8 @@ function checkResults(runId) {
     if (b.id !== b.fileId) error(where, `heading and file name differ (${b.fileId})`);
     oneOf(where, 'Severity', b.severity, SEVERITIES);
     for (const name of ['title', 'environment', 'role', 'browser', 'reproducibility', 'steps', 'expected', 'actual']) if (!b[name]) error(where, `${name} is missing`);
-    if (!triage.some((t) => t.bugId === b.id)) error(where, 'is not used in triage.json');
+    if (!triage.some((t) => t.bugIds.includes(b.id))) error(where, 'is not used in triage.json');
+    for (const id of b.testCases) if (!triage.some((t) => t.testCaseId === id && t.bugIds.includes(b.id))) error(where, `lists ${id}, but triage.json does not link them`);
     const reqs = new Set(b.testCases.flatMap((id) => caseById.get(id)?.requirements ?? []));
     if (!b.requirements.length) error(where, 'Requirement is missing');
     for (const id of b.requirements) if (!reqs.has(id)) error(where, `${id} is not linked to its test cases`);

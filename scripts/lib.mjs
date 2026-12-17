@@ -138,7 +138,8 @@ export function loadRun(root, runId) {
   return {
     runId,
     plan: readJson(path.join(dir, 'plan.json')),
-    triage: fs.existsSync(triageFile) ? readJson(triageFile) : [],
+    // One failed case can show several defects: "bugIds" is a list, "bugId" a single ID.
+    triage: (fs.existsSync(triageFile) ? readJson(triageFile) : []).map((t) => ({ ...t, bugIds: [].concat(t.bugIds ?? t.bugId ?? []) })),
     results,
     review: fs.existsSync(path.join(dir, 'triage-review.json')) ? readJson(path.join(dir, 'triage-review.json')) : [],
     detection: fs.existsSync(path.join(dir, 'detection.json')) ? readJson(path.join(dir, 'detection.json')) : null,

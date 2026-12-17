@@ -58,7 +58,7 @@ A run ID is the local start time, `YYYYMMDD-HHMM`. Runs never overwrite each oth
 - `benchmarkSha256`: from the project owner, or `null` when there is no list.
 - `limitations`: always include the ones from section 13 of the strategy that apply to the run. If `with-bugs` is assigned, say that P3 cases did not run there.
 
-`results/<run-id>/triage.json`, one entry per `Fail`; `bugId` only for `Defect`:
+`results/<run-id>/triage.json`, one entry per `Fail`; `bugIds` only for `Defect`. One case can show several defects, so it is a list:
 
 ```json
 [
@@ -66,7 +66,7 @@ A run ID is the local start time, `YYYYMMDD-HHMM`. Runs never overwrite each oth
     "testCaseId": "TC-CART-001",
     "environment": "with-bugs",
     "classification": "Defect",
-    "bugId": "BUG-001",
+    "bugIds": ["BUG-001"],
     "rationale": "The requirement is valid and the total shown differs from it."
   }
 ]

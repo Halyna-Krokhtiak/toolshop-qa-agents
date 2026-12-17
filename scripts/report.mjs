@@ -129,7 +129,7 @@ function matrix() {
         const r = find(e, tc);
         if (!r) return '<td class="muted">not run</td>';
         const t = triageOf(r);
-        if (t?.bugId) bugIds.add(t.bugId);
+        for (const id of t?.bugIds ?? []) bugIds.add(id);
         const note = t && t.classification !== 'Defect' ? `<br><small>${esc(t.classification)}</small>` : '';
         return `<td>${badge(r.status)}${note}</td>`;
       }).join('');
