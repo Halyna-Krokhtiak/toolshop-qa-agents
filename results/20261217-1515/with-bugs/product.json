@@ -1,0 +1,117 @@
+[
+  {
+    "testCaseId": "TC-PRODUCT-001",
+    "requirementId": "REQ-PRODUCT-001",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of product cards with names and prices",
+        "actual": "The home page shows 9 product cards with names and prices, from \"Combination Pliers\" $14.15 to \"Thor Hammer\" $11.14",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "NAME_A and PRICE_A are noted",
+        "actual": "The first card has no label \"Out of stock\". NAME_A = \"Combination Pliers\", PRICE_A = $14.15",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "A page with a path that starts with `/product/` opens and its heading is NAME_A",
+        "actual": "The page /product/1 opens and its heading is \"Combination Pliers\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The price equals PRICE_A",
+        "actual": "The product page shows the price $14.15, equal to PRICE_A",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-001_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-001_step4.png"
+    ],
+    "startedAt": "2026-12-17T15:21:01Z",
+    "finishedAt": "2026-12-17T15:21:19Z",
+    "notes": "Outside the expected results: the heading of the related products is written \"Reltded products\"."
+  },
+  {
+    "testCaseId": "TC-PRODUCT-002",
+    "requirementId": "REQ-PRODUCT-002",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of product cards",
+        "actual": "The home page shows 9 product cards",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "A card with the label \"Out of stock\" is visible",
+        "actual": "On page 1 the fourth card, \"Long Nose Pliers\" $14.24, has the label \"Out of stock\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The product page opens and shows the text \"Out of stock\"",
+        "actual": "The page /product/4 opens with the heading \"Long Nose Pliers\" and shows the text \"Out of stock\" under the quantity",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "All three buttons are disabled",
+        "actual": "The buttons \"Add to cart\", minus and plus are greyed out and disabled; none of them could be selected. The quantity stays 1 and no cart icon appears in the header",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-002_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-002_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-002_step4.png"
+    ],
+    "startedAt": "2026-12-17T15:21:39Z",
+    "finishedAt": "2026-12-17T15:22:25Z",
+    "notes": ""
+  },
+  {
+    "testCaseId": "TC-PRODUCT-003",
+    "requirementId": "REQ-PRODUCT-003",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The product page opens and the quantity field shows 1",
+        "actual": "The page /product/1 \"Combination Pliers\" opens and the quantity field shows 1",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The quantity field still shows 1",
+        "actual": "3 seconds after the minus button was selected once the quantity field shows 1",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-003_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-PRODUCT-003_step2.png"
+    ],
+    "startedAt": "2026-12-17T15:22:50Z",
+    "finishedAt": "2026-12-17T15:22:58Z",
+    "notes": ""
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "testCaseId": "TC-CART-001", "requirementId": "REQ-CART-001", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page opens and the quantity field shows 1", "actual": "The page /product/1 \"Combination Pliers\" opens and the quantity field shows 1", "status": "Pass" },
+      { "number": 2, "expected": "The quantity field shows 2", "actual": "The quantity field still shows 1, also 30 seconds after the plus button was selected", "status": "Fail" },
+      { "number": 3, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "The red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 4, "expected": "The cart icon shows the number 2", "actual": "The cart icon shows the number 1", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-001_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:23:26Z", "finishedAt": "2026-12-17T15:26:27Z",
+    "notes": "Same result in both attempts. The product was added although an error message was shown. The number 1 in step 4 matches the quantity 1 that was left after step 2, so step 4 follows from step 2."
+  },
+  {
+    "testCaseId": "TC-CART-002", "requirementId": "REQ-CART-002", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page opens", "actual": "The page /product/1 opens", "status": "Pass" },
+      { "number": 2, "expected": "NAME_A and PRICE_A are noted", "actual": "NAME_A = \"Combination Pliers\", PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The cart icon in the header shows the number 2", "actual": "The quantity field shows 2 and after \"Add to cart\" the cart icon shows the number 2", "status": "Pass" },
+      { "number": 4, "expected": "The cart (path `/checkout`) shows exactly one line, with the name NAME_A, quantity 2 and PRICE_A in the column \"Price\"", "actual": "The cart at /checkout shows one line: \"Combination Pliers\", quantity 2, price $14.15", "status": "Pass" },
+      { "number": 5, "expected": "The line \"Total\" equals PRICE_A × 2", "actual": "The line \"Total\" shows $00.00, also after 30 seconds; $14.15 × 2 = $28.30", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-002_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:26:50Z", "finishedAt": "2026-12-17T15:29:01Z",
+    "notes": "Same result in both attempts. The cart \"Total\" below the line shows $28.30. Outside the expected results: the message \"Oeps, something went wrong.\" is shown after \"Add to cart\"; the column with the delete button also has the heading \"Total\"."
+  },
+  {
+    "testCaseId": "TC-CART-003", "requirementId": "REQ-CART-003", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows two lines: \"Combination Pliers\", quantity 1, price $14.15 and \"Pliers\", quantity 1, price $12.01. PRICE_A = $14.15, TOTAL_B = $00.00", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product quantity updated.\" is shown and the \"Total\" of the first line equals PRICE_A × 5", "actual": "The quantity shows 5, but no message appeared within 30 seconds and the \"Total\" of the first line shows $00.00; $14.15 × 5 = $70.75", "status": "Fail" },
+      { "number": 5, "expected": "The cart \"Total\" equals PRICE_A × 5 + TOTAL_B", "actual": "The cart \"Total\" shows $82.76; PRICE_A × 5 + TOTAL_B with the displayed TOTAL_B of $00.00 is $70.75", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step4_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-003_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:29:33Z", "finishedAt": "2026-12-17T15:33:07Z",
+    "notes": "Same result in both attempts. Step 5 fails only because the displayed line total TOTAL_B is $00.00: the cart \"Total\" $82.76 equals the prices times the quantities, $14.15 × 5 + $12.01 × 1. Both line totals were already $00.00 in step 3."
+  },
+  {
+    "testCaseId": "TC-CART-004", "requirementId": "REQ-CART-004", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page is shown and the quantity field shows 2", "actual": "The page /product/1 is shown, but the quantity field still shows 1, also 30 seconds after the plus button was selected", "status": "Fail" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", with quantity 1. PRICE_A = $14.15", "status": "Fail" },
+      { "number": 3, "expected": "The quantity field shows 1", "actual": "The quantity field shows -3, also after 30 seconds. No message is shown", "status": "Fail" },
+      { "number": 4, "expected": "The line \"Total\" and the cart \"Total\" both equal PRICE_A", "actual": "The line \"Total\" shows $00.00; the cart \"Total\" shows $14.15", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-004_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:33:51Z", "finishedAt": "2026-12-17T15:37:54Z",
+    "notes": "Same result in both attempts. The plus button did not work, so the steps after step 1 were carried out with quantity 1 in the cart instead of 2. The cart \"Total\" was already $14.15 before -3 was entered, so it does not show whether the total was recalculated."
+  },
+  {
+    "testCaseId": "TC-CART-005", "requirementId": "REQ-CART-004", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The product page is shown and the quantity field shows 2", "actual": "The page /product/1 is shown, but the quantity field still shows 1, also 30 seconds after the plus button was selected", "status": "Fail" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", with quantity 1. PRICE_A = $14.15", "status": "Fail" },
+      { "number": 3, "expected": "The quantity field shows 1", "actual": "The quantity field shows 0, also after 30 seconds. No message is shown", "status": "Fail" },
+      { "number": 4, "expected": "The line \"Total\" and the cart \"Total\" both equal PRICE_A", "actual": "The line \"Total\" shows $00.00 and the cart \"Total\" shows $0.00", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-005_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:38:41Z", "finishedAt": "2026-12-17T15:42:45Z",
+    "notes": "Same result in both attempts. The plus button did not work, so the steps after step 1 were carried out with quantity 1 in the cart instead of 2. After 0 was entered the cart icon disappeared from the header, while the line and the button \"Proceed to checkout\" stayed on the page."
+  },
+  {
+    "testCaseId": "TC-CART-006", "requirementId": "REQ-CART-005", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "The cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 1", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", with quantity 1. PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "actual": "No message appeared within 30 seconds. The quantity field changed from 1000 to 10", "status": "Fail" },
+      { "number": 4, "expected": "The line \"Total\" equals PRICE_A × 99", "actual": "The line \"Total\" shows $00.00; $14.15 × 99 = $1,400.85", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-006_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:43:34Z", "finishedAt": "2026-12-17T15:45:55Z",
+    "notes": "Same result in both attempts. In the second attempt 1000 was typed key by key and was visible in the field before the Tab key was pressed. The cart \"Total\" shows $141.50, which is $14.15 × 10."
+  },
+  {
+    "testCaseId": "TC-CART-007", "requirementId": "REQ-CART-005", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "The cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 1", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", with quantity 1. PRICE_A = $14.15", "status": "Pass" },
+      { "number": 3, "expected": "The message \"You can order at most 99 of this product.\" is shown and the quantity field shows 99", "actual": "No message appeared within 30 seconds. The quantity field changed from 100 to 10", "status": "Fail" },
+      { "number": 4, "expected": "The line \"Total\" equals PRICE_A × 99", "actual": "The line \"Total\" shows $00.00; $14.15 × 99 = $1,400.85", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-007_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:46:51Z", "finishedAt": "2026-12-17T15:49:15Z",
+    "notes": "Same result in both attempts. The cart \"Total\" shows $141.50, which is $14.15 × 10."
+  },
+  {
+    "testCaseId": "TC-CART-008", "requirementId": "REQ-CART-003, REQ-CART-005", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows two lines: \"Combination Pliers\", quantity 1, price $14.15 and \"Pliers\", quantity 1, price $12.01. PRICE_A = $14.15, TOTAL_B = $00.00", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product quantity updated.\" is shown and the quantity field shows 99", "actual": "No message appeared within 30 seconds. The quantity field changed from 99 to 10", "status": "Fail" },
+      { "number": 5, "expected": "The \"Total\" of the first line equals PRICE_A × 99 and the cart \"Total\" equals PRICE_A × 99 + TOTAL_B", "actual": "The \"Total\" of the first line shows $00.00 and the cart \"Total\" shows $153.51; PRICE_A × 99 = $1,400.85, and with the displayed TOTAL_B of $00.00 the sum is also $1,400.85", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step4_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-008_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:50:20Z", "finishedAt": "2026-12-17T15:53:51Z",
+    "notes": "Same result in both attempts. The cart \"Total\" $153.51 equals $14.15 × 10 + $12.01 × 1."
+  },
+  {
+    "testCaseId": "TC-CART-009", "requirementId": "REQ-CART-006", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 2", "actual": "The cart icon shows the number 1, also after 30 seconds. The quantity field stayed at 1 after the plus button was selected", "status": "Fail" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products", "actual": "The cart at /checkout shows two lines: \"Combination Pliers\", quantity 1 and \"Pliers\", quantity 1. NAME_A = \"Combination Pliers\", TOTAL_A = $00.00", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Product deleted.\" is shown and the cart lists only NAME_A", "actual": "No message appeared within 30 seconds and the cart still lists both \"Combination Pliers\" and \"Pliers\"", "status": "Fail" },
+      { "number": 5, "expected": "The cart \"Total\" equals the \"Total\" of the remaining line, which is still TOTAL_A", "actual": "Both lines are still in the cart. The cart \"Total\" shows $26.16, the same as before; the \"Total\" of the line \"Combination Pliers\" shows $00.00", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step4_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-009_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T15:55:03Z", "finishedAt": "2026-12-17T15:59:15Z",
+    "notes": "Same result in both attempts. The plus button did not work, so the first product was in the cart with quantity 1 instead of 2. The button with the cross in the second line was selected once in each attempt and nothing changed on the page; the cart icon still shows 2."
+  },
+  {
+    "testCaseId": "TC-CART-010", "requirementId": "REQ-CART-007", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and the message \"Product quantity updated.\" is shown", "actual": "The cart at /checkout shows two lines, \"Combination Pliers\" with quantity 3 and \"Pliers\" with quantity 1, but no message appeared within 30 seconds", "status": "Fail" },
+      { "number": 4, "expected": "Both names, both quantities and the cart \"Total\" are noted", "actual": "Noted: \"Combination Pliers\", quantity 3; \"Pliers\", quantity 1; cart \"Total\" $54.46", "status": "Pass" },
+      { "number": 5, "expected": "The cart shows the same two names, the same quantities and the same cart \"Total\" as noted in step 4", "actual": "After about:blank and /checkout the cart shows \"Combination Pliers\", quantity 3; \"Pliers\", quantity 1; cart \"Total\" $54.46", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step4_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-010_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T16:00:39Z", "finishedAt": "2026-12-17T16:04:29Z",
+    "notes": "Same result in both attempts. Only the two messages differ; the cart content was kept after the reload (step 5), which is the subject of REQ-CART-007. Outside the expected results: the \"Total\" of both lines shows $00.00."
+  },
+  {
+    "testCaseId": "TC-CART-011", "requirementId": "REQ-CART-003", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The message \"Product added to shopping cart.\" is shown", "actual": "After adding \"Pliers\" the red message \"Oeps, something went wrong.\" is shown. \"Product added to shopping cart.\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The cart (path `/checkout`) shows two lines with different products and quantity 1 each", "actual": "The cart at /checkout shows two lines: \"Combination Pliers\", quantity 1 and \"Pliers\", quantity 1. TOTAL_A = $00.00, PRICE_B = $12.01", "status": "Pass" },
+      { "number": 4, "expected": "The \"Total\" of the second line equals PRICE_B × 4", "actual": "The quantity shows 4, but the \"Total\" of the second line shows $00.00, also after 30 seconds; $12.01 × 4 = $48.04", "status": "Fail" },
+      { "number": 5, "expected": "The \"Total\" of the second line equals PRICE_B × 2", "actual": "The quantity shows 2, but the \"Total\" of the second line shows $00.00, also after 30 seconds; $12.01 × 2 = $24.02", "status": "Fail" },
+      { "number": 6, "expected": "The cart \"Total\" equals TOTAL_A + PRICE_B × 2", "actual": "The cart \"Total\" shows $38.17; TOTAL_A + PRICE_B × 2 with the displayed TOTAL_A of $00.00 is $24.02", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step5.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step6.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step4_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step5_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-011_step6_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T16:06:08Z", "finishedAt": "2026-12-17T16:11:41Z",
+    "notes": "Same result in both attempts. Step 6 fails only because the displayed line total TOTAL_A is $00.00: the cart \"Total\" equals the prices times the quantities, $62.19 with quantity 4 and $38.17 with quantity 2 of the second product."
+  },
+  {
+    "testCaseId": "TC-CART-012", "requirementId": "REQ-CART-008", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows exactly one line and the button \"Proceed to checkout\"", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", quantity 1, price $14.15, and the button \"Proceed to checkout\"", "status": "Pass" },
+      { "number": 3, "expected": "The text \"The cart is empty. Nothing to display.\" is shown instead of the product list", "actual": "The text did not appear within 30 seconds. The product list still shows \"Combination Pliers\", quantity 1, and the cart \"Total\" $14.15", "status": "Fail" },
+      { "number": 4, "expected": "The button \"Proceed to checkout\" and the cart icon in the header are no longer shown", "actual": "The button \"Proceed to checkout\" and the cart icon with the number 1 are still shown", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CART-012_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T16:13:09Z", "finishedAt": "2026-12-17T16:15:18Z",
+    "notes": "Same result in both attempts. The button with the cross was selected once in each attempt and nothing changed on the page, so the empty cart could not be reached and its display was not verified. Outside the expected results: the line \"Total\" shows $00.00."
+  }
+]
