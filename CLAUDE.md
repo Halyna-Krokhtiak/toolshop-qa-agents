@@ -74,6 +74,8 @@ A run ID is the local start time, `YYYYMMDD-HHMM`. Runs never overwrite each oth
 
 Classifications: `Defect`, `Version difference`, `Test issue`.
 
+In full runs the project owner reviews part of the triage and writes `results/<run-id>/triage-review.json`. Change `triage.json` to the owner's decisions; never edit the review file or argue an item out of it.
+
 `results/<run-id>/detection.json` is written by the project owner, after the bug reports are committed.
 
 ## Quality gates

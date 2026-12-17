@@ -1,4 +1,5 @@
 // Shared parsing helpers for validate.mjs and report.mjs. No dependencies.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -11,7 +12,7 @@ export const BLOCKED_BY = ['Planned limit', 'Environment', 'Other'];
 export const FULL_MODES = ['full', 'execute'];
 // Keep in step with section 9 of docs/test-strategy.md.
 export const THRESHOLDS = {
-  requirementCoverage: 100, executedCoverage: 75, executedP1: 100, unplannedBlocked: 5, flaky: 5, testIssue: 5, detection: 70,
+  requirementCoverage: 100, executedCoverage: 75, executedP1: 100, unplannedBlocked: 5, flaky: 5, testIssue: 5, triageReview: 100, detection: 70,
 };
 export const RUN_ID = /^\d{8}-\d{4}$/;
 
@@ -139,6 +140,7 @@ export function loadRun(root, runId) {
     plan: readJson(path.join(dir, 'plan.json')),
     triage: fs.existsSync(triageFile) ? readJson(triageFile) : [],
     results,
+    review: fs.existsSync(path.join(dir, 'triage-review.json')) ? readJson(path.join(dir, 'triage-review.json')) : [],
     detection: fs.existsSync(path.join(dir, 'detection.json')) ? readJson(path.join(dir, 'detection.json')) : null,
     bugs: loadBugs(root, runId),
   };
@@ -152,14 +154,38 @@ export function count(results) {
   return c;
 }
 
+export const TRIAGE_SAMPLE = 0.2;
+
+// Triage items the project owner must review. The hash makes the sample repeatable and not selectable.
+export function triageReviewOf(run) {
+  const key = (x) => `${x.environment}/${x.testCaseId}`;
+  const reviews = new Map(run.review.map((r) => [key(r), r]));
+  const items = run.triage.map((t) => {
+    const review = reviews.get(key(t));
+    return { key: key(t), review, lead: review?.leadClassification ?? t.classification, now: t.classification };
+  });
+  const hash = (x) => createHash('sha256').update(`${run.runId}/${x.key}`).digest('hex');
+  const defects = items.filter((x) => x.lead === 'Defect').sort((a, b) => hash(a).localeCompare(hash(b)));
+  const disagreed = defects.some((x) => x.review && x.review.ownerClassification !== 'Defect');
+  const sample = disagreed ? defects : defects.slice(0, Math.ceil(defects.length * TRIAGE_SAMPLE));
+  const required = [...items.filter((x) => x.lead !== 'Defect'), ...sample];
+  const reviewed = items.filter((x) => x.review);
+  return {
+    required,
+    pending: required.filter((x) => !x.review),
+    reviewed,
+    agreed: reviewed.filter((x) => x.review.ownerClassification === x.lead).length,
+  };
+}
+
 export function detectionOf(run) {
   if (!run.detection) return null;
   const inScope = (run.detection.expected ?? []).filter((x) => x.inScope);
-  const matched = new Set((run.detection.expected ?? []).map((x) => x.bugId).filter(Boolean));
+  const matched = new Set((run.detection.expected ?? []).flatMap((x) => x.bugIds ?? []));
   return {
     inScope: inScope.length,
-    found: inScope.filter((x) => x.bugId).length,
-    missed: inScope.filter((x) => !x.bugId),
+    found: inScope.filter((x) => x.bugIds?.length).length,
+    missed: inScope.filter((x) => !x.bugIds?.length),
     additional: run.bugs.filter((b) => !matched.has(b.id)),
   };
 }
@@ -174,6 +200,7 @@ export function exitCriteria(run, priorities) {
   const p1 = all.filter((id) => priorities.get(id) === 'P1' && !planned(id));
   const c = count(results);
   const d = detectionOf(run);
+  const review = triageReviewOf(run);
   const row = (name, part, whole, key, atLeast) => {
     const value = whole ? (part / whole) * 100 : null;
     const limit = THRESHOLDS[key];
@@ -186,6 +213,10 @@ export function exitCriteria(run, priorities) {
     row('Unplanned Blocked, of assigned cases', results.filter((r) => r.status === 'Blocked' && r.blockedBy !== 'Planned limit').length, c.total, 'unplannedBlocked', false),
     row('Flaky, of executed cases', c.Flaky, c.executed, 'flaky', false),
     row('Test issue, of executed cases', triage.filter((t) => t.classification === 'Test issue').length, c.executed, 'testIssue', false),
+    // Nothing to review counts as reviewed.
+    review.required.length
+      ? row('Triage items selected for owner review', review.required.length - review.pending.length, review.required.length, 'triageReview', true)
+      : { name: 'Triage items selected for owner review', part: 0, whole: 0, value: 100, limit: THRESHOLDS.triageReview, atLeast: true, met: true },
     row('Detection rate on with-bugs', d?.found ?? 0, d?.inScope ?? 0, 'detection', true),
   ];
 }

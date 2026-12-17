@@ -103,6 +103,7 @@ Priority belongs to requirements and cases; severity belongs to defects.
 | Unplanned `Blocked` / assigned cases | ≤ 5% |
 | `Flaky` / executed cases | ≤ 5% |
 | `Test issue` / executed cases | ≤ 5% |
+| Triage items selected for owner review that were reviewed | 100% |
 | Detection rate on `with-bugs` | ≥ 70% |
 
 A run that misses a threshold is still reported, with the verdict "exit criteria not met". A threshold is not changed after the run has started. Pass rate has no threshold on purpose: it describes the site, and a target would reward weak cases. The values are starting points, to be reviewed after the first full run.
@@ -118,6 +119,13 @@ The QA Lead classifies each `Fail`:
 - **Defect:** the requirement is valid and the site breaks it. Only these become bugs.
 - **Version difference:** `with-bugs` has a different feature set, catalog or URL form, and the user loses nothing.
 - **Test issue:** the requirement or case is wrong. It goes back to its author; the result is not edited.
+
+**Independent check of triage (full runs).** The QA Lead's classification affects the detection rate and the `Test issue` share, so the project owner reviews:
+
+- every `Version difference` and every `Test issue`
+- 20% of the `Defect` classifications, rounded up, at least one
+
+`validate.mjs` selects the sample from the run ID and case IDs, so the QA Lead cannot choose it. The owner judges each item against the requirement and the screenshots, before bug reports are written and without consulting the list of expected defects. The owner's decision is final. If the owner disagrees with any sampled `Defect`, all of them are reviewed. Both classifications are stored, and the report shows how often they agreed.
 
 ## 11. Roles and quality gates
 
@@ -137,7 +145,8 @@ Work that fails a gate returns to the same agent, at most twice. After that the 
 - **Pass rate:** `Pass` / (`Pass` + `Fail` + `Flaky`). `Blocked` is excluded and always shown next to it.
 - **Planned limit:** a `Blocked` case that needs sign-in or a card or account number. All other `Blocked` cases are unplanned.
 - **Defects by severity.**
-- **Detection rate:** expected in-scope defects matched to a bug report / all expected in-scope defects. Missed defects are listed next to it.
+- **Triage agreement:** reviewed items where the owner kept the QA Lead's classification / reviewed items.
+- **Detection rate:** expected in-scope defects matched to at least one bug report / all expected in-scope defects. Missed defects are listed next to it.
 
 **How detection stays blind:**
 
@@ -146,11 +155,21 @@ Work that fails a gate returns to the same agent, at most twice. After that the 
 3. After the bug reports are committed, the owner matches them to the list. The bug reports no longer change.
 4. The result contains only item IDs, modules and matched bugs, so it does not give hints to later runs.
 
+**Matching rules.** The unit of counting is the expected defect, not the bug report.
+
+- **Match:** the report describes the same wrong behaviour, in the same function and under the same condition. The same page or module is not enough. Different wording or severity does not matter.
+- **One report, two expected defects:** both are found only if the report states both wrong behaviours in its actual result. Otherwise only the stated one is found.
+- **Two reports, one expected defect:** it counts as found once. The reports are linked to the same item, and neither is an additional finding.
+- **Partial or doubtful match:** missed.
+- Only bug reports count. A remark in `notes` or a `Fail` with another classification does not.
+
 Items that only a P3 case could reveal stay in scope and count as missed. Bugs that are not on the list are reported as additional findings and do not raise the rate. Without a list the rate is "not measured" and goal 3 is not met. Steps and file format: `docs/benchmark.md`.
 
 ## 13. Known limitations
 
 - Signed-in behaviour and some payment methods are not verified.
 - **P3 cases do not run on `with-bugs`.** This saves time, but defects that only a P3 case would reveal are missed there.
+- **The detection rate is only partly repeatable.** The database is public, shared and not pinned: products, prices, stock and the site itself can change between runs, and other people's actions can hide or reveal a defect. A rate belongs to one run. A difference between two runs does not by itself show that the process became better or worse.
+- The list of expected defects may be incomplete, and the rate says nothing about defects that are not on it.
 - One browser and one desktop viewport; mobile and tablet layouts are not checked.
 - The `with-bugs` site announces its purpose in its own address and banner, so the executor is not fully blind. It is not told that defects are expected, and it must prove each result.

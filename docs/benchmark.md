@@ -21,17 +21,39 @@ The benchmark measures how many expected defects the process finds and how many 
 
 ## After the bug reports are committed
 
-Read `results/<run-id>/bugs/` and create `results/<run-id>/detection.json`. An item is found when a bug report describes the same wrong behaviour in the same place. Do not include descriptions: later runs could read them.
+Read `results/<run-id>/bugs/` and create `results/<run-id>/detection.json`. Use the matching rules in section 12 of `docs/test-strategy.md`. `bugIds` lists every report that matches the item; the same bug ID may appear under several items. An empty list means missed. Do not include descriptions: later runs could read them.
 
 ```json
 {
   "benchmarkSha256": "<run Get-FileHash again and paste the value>",
   "expected": [
-    { "id": "EXP-001", "module": "cart", "inScope": true, "bugId": "BUG-001" },
-    { "id": "EXP-002", "module": "contact", "inScope": true, "bugId": null },
-    { "id": "EXP-003", "module": "auth", "inScope": false, "bugId": null }
+    { "id": "EXP-001", "module": "cart", "inScope": true, "bugIds": ["BUG-001", "BUG-004"] },
+    { "id": "EXP-002", "module": "contact", "inScope": true, "bugIds": [] },
+    { "id": "EXP-003", "module": "auth", "inScope": false, "bugIds": [] }
   ]
 }
 ```
 
 `validate.mjs` compares the fingerprint with the one stored before the run. `report.mjs` calculates the detection rate and lists missed items by ID and module.
+
+## Triage review
+
+This comes earlier, before bug reports are written. Do it without looking at the list of expected defects.
+
+1. Run `node scripts/validate.mjs results --run <run-id>`. Lines with `triage review pending` name the items to review.
+2. For each one read the requirement, the result in `results/<run-id>/<environment>/` and the screenshots.
+3. Write your decisions to `results/<run-id>/triage-review.json`. Copy the QA Lead's classification from `triage.json` as it is:
+
+```json
+[
+  {
+    "testCaseId": "TC-CART-001",
+    "environment": "with-bugs",
+    "leadClassification": "Version difference",
+    "ownerClassification": "Defect",
+    "comment": "The requirement applies to both versions."
+  }
+]
+```
+
+The QA Lead then changes `triage.json` to your decisions. Run the command again: a disagreement on a `Defect` adds the remaining ones to the review.

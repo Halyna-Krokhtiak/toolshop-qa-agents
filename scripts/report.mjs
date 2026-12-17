@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   MODULES, ENVIRONMENTS, SEVERITIES, RUN_ID,
-  parseArgs, splitIds, moduleOf, loadRequirements, loadTestCases, loadRun, listRuns, count, exitCriteria, detectionOf, FULL_MODES,
+  parseArgs, splitIds, moduleOf, loadRequirements, loadTestCases, loadRun, listRuns, count, exitCriteria, detectionOf, triageReviewOf, FULL_MODES,
 } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -131,6 +131,12 @@ function defects() {
   }).join('');
 }
 
+function reviewNote() {
+  const { reviewed, agreed, pending } = triageReviewOf(run);
+  if (!criteria && !reviewed.length) return '';
+  return `<p class="muted">Triage check by the project owner: ${plural(reviewed.length, 'item')} reviewed, ${agreed} agreed with the QA Lead, ${pending.length} pending.</p>`;
+}
+
 function otherFindings() {
   const items = results.flatMap((r) => {
     const t = triageOf(r);
@@ -176,7 +182,7 @@ const html = `<!DOCTYPE html>
 <p class="verdict">${esc(verdict)}</p>
 <div class="cards">${cards()}</div>
 <p class="muted"><code>clean</code> is the reference version of the shop. <code>with-bugs</code> is a training version with intentional defects, published by the same author (testsmith-io). Blocked cases are not part of the pass rate.</p>
-<section><h2>Exit criteria</h2>${exitTable()}</section>
+<section><h2>Exit criteria</h2>${exitTable()}${reviewNote()}</section>
 <section><h2>Results by module</h2>${moduleTable()}</section>
 <section><h2>Defects</h2>${defects()}</section>
 <section><h2>Defect detection</h2>${detectionSection()}</section>

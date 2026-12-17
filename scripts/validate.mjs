@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   MODULES, ENVIRONMENTS, SEVERITIES, CASE_STATUSES, CLASSIFICATIONS, BLOCKED_BY, FULL_MODES, RUN_ID,
-  parseArgs, splitIds, normalise, moduleOf, loadRequirements, loadTestCases, loadBugs, loadRun, listRuns, count, exitCriteria,
+  parseArgs, splitIds, normalise, moduleOf, loadRequirements, loadTestCases, loadBugs, loadRun, listRuns, count, exitCriteria, triageReviewOf,
 } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -206,6 +206,24 @@ function checkResults(runId) {
     if (before && !before.testCases.some((id) => b.testCases.includes(id))) error(where, `ID was used for another defect in run ${before.run}`);
   }
 
+  const reviewSeen = new Set();
+  for (const r of run.review) {
+    const where = `triage-review ${key(r.environment, r.testCaseId)}`;
+    if (reviewSeen.has(where)) error(where, 'is listed twice');
+    reviewSeen.add(where);
+    oneOf(where, 'leadClassification', r.leadClassification, CLASSIFICATIONS);
+    oneOf(where, 'ownerClassification', r.ownerClassification, CLASSIFICATIONS);
+    if (r.leadClassification !== r.ownerClassification && !normalise(r.comment)) error(where, 'disagreement without a comment');
+    const t = triage.find((x) => x.environment === r.environment && x.testCaseId === r.testCaseId);
+    if (!t) error(where, 'is not in triage.json');
+    else if (t.classification !== r.ownerClassification) error(where, `triage.json says "${t.classification}", the owner decided "${r.ownerClassification}"`);
+  }
+  if (FULL_MODES.includes(plan.mode) && !onlyModule) {
+    const { pending } = triageReviewOf(run);
+    for (const x of pending) warn('triage review pending', `${x.key} (${x.lead})`);
+    if (pending.length && run.detection) error('detection.json', 'was added before the triage review was finished');
+  }
+
   if (run.detection) {
     const expected = run.detection.expected ?? [];
     if (!/^[0-9a-f]{64}$/i.test(plan.benchmarkSha256 ?? '')) error('detection.json', 'plan.json has no valid benchmarkSha256, so the list was not fixed before the run');
@@ -217,7 +235,8 @@ function checkResults(runId) {
       seen.add(x.id);
       if (typeof x.inScope !== 'boolean') error('detection.json', `${x.id}: inScope must be true or false`);
       if (x.inScope) oneOf(`detection.json ${x.id}`, 'module', x.module, MODULES);
-      if (x.bugId && !bugById.has(x.bugId)) error('detection.json', `${x.id} refers to unknown ${x.bugId}`);
+      if (!Array.isArray(x.bugIds)) error('detection.json', `${x.id}: bugIds must be a list`);
+      else for (const id of x.bugIds) if (!bugById.has(id)) error('detection.json', `${x.id} refers to unknown ${id}`);
     }
   } else if (plan.benchmarkSha256) warn('detection.json', 'not added yet, detection rate is not measured');
 

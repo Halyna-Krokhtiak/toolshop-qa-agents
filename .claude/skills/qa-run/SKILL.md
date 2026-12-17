@@ -31,6 +31,7 @@ For any other argument show this table and stop.
 6. **Triage.**
    - Look at the screenshots of every `Fail` and at least 5 `Pass` (all of them if there are fewer).
    - Write `results/<run-id>/triage.json`.
+   - For `full` and `execute`: run the validator, give the user the items marked `triage review pending`, and wait for `triage-review.json` (`docs/benchmark.md`). Apply the decisions to `triage.json` and repeat until nothing is pending.
    - For each `Defect` use the bug ID from an earlier run if it is the same defect, otherwise the next unused number across all runs.
    - Ask `test-executor` to write the bug reports.
    - Pass the gate: `node scripts/validate.mjs results --run <run-id>`.
