@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   MODULES, ENVIRONMENTS, SEVERITIES, RUN_ID,
-  parseArgs, splitIds, moduleOf, loadRequirements, loadTestCases, loadRun, listRuns, count,
+  parseArgs, splitIds, moduleOf, loadRequirements, loadTestCases, loadRun, listRuns, count, exitCriteria, detectionOf, FULL_MODES,
 } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -29,8 +29,12 @@ if (!runId || !RUN_ID.test(runId)) {
   process.exit(1);
 }
 
-const { plan, triage, results, bugs } = loadRun(root, runId);
-const titles = new Map([...loadRequirements(root), ...loadTestCases(root)].map((x) => [x.id, x.title]));
+const run = loadRun(root, runId);
+const { plan, triage, results, bugs } = run;
+const requirements = loadRequirements(root);
+const titles = new Map([...requirements, ...loadTestCases(root)].map((x) => [x.id, x.title]));
+const criteria = FULL_MODES.includes(plan.mode) ? exitCriteria(run, new Map(requirements.map((r) => [r.id, r.fields.Priority]))) : null;
+const detection = detectionOf(run);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const find = (environment, id) => results.find((r) => r._environment === environment && r.testCaseId === id);
@@ -48,7 +52,7 @@ const verified = requirementIds.filter((id) => results.some((r) => isExecuted(r)
 const verdict = `${envs.map((e) => {
   const c = counts[e];
   return c.executed ? `on ${e}, ${c.Pass} of ${plural(c.executed, 'executed case')} passed` : `on ${e}, no case could be executed`;
-}).join('; ')}; ${plural(bugs.length, 'defect')} reported.`.replace(/^./, (c) => c.toUpperCase());
+}).join('; ')}; ${plural(bugs.length, 'defect')} reported${criteria ? `; exit criteria ${criteria.every((c) => c.met) ? 'met' : 'not met'}` : ''}.`.replace(/^./, (c) => c.toUpperCase());
 
 const badge = (status) => `<span class="badge ${esc(status.toLowerCase().replace(/\s+/g, '-'))}">${esc(status)}</span>`;
 const bugLink = (id) => `<a href="#${esc(id)}">${esc(id)}</a>`;
@@ -70,6 +74,19 @@ function cards() {
   const severities = SEVERITIES.map((s) => [s, bugs.filter((b) => b.severity === s).length]).filter(([, n]) => n).map(([s, n]) => `${n} ${s}`).join(' · ');
   return `${env}<div class="card"><h3>Defects</h3><p class="big">${bugs.length}</p><p class="muted">${severities || 'none reported'}</p></div>
     <div class="card"><h3>Requirements</h3><p class="big">${verified.length} / ${requirementIds.length}</p><p class="muted">in this run, verified by at least one executed case</p></div>`;
+}
+
+function exitTable() {
+  if (!criteria) return '<p>Thresholds apply only to full runs. This run covers part of the suite.</p>';
+  const rows = criteria.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${c.value === null ? 'not measured' : `${c.value.toFixed(1).replace(/\.0$/, '')}% (${c.part} of ${c.whole})`}</td><td>${c.atLeast ? '≥' : '≤'} ${c.limit}%</td><td><span class="badge ${c.met ? 'pass' : 'fail'}">${c.met ? 'Met' : 'Not met'}</span></td></tr>`);
+  return `<div class="scroll"><table><thead><tr><th>Measure</th><th>Result</th><th>Threshold</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
+function detectionSection() {
+  if (!detection) return '<p>Not measured: no list of expected defects was matched to this run.</p>';
+  const missed = detection.missed.map((x) => `${esc(x.id)} (${esc(x.module)})`).join(', ') || 'none';
+  return `<p>${detection.found} of ${plural(detection.inScope, 'expected in-scope defect')} found. The list was fixed before the run and was not shown to the agents or the QA Lead.</p>
+    <ul><li>Missed: ${missed}</li><li>Reported but not on the list: ${detection.additional.map((b) => bugLink(b.id)).join(', ') || 'none'}</li></ul>`;
 }
 
 function moduleTable() {
@@ -159,8 +176,10 @@ const html = `<!DOCTYPE html>
 <p class="verdict">${esc(verdict)}</p>
 <div class="cards">${cards()}</div>
 <p class="muted"><code>clean</code> is the reference version of the shop. <code>with-bugs</code> is a training version with intentional defects, published by the same author (testsmith-io). Blocked cases are not part of the pass rate.</p>
+<section><h2>Exit criteria</h2>${exitTable()}</section>
 <section><h2>Results by module</h2>${moduleTable()}</section>
 <section><h2>Defects</h2>${defects()}</section>
+<section><h2>Defect detection</h2>${detectionSection()}</section>
 ${otherFindings()}
 <section><h2>Traceability</h2>${matrix()}</section>
 <section><h2>What was not verified</h2>${limits()}</section>

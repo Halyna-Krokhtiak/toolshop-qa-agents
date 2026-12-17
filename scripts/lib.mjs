@@ -7,6 +7,12 @@ export const ENVIRONMENTS = ['clean', 'with-bugs'];
 export const SEVERITIES = ['Critical', 'Major', 'Minor', 'Trivial'];
 export const CASE_STATUSES = ['Pass', 'Fail', 'Flaky', 'Blocked'];
 export const CLASSIFICATIONS = ['Defect', 'Version difference', 'Test issue'];
+export const BLOCKED_BY = ['Planned limit', 'Environment', 'Other'];
+export const FULL_MODES = ['full', 'execute'];
+// Keep in step with section 9 of docs/test-strategy.md.
+export const THRESHOLDS = {
+  requirementCoverage: 100, executedCoverage: 75, executedP1: 100, unplannedBlocked: 5, flaky: 5, testIssue: 5, detection: 70,
+};
 export const RUN_ID = /^\d{8}-\d{4}$/;
 
 export function parseArgs(argv) {
@@ -133,6 +139,7 @@ export function loadRun(root, runId) {
     plan: readJson(path.join(dir, 'plan.json')),
     triage: fs.existsSync(triageFile) ? readJson(triageFile) : [],
     results,
+    detection: fs.existsSync(path.join(dir, 'detection.json')) ? readJson(path.join(dir, 'detection.json')) : null,
     bugs: loadBugs(root, runId),
   };
 }
@@ -143,4 +150,42 @@ export function count(results) {
   c.executed = c.Pass + c.Fail + c.Flaky;
   c.passRate = c.executed ? Math.round((c.Pass / c.executed) * 100) : null;
   return c;
+}
+
+export function detectionOf(run) {
+  if (!run.detection) return null;
+  const inScope = (run.detection.expected ?? []).filter((x) => x.inScope);
+  const matched = new Set((run.detection.expected ?? []).map((x) => x.bugId).filter(Boolean));
+  return {
+    inScope: inScope.length,
+    found: inScope.filter((x) => x.bugId).length,
+    missed: inScope.filter((x) => !x.bugId),
+    additional: run.bugs.filter((b) => !matched.has(b.id)),
+  };
+}
+
+// Exit criteria for a full run. `priorities` maps a requirement ID to its priority.
+export function exitCriteria(run, priorities) {
+  const { plan, results, triage } = run;
+  const all = plan.requirementIds ?? [];
+  const casesOf = (id) => results.filter((r) => splitIds(r.requirementId).includes(id));
+  const ran = (id) => casesOf(id).some((r) => ['Pass', 'Fail', 'Flaky'].includes(r.status));
+  const planned = (id) => casesOf(id).length > 0 && casesOf(id).every((r) => r.status === 'Blocked' && r.blockedBy === 'Planned limit');
+  const p1 = all.filter((id) => priorities.get(id) === 'P1' && !planned(id));
+  const c = count(results);
+  const d = detectionOf(run);
+  const row = (name, part, whole, key, atLeast) => {
+    const value = whole ? (part / whole) * 100 : null;
+    const limit = THRESHOLDS[key];
+    return { name, part, whole, value, limit, atLeast, met: value !== null && (atLeast ? value >= limit : value <= limit) };
+  };
+  return [
+    row('Requirement coverage', all.filter((id) => casesOf(id).length).length, all.length, 'requirementCoverage', true),
+    row('Executed coverage, all requirements', all.filter(ran).length, all.length, 'executedCoverage', true),
+    row('Executed coverage, P1 without a planned limit', p1.filter(ran).length, p1.length, 'executedP1', true),
+    row('Unplanned Blocked, of assigned cases', results.filter((r) => r.status === 'Blocked' && r.blockedBy !== 'Planned limit').length, c.total, 'unplannedBlocked', false),
+    row('Flaky, of executed cases', c.Flaky, c.executed, 'flaky', false),
+    row('Test issue, of executed cases', triage.filter((t) => t.classification === 'Test issue').length, c.executed, 'testIssue', false),
+    row('Detection rate on with-bugs', d?.found ?? 0, d?.inScope ?? 0, 'detection', true),
+  ];
 }

@@ -42,6 +42,8 @@ Step statuses: `Pass`, `Fail`, `Blocked`, `Not run`. After a failed step continu
 `Blocked` without opening the browser: cases with `Role: Customer` (the agents do not type account passwords) and cases that need a card or bank account number.
 An unavailable site or a locked account is `Blocked`, not `Fail`.
 
+For `Blocked` also set `blockedBy`: `Planned limit` for the two kinds above, `Environment` when the site or an account is unavailable, `Other` for everything else. For all other statuses it is `null`.
+
 # Output format
 
 The module file is a JSON array. Example from an invented bike rental product:
@@ -55,6 +57,7 @@ The module file is a JSON array. Example from an invented bike rental product:
     "role": "Guest",
     "status": "Fail",
     "attempts": 2,
+    "blockedBy": null,
     "steps": [
       {
         "number": 1,

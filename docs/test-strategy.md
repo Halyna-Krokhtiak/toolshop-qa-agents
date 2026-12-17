@@ -4,7 +4,7 @@
 
 1. Describe how the shop should behave for a guest shopper as verifiable requirements.
 2. Cover every requirement with at least one test case and run all cases on `clean`.
-3. Re-run P1 and P2 cases on `with-bugs` to find out whether the process detects real defects.
+3. Re-run P1 and P2 cases on `with-bugs` and find at least 70% of the in-scope defects on a list that was fixed before the run and that neither the agents nor the QA Lead have seen (section 12).
 4. Keep a trace from every bug to a test case and from there to a requirement.
 
 | Environment | URL | Use |
@@ -26,6 +26,7 @@
 | Registration, password reset and change | Would create or alter accounts on a public site |
 | Payment methods that need a card or account number | The agents do not enter such numbers, even invented ones |
 | API, load, security attacks | Different goals and tools; load and attacks are not acceptable on a public site |
+| Mobile and tablet viewports | Rated P3 for this project: the demo checks functions, not layout. Excluded from all runs |
 | Chat, product comparison, live activity, other languages, external links | Not part of the main purchase path |
 
 ## 3. Product risks
@@ -90,7 +91,21 @@ Priority belongs to requirements and cases; severity belongs to defects.
 
 **Entry to execution:** requirements and cases passed their gates; the site opens in Edge.
 
-**Exit:** every assigned case has a result; every `Pass` and `Fail` has a screenshot; every `Fail` is triaged; `validate.mjs` reports no errors.
+**Exit, completeness (every run):** every assigned case has a result; every `Pass` and `Fail` has a screenshot; every `Fail` is triaged; `validate.mjs` reports no errors.
+
+**Exit, quality (full runs):**
+
+| Measure | Threshold |
+|---|---|
+| Requirement coverage | 100% |
+| Executed coverage, all requirements | ≥ 75% |
+| Executed coverage, P1 requirements without a planned limit | 100% |
+| Unplanned `Blocked` / assigned cases | ≤ 5% |
+| `Flaky` / executed cases | ≤ 5% |
+| `Test issue` / executed cases | ≤ 5% |
+| Detection rate on `with-bugs` | ≥ 70% |
+
+A run that misses a threshold is still reported, with the verdict "exit criteria not met". A threshold is not changed after the run has started. Pass rate has no threshold on purpose: it describes the site, and a target would reward weak cases. The values are starting points, to be reviewed after the first full run.
 
 **Stop the run** when the site is unavailable on two checks five minutes apart, or when three cases in a row are `Blocked` for the same unexpected environment reason. The planned sign-in and payment limits do not count.
 
@@ -117,13 +132,25 @@ Work that fails a gate returns to the same agent, at most twice. After that the 
 
 ## 12. Metrics
 
-- **Requirement coverage:** requirements with at least one case / all requirements.
+- **Requirement coverage:** requirements with at least one assigned case / all requirements.
 - **Executed coverage:** requirements with at least one `Pass`, `Fail` or `Flaky` result / all requirements.
 - **Pass rate:** `Pass` / (`Pass` + `Fail` + `Flaky`). `Blocked` is excluded and always shown next to it.
+- **Planned limit:** a `Blocked` case that needs sign-in or a card or account number. All other `Blocked` cases are unplanned.
 - **Defects by severity.**
+- **Detection rate:** expected in-scope defects matched to a bug report / all expected in-scope defects. Missed defects are listed next to it.
+
+**How detection stays blind:**
+
+1. The project owner keeps the list of expected defects outside the repository. The QA Lead and the agents never see it.
+2. Before the first `with-bugs` run the owner marks each item as in scope (a guest can see it in a module from section 2) or not, and gives the QA Lead only the file's SHA-256. It is stored in `plan.json`, so a later change to the list would show.
+3. After the bug reports are committed, the owner matches them to the list. The bug reports no longer change.
+4. The result contains only item IDs, modules and matched bugs, so it does not give hints to later runs.
+
+Items that only a P3 case could reveal stay in scope and count as missed. Bugs that are not on the list are reported as additional findings and do not raise the rate. Without a list the rate is "not measured" and goal 3 is not met. Steps and file format: `docs/benchmark.md`.
 
 ## 13. Known limitations
 
 - Signed-in behaviour and some payment methods are not verified.
-- One browser and one viewport.
+- **P3 cases do not run on `with-bugs`.** This saves time, but defects that only a P3 case would reveal are missed there.
+- One browser and one desktop viewport; mobile and tablet layouts are not checked.
 - The `with-bugs` site announces its purpose in its own address and banner, so the executor is not fully blind. It is not told that defects are expected, and it must prove each result.

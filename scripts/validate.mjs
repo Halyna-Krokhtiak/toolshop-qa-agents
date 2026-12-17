@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  MODULES, ENVIRONMENTS, SEVERITIES, CASE_STATUSES, CLASSIFICATIONS, RUN_ID,
-  parseArgs, splitIds, normalise, moduleOf, loadRequirements, loadTestCases, loadBugs, loadRun, listRuns, count,
+  MODULES, ENVIRONMENTS, SEVERITIES, CASE_STATUSES, CLASSIFICATIONS, BLOCKED_BY, FULL_MODES, RUN_ID,
+  parseArgs, splitIds, normalise, moduleOf, loadRequirements, loadTestCases, loadBugs, loadRun, listRuns, count, exitCriteria,
 } from './lib.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -147,7 +147,11 @@ function checkResults(runId) {
     if (r.status !== 'Blocked') {
       if (!evidence.length) error(where, `${r.status} without a screenshot`);
       for (const name of ['startedAt', 'finishedAt']) if (Number.isNaN(Date.parse(r[name] ?? ''))) error(where, `${name} is not a valid time`);
-    } else if (!normalise(r.notes)) error(where, 'Blocked without a reason in notes');
+    } else {
+      if (!normalise(r.notes)) error(where, 'Blocked without a reason in notes');
+      oneOf(where, 'blockedBy', r.blockedBy, BLOCKED_BY);
+      if (r.role === 'Customer' && r.blockedBy !== 'Planned limit') error(where, 'Customer case must be blocked by Planned limit');
+    }
     if (r.status === 'Pass' && steps.some((s) => s.status !== 'Pass')) error(where, 'Pass, but not every step passed');
     if (r.status === 'Fail' && !steps.some((s) => s.status === 'Fail')) error(where, 'Fail, but no step failed');
     if (['Fail', 'Flaky'].includes(r.status) && !(r.attempts >= 2)) error(where, `${r.status} needs two attempts`);
@@ -156,6 +160,14 @@ function checkResults(runId) {
   for (const environment of ENVIRONMENTS) {
     for (const id of plan.assignments?.[environment] ?? []) {
       if ((!onlyModule || moduleOf(id) === onlyModule) && !byKey.has(key(environment, id))) error(key(environment, id), 'was assigned but has no result');
+    }
+  }
+
+  if (FULL_MODES.includes(plan.mode) && !onlyModule) {
+    for (const r of requirements) if (!plan.requirementIds?.includes(r.id)) error('plan.json', `requirementIds does not list ${r.id}`);
+    for (const t of testCases) {
+      if (!plan.assignments?.clean?.includes(t.id)) error('plan.json', `${t.id} is not assigned to clean`);
+      if (t.fields.Priority !== 'P3' && !plan.assignments?.['with-bugs']?.includes(t.id)) error('plan.json', `${t.id} is not assigned to with-bugs`);
     }
   }
 
@@ -192,6 +204,27 @@ function checkResults(runId) {
     for (const file of b.evidence) if (!exists(file)) error(where, `screenshot not found: ${file}`);
     const before = earlier.find((x) => x.id === b.id);
     if (before && !before.testCases.some((id) => b.testCases.includes(id))) error(where, `ID was used for another defect in run ${before.run}`);
+  }
+
+  if (run.detection) {
+    const expected = run.detection.expected ?? [];
+    if (!/^[0-9a-f]{64}$/i.test(plan.benchmarkSha256 ?? '')) error('detection.json', 'plan.json has no valid benchmarkSha256, so the list was not fixed before the run');
+    else if (run.detection.benchmarkSha256?.toLowerCase() !== plan.benchmarkSha256.toLowerCase()) error('detection.json', 'benchmarkSha256 differs from plan.json: the list changed after the run started');
+    const seen = new Set();
+    for (const x of expected) {
+      if (!/^EXP-\d{3}$/.test(x.id ?? '')) error('detection.json', `invalid ID "${x.id}"`);
+      if (seen.has(x.id)) error('detection.json', `duplicate ID ${x.id}`);
+      seen.add(x.id);
+      if (typeof x.inScope !== 'boolean') error('detection.json', `${x.id}: inScope must be true or false`);
+      if (x.inScope) oneOf(`detection.json ${x.id}`, 'module', x.module, MODULES);
+      if (x.bugId && !bugById.has(x.bugId)) error('detection.json', `${x.id} refers to unknown ${x.bugId}`);
+    }
+  } else if (plan.benchmarkSha256) warn('detection.json', 'not added yet, detection rate is not measured');
+
+  if (FULL_MODES.includes(plan.mode) && !onlyModule) {
+    for (const c of exitCriteria(run, new Map(requirements.map((r) => [r.id, r.fields.Priority])))) {
+      if (!c.met) warn('exit criterion not met', `${c.name}: ${c.value === null ? 'not measured' : `${c.value.toFixed(1)}%`}, threshold ${c.atLeast ? '>=' : '<='} ${c.limit}%`);
+    }
   }
 
   for (const environment of ENVIRONMENTS) {

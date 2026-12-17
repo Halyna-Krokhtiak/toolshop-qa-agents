@@ -25,6 +25,8 @@ Project files are in English. Talk to the project owner in Ukrainian.
 - **No card or bank account numbers**, even invented ones. Cases that need them are `Blocked`.
 - **No account creation, password reset or admin area.**
 - **No hints.** Do not open the Testing Guide, the Bug Hunting Guide, the documentation or the source repository. Do not give agents, or write in files, any prior knowledge of defects.
+- **Blind list.** The project owner keeps the list of expected defects. Never ask for its content, open it or guess it; you get only its SHA-256. See `docs/benchmark.md`.
+- **Thresholds** are in section 9 of the strategy and in `scripts/lib.mjs`. Do not change them after a run has started.
 - **Executor briefing:** give only the URL, environment name, run ID and case IDs. Never say that defects are expected.
 - **Honest results.** Every figure comes from the JSON files. Do not adjust cases or results to get a preferred outcome. An honest `Blocked` is better than an invented `Pass`.
 
@@ -41,13 +43,20 @@ A run ID is the local start time, `YYYYMMDD-HHMM`. Runs never overwrite each oth
 ```json
 {
   "runId": "20260101-0900",
-  "mode": "smoke",
+  "mode": "full",
   "browser": "Microsoft Edge",
   "viewport": "1440x900",
+  "requirementIds": ["REQ-CART-001"],
+  "benchmarkSha256": null,
   "assignments": { "clean": ["TC-CART-001"], "with-bugs": ["TC-CART-001"] },
   "limitations": ["Signed-in behaviour was not verified."]
 }
 ```
+
+- `mode`: `full`, `execute`, `smoke` or a module name. Thresholds apply to `full` and `execute`.
+- `requirementIds`: every requirement that exists at the start, for the selected modules.
+- `benchmarkSha256`: from the project owner, or `null` when there is no list.
+- `limitations`: always include the ones from section 13 of the strategy that apply to the run. If `with-bugs` is assigned, say that P3 cases did not run there.
 
 `results/<run-id>/triage.json`, one entry per `Fail`; `bugId` only for `Defect`:
 
@@ -64,6 +73,8 @@ A run ID is the local start time, `YYYYMMDD-HHMM`. Runs never overwrite each oth
 ```
 
 Classifications: `Defect`, `Version difference`, `Test issue`.
+
+`results/<run-id>/detection.json` is written by the project owner, after the bug reports are committed.
 
 ## Quality gates
 
