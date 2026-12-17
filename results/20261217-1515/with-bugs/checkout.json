@@ -1,0 +1,20 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-001", "requirementId": "REQ-CHECKOUT-001", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"", "actual": "The checkout step \"Sign in\" is shown with the form \"Customer login\" only (\"Your Email *\", \"Your Password *\", \"Login\", \"Register your account\", \"Forgot your Password?\"). The tab \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The three fields show the entered values", "actual": "Not carried out: there is no tab \"Continue as Guest\" and no guest form", "status": "Not run" },
+      { "number": 4, "expected": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown and the button \"Proceed to checkout\" is shown below it", "actual": "Not carried out: there is no button \"Continue as Guest\"", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-001_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-001_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-001_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-001_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-17T16:17:26Z", "finishedAt": "2026-12-17T16:19:00Z",
+    "notes": "Same result in both attempts. finishedAt is the last named page snapshot; the 30 second wait for the tab in the second attempt ended after it. Outside the expected results: the message \"Oeps, something went wrong.\" is shown after \"Add to cart\"."
+  }
+]
