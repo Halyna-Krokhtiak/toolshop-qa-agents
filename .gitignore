@@ -1,0 +1,6 @@
+node_modules/
+*.exe
+# Playwright MCP working files (named screenshots are kept)
+evidence/*.yml
+evidence/*.log
+evidence/phase0_*
