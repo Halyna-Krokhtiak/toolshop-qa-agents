@@ -1,0 +1,50 @@
+{
+  "runId": "20261217-1239",
+  "mode": "auth",
+  "browser": "Microsoft Edge",
+  "viewport": "1440x900",
+  "requirementIds": [
+    "REQ-AUTH-001",
+    "REQ-AUTH-002",
+    "REQ-AUTH-003",
+    "REQ-AUTH-004",
+    "REQ-AUTH-005",
+    "REQ-AUTH-006",
+    "REQ-AUTH-007",
+    "REQ-AUTH-008",
+    "REQ-AUTH-009",
+    "REQ-AUTH-010"
+  ],
+  "benchmarkSha256": null,
+  "assignments": {
+    "clean": [
+      "TC-AUTH-001",
+      "TC-AUTH-002",
+      "TC-AUTH-003",
+      "TC-AUTH-004",
+      "TC-AUTH-005",
+      "TC-AUTH-006",
+      "TC-AUTH-007",
+      "TC-AUTH-008",
+      "TC-AUTH-009",
+      "TC-AUTH-010"
+    ],
+    "with-bugs": [
+      "TC-AUTH-001",
+      "TC-AUTH-002",
+      "TC-AUTH-003",
+      "TC-AUTH-004",
+      "TC-AUTH-005",
+      "TC-AUTH-006",
+      "TC-AUTH-007",
+      "TC-AUTH-008",
+      "TC-AUTH-009"
+    ]
+  },
+  "limitations": [
+    "Signed-in behaviour was not verified: the agents do not type account passwords.",
+    "P3 cases do not run on with-bugs, so defects that only a P3 case would reveal are missed there.",
+    "One browser and one desktop viewport; mobile and tablet layouts are not checked.",
+    "The database is public and shared, so results can differ between runs."
+  ]
+}
