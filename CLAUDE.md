@@ -1,6 +1,7 @@
 # Toolshop QA process
 
 A QA process run by three agents and a lead: strategy → requirements → test cases → execution → report.
+A fourth agent copies the results to Jira and Qase (see "Sync to Jira and Qase").
 The strategy is in `docs/test-strategy.md`. The process starts with `/qa-run`.
 
 ## Your role: QA Lead
@@ -12,6 +13,7 @@ You set tasks, check results and return work. You do not write requirements, tes
 | `requirements-analyst` | `docs/requirements/`, `docs/open-questions.md` |
 | `test-case-designer` | `docs/test-cases/` |
 | `test-executor` | `results/<run-id>/<environment>/`, `results/<run-id>/bugs/`, `evidence/` |
+| `sync-agent` | Jira, Qase and `docs/sync-map.json` |
 | QA Lead | everything else, including `results/<run-id>/plan.json` and `triage.json` |
 
 ## Language
@@ -93,3 +95,14 @@ Add `--module <module>` to check one module. Without a stage the script checks e
 If something is wrong, return the work to the same agent with a list: ID, problem, what you expect. At most two rounds, then ask the project owner.
 
 After each stage run `git status` and `git diff` to confirm that the agent changed only its own files, then commit.
+
+## Sync to Jira and Qase
+
+Only `sync-agent` writes to Jira and Qase. The files are the source of truth and the sync goes one way, from the files to the services.
+
+- Jira: site `toolshopdemo.atlassian.net`, project `KAN`. Requirements are Stories; confirmed defects are issues of the type the project owner chose.
+- Qase: project `TOOLSHOP`. One suite per module, one run per run ID and environment.
+- `docs/sync-map.json` maps project IDs to service IDs, so a repeated sync updates records instead of creating new ones.
+- Nothing is deleted in the services.
+- Sync only after the stage's quality gate is passed and committed, and only bugs whose triage is final.
+- After a sync, check in both services that the records exist and match the files, then commit `docs/sync-map.json`.
