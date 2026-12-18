@@ -1,0 +1,292 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-005",
+    "environment": "clean",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-002"
+    ],
+    "rationale": "The order is rejected, but the page gives no reason and still shows \"Payment was successful\", so the customer cannot tell whether the order exists."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006",
+    "environment": "clean",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-003"
+    ],
+    "rationale": "The payment step shows no amount, so the customer agrees to pay without seeing the final sum."
+  },
+  {
+    "testCaseId": "TC-AUTH-001",
+    "environment": "with-bugs",
+    "classification": "Version difference",
+    "rationale": "The fields are named \"Your E-mail *\" and \"Your password *\". The meaning is the same and the form works, so the user loses nothing."
+  },
+  {
+    "testCaseId": "TC-AUTH-002",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-001"
+    ],
+    "rationale": "Same defect as in run 20261217-1239: the form does not check its fields and shows only the general message."
+  },
+  {
+    "testCaseId": "TC-AUTH-003",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-001"
+    ],
+    "rationale": "Same defect: a malformed email gives only the general message."
+  },
+  {
+    "testCaseId": "TC-AUTH-008",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-001"
+    ],
+    "rationale": "Same defect: a two-character password gives only the general message."
+  },
+  {
+    "testCaseId": "TC-AUTH-011",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-001"
+    ],
+    "rationale": "Same defect: an empty password field gives only the general message."
+  },
+  {
+    "testCaseId": "TC-CATALOG-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-004"
+    ],
+    "rationale": "\"Price (Low - High)\" lists prices from high to low, so the customer looking for the cheapest product sees the most expensive first."
+  },
+  {
+    "testCaseId": "TC-CATALOG-003",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-005"
+    ],
+    "rationale": "With the range 1 - 20 the list still shows products up to $125.23: the price range has no effect."
+  },
+  {
+    "testCaseId": "TC-CATALOG-004",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-005"
+    ],
+    "rationale": "Same defect, with the slider set by keyboard."
+  },
+  {
+    "testCaseId": "TC-CART-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-006",
+      "BUG-007"
+    ],
+    "rationale": "The plus button on the product page does not change the quantity, and adding shows an error message although the product is added."
+  },
+  {
+    "testCaseId": "TC-CART-002",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-008"
+    ],
+    "rationale": "The line total shows $00.00 instead of price times quantity."
+  },
+  {
+    "testCaseId": "TC-CART-003",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-007",
+      "BUG-008",
+      "BUG-009"
+    ],
+    "rationale": "Error message after adding, line total $00.00, and no confirmation of the quantity change."
+  },
+  {
+    "testCaseId": "TC-CART-004",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-006",
+      "BUG-008",
+      "BUG-010"
+    ],
+    "rationale": "The quantity -3 is accepted; the line total is $00.00; the plus button did not work."
+  },
+  {
+    "testCaseId": "TC-CART-005",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-006",
+      "BUG-008",
+      "BUG-010"
+    ],
+    "rationale": "The quantity 0 is accepted and the cart total becomes $0.00; the line total is $00.00; the plus button did not work."
+  },
+  {
+    "testCaseId": "TC-CART-006",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-008",
+      "BUG-011"
+    ],
+    "rationale": "1000 becomes 10 instead of 99 without a message; the line total is $00.00."
+  },
+  {
+    "testCaseId": "TC-CART-007",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-008",
+      "BUG-011"
+    ],
+    "rationale": "100 becomes 10 instead of 99 without a message; the line total is $00.00."
+  },
+  {
+    "testCaseId": "TC-CART-008",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-007",
+      "BUG-008",
+      "BUG-009",
+      "BUG-011"
+    ],
+    "rationale": "99 becomes 10, so the customer cannot order the allowed 99; error message after adding, no confirmation, line total $00.00."
+  },
+  {
+    "testCaseId": "TC-CART-009",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-006",
+      "BUG-007",
+      "BUG-012"
+    ],
+    "rationale": "The button with the cross does not remove the product; the plus button did not work; error message after adding."
+  },
+  {
+    "testCaseId": "TC-CART-010",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-007",
+      "BUG-009"
+    ],
+    "rationale": "The cart is kept after the reload, but adding shows an error message and the quantity change is not confirmed."
+  },
+  {
+    "testCaseId": "TC-CART-011",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-007",
+      "BUG-008"
+    ],
+    "rationale": "Error message after adding; the line total stays $00.00 for quantities 4 and 2."
+  },
+  {
+    "testCaseId": "TC-CART-012",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-012"
+    ],
+    "rationale": "The button with the cross does not remove the last product, so the cart cannot be emptied."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-002",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-003",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-004",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-005",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-007",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-013"
+    ],
+    "rationale": "The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy at all."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-006",
+      "BUG-013"
+    ],
+    "rationale": "No guest option at the sign-in step; the plus button did not work."
+  },
+  {
+    "testCaseId": "TC-CONTACT-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": [
+      "BUG-014"
+    ],
+    "rationale": "\"Subject is required\" appears although \"Warranty\" is selected, so a complete message cannot be sent. The label \"Message\" without an asterisk is a version difference."
+  },
+  {
+    "testCaseId": "TC-CONTACT-002",
+    "environment": "with-bugs",
+    "classification": "Version difference",
+    "rationale": "Only the label differs (\"Message\" without an asterisk); the length check under test works."
+  }
+]
