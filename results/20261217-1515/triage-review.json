@@ -1,0 +1,219 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-005",
+    "environment": "clean",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-002. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006",
+    "environment": "clean",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-003. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-AUTH-001",
+    "environment": "with-bugs",
+    "leadClassification": "Version difference",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect, agreed with the lead. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-AUTH-002",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect: this may be the design of this version, one general message for all invalid inputs. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-AUTH-003",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect: this may be the design of this version, one general message for all invalid inputs. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-AUTH-008",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect: this may be the design of this version, one general message for all invalid inputs. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-AUTH-011",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect: this may be the design of this version, one general message for all invalid inputs. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CATALOG-001",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-004. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CATALOG-003",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-005. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CATALOG-004",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-005. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-001",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-006, BUG-007. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-002",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-008. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-003",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-007, BUG-008, BUG-009. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-004",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-006, BUG-008, BUG-010. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-005",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-006, BUG-008, BUG-010. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-006",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-008, BUG-011. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-007",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-008, BUG-011. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-008",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-007, BUG-008, BUG-009, BUG-011. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-009",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-006, BUG-007, BUG-012. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-010",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-007, BUG-009. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-011",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-007, BUG-008. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CART-012",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-012. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-002",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-003",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-004",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-005",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-007",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-006, BUG-013. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CONTACT-001",
+    "environment": "with-bugs",
+    "leadClassification": "Defect",
+    "ownerClassification": "Defect",
+    "comment": "Confirmed: BUG-014. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  },
+  {
+    "testCaseId": "TC-CONTACT-002",
+    "environment": "with-bugs",
+    "leadClassification": "Version difference",
+    "ownerClassification": "Version difference",
+    "comment": "Not a defect, agreed with the lead. Owner decision in the triage review document, 2026-12-18, transcribed by the QA Lead."
+  }
+]

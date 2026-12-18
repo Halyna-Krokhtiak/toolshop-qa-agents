@@ -26,38 +26,26 @@
   {
     "testCaseId": "TC-AUTH-002",
     "environment": "with-bugs",
-    "classification": "Defect",
-    "bugIds": [
-      "BUG-001"
-    ],
-    "rationale": "Same defect as in run 20261217-1239: the form does not check its fields and shows only the general message."
+    "classification": "Version difference",
+    "rationale": "Owner decision: not a defect. This version shows one general message, \"Invalid email or password\", for all invalid inputs, which may be its design."
   },
   {
     "testCaseId": "TC-AUTH-003",
     "environment": "with-bugs",
-    "classification": "Defect",
-    "bugIds": [
-      "BUG-001"
-    ],
-    "rationale": "Same defect: a malformed email gives only the general message."
+    "classification": "Version difference",
+    "rationale": "Owner decision: not a defect. This version shows one general message, \"Invalid email or password\", for all invalid inputs, which may be its design."
   },
   {
     "testCaseId": "TC-AUTH-008",
     "environment": "with-bugs",
-    "classification": "Defect",
-    "bugIds": [
-      "BUG-001"
-    ],
-    "rationale": "Same defect: a two-character password gives only the general message."
+    "classification": "Version difference",
+    "rationale": "Owner decision: not a defect. This version shows one general message, \"Invalid email or password\", for all invalid inputs, which may be its design."
   },
   {
     "testCaseId": "TC-AUTH-011",
     "environment": "with-bugs",
-    "classification": "Defect",
-    "bugIds": [
-      "BUG-001"
-    ],
-    "rationale": "Same defect: an empty password field gives only the general message."
+    "classification": "Version difference",
+    "rationale": "Owner decision: not a defect. This version shows one general message, \"Invalid email or password\", for all invalid inputs, which may be its design."
   },
   {
     "testCaseId": "TC-CATALOG-001",
