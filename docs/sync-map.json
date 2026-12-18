@@ -1,0 +1,61 @@
+{
+  "jira": { "site": "toolshopdemo.atlassian.net", "cloudId": "b693f948-97d9-42e6-b5e8-d330cc2df878", "project": "KAN" },
+  "qase": { "project": "TOOLSHOP" },
+  "requirements": {
+    "REQ-AUTH-001": { "jiraKey": "KAN-4", "syncedAt": "2026-12-18T15:28:53Z" },
+    "REQ-AUTH-002": { "jiraKey": "KAN-5", "syncedAt": "2026-12-18T15:29:02Z" },
+    "REQ-AUTH-003": { "jiraKey": "KAN-6", "syncedAt": "2026-12-18T15:29:10Z" },
+    "REQ-AUTH-004": { "jiraKey": "KAN-7", "syncedAt": "2026-12-18T15:29:17Z" },
+    "REQ-AUTH-005": { "jiraKey": "KAN-8", "syncedAt": "2026-12-18T15:29:25Z" },
+    "REQ-AUTH-006": { "jiraKey": "KAN-9", "syncedAt": "2026-12-18T15:29:33Z" },
+    "REQ-AUTH-007": { "jiraKey": "KAN-10", "syncedAt": "2026-12-18T15:29:41Z" },
+    "REQ-AUTH-008": { "jiraKey": "KAN-11", "syncedAt": "2026-12-18T15:29:50Z" },
+    "REQ-AUTH-009": { "jiraKey": "KAN-12", "syncedAt": "2026-12-18T15:29:59Z" },
+    "REQ-AUTH-010": { "jiraKey": "KAN-13", "syncedAt": "2026-12-18T15:30:09Z" },
+    "REQ-AUTH-011": { "jiraKey": "KAN-14", "syncedAt": "2026-12-18T15:30:19Z" }
+  },
+  "suites": {
+    "auth": { "qaseId": 1 }
+  },
+  "testCases": {
+    "TC-AUTH-001": { "qaseId": 1, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-002": { "qaseId": 2, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-003": { "qaseId": 3, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-004": { "qaseId": 4, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-005": { "qaseId": 5, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-006": { "qaseId": 6, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-007": { "qaseId": 7, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-008": { "qaseId": 8, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-009": { "qaseId": 9, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-010": { "qaseId": 10, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" },
+    "TC-AUTH-011": { "qaseId": 11, "jiraLinked": false, "syncedAt": "2026-12-18T15:31:00Z" }
+  },
+  "runs": {
+    "20261217-1515/clean": { "qaseRunId": 1 },
+    "20261217-1515/with-bugs": { "qaseRunId": 2 }
+  },
+  "results": {
+    "20261217-1515/clean/TC-AUTH-001": { "status": "Pass", "qaseResultHash": "fc4c6f2c5359c0790d98a65f3a334f0abbc2bfaa", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-002": { "status": "Pass", "qaseResultHash": "6788819a200ed56e783917094e21695b7ab53d18", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-003": { "status": "Pass", "qaseResultHash": "288bd7a6efadfc9d139f8486b00a845ff7d72e21", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-004": { "status": "Pass", "qaseResultHash": "be9ceaf63e1eb5f07d52ebc78800120db24ad80b", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-005": { "status": "Pass", "qaseResultHash": "82bac7acb172835b211028896110869428165baa", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-006": { "status": "Pass", "qaseResultHash": "f793f0acf6ef974e23e8cd41b2053bd0b276fb97", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-007": { "status": "Blocked", "qaseResultHash": "c0b9c6a1b7f80647376141680c731ebb958f5811", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-008": { "status": "Pass", "qaseResultHash": "fd30c220208b241d356926956ce8844679b78c36", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-009": { "status": "Blocked", "qaseResultHash": "cbfb2b4107dd20c582f384bcc01d7fb069804785", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-010": { "status": "Pass", "qaseResultHash": "a9a85a71e6c87ee1ce235d1e05b13c8643624409", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/clean/TC-AUTH-011": { "status": "Pass", "qaseResultHash": "0d67ac022c0b2b6741d0404be16ead5ae58a850f", "syncedAt": "2026-12-18T15:35:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-001": { "status": "Fail", "qaseResultHash": "1521cab33fa422ff943849922e14fd7eff4ab8a4", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-002": { "status": "Fail", "qaseResultHash": "905323cc839c167604c0197c48a546ec9dc13cb6", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-003": { "status": "Fail", "qaseResultHash": "9e582b9da58115e43f7a0025ed574ec597e90789", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-004": { "status": "Pass", "qaseResultHash": "7f12a5aaf4576e6fc7c316beec2da2debb4c1bc4", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-005": { "status": "Pass", "qaseResultHash": "3f242affd4549022ab84aa140b0eecc57c628bd7", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-006": { "status": "Pass", "qaseResultHash": "e6816df60a7bd596b99acd56b16c7ea0d61274c2", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-007": { "status": "Blocked", "qaseResultHash": "523185cc502c4c102d77b82605d6eef995cc1460", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-008": { "status": "Fail", "qaseResultHash": "348984dfff88d473fde8b37ff1423e90c82f6a21", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-009": { "status": "Blocked", "qaseResultHash": "3811c80f88b1fb8a56a5e2bdc9033838a1ec20da", "syncedAt": "2026-12-18T15:37:00Z" },
+    "20261217-1515/with-bugs/TC-AUTH-011": { "status": "Fail", "qaseResultHash": "815df69f208a3145d05284c9bfbc2b7b214336c1", "syncedAt": "2026-12-18T15:37:00Z" }
+  },
+  "bugs": {}
+}
