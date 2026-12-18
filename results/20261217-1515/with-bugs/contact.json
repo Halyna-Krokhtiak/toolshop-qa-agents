@@ -1,0 +1,65 @@
+[
+  {
+    "testCaseId": "TC-CONTACT-001", "requirementId": "REQ-CONTACT-001", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown with the field \"Message *\" and the button \"Send\"", "actual": "The contact form \"Contact\" is shown with the button \"Send\". The message field has the label \"Message\" (no asterisk) and the placeholder \"Massage\"; no field \"Message *\" is shown", "status": "Fail" },
+      { "number": 2, "expected": "The fields show the entered values and the subject is \"Warranty\"", "actual": "First name shows \"Quinn\", last name \"Tester\", email \"quinn.tester@example.com\" and the subject list shows \"Warranty\"", "status": "Pass" },
+      { "number": 3, "expected": "The field shows exactly this text", "actual": "The message field shows \"QA training message, please ignore it. Thank you!!\"", "status": "Pass" },
+      { "number": 4, "expected": "The text \"Thanks for your message! We will contact you shortly.\" is shown instead of the form", "actual": "The form stays on the page. The subject list still shows \"Warranty\" but is marked red with the message \"Subject is required\" under it. The text \"Thanks for your message! We will contact you shortly.\" did not appear within 30 seconds", "status": "Fail" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-001_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:54:43Z", "finishedAt": "2026-12-18T08:57:13Z",
+    "notes": "Same result in both attempts. The selected subject \"Warranty\" is rejected with \"Subject is required\", so no message was sent in either attempt. Step 1 doubt: the case expects a field \"Message *\"; the page labels it \"Message\" and the other labels have no asterisk either, so this may be a wording difference in the case rather than a defect. In attempt 1 my first click on \"Send\" was rejected by the browser tool (stale element reference) and did not reach the page; \"Send\" was then selected once. Outside the expected results: the message placeholder reads \"Massage\" and the header link reads \"Contakt\"."
+  },
+  {
+    "testCaseId": "TC-CONTACT-002", "requirementId": "REQ-CONTACT-002", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown with the field \"Message *\" and the button \"Send\"", "actual": "The contact form \"Contact\" is shown with the button \"Send\". The message field has the label \"Message\" (no asterisk) and the placeholder \"Massage\"; no field \"Message *\" is shown", "status": "Fail" },
+      { "number": 2, "expected": "The fields show the entered values and the subject is \"Warranty\"", "actual": "First name shows \"Quinn\", last name \"Tester\", email \"quinn.tester@example.com\" and the subject list shows \"Warranty\"", "status": "Pass" },
+      { "number": 3, "expected": "The field shows exactly this text", "actual": "The message field shows \"1234567890123456789012345678901234567890123456789\"", "status": "Pass" },
+      { "number": 4, "expected": "The text \"Message must be minimal 50 characters\" is shown under the \"Message *\" field and the form is still shown", "actual": "The text \"Message must be minimal 50 characters\" is shown under the message field and the form is still shown. In addition \"Subject is required\" is shown under the subject list, which still shows \"Warranty\"", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step4.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step3_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-002_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:57:45Z", "finishedAt": "2026-12-18T08:58:12Z",
+    "notes": "Same result in both attempts. The only difference is the label of the message field in step 1 (\"Message\" instead of \"Message *\"); see the doubt in TC-CONTACT-001. The length check itself works as expected. Outside the expected results: \"Subject is required\" is shown although \"Warranty\" is selected."
+  },
+  {
+    "testCaseId": "TC-CONTACT-003", "requirementId": "REQ-CONTACT-003", "environment": "with-bugs", "role": "Guest",
+    "status": "Pass", "attempts": 1, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The contact form is shown, no field is filled in and no subject is selected", "actual": "The contact form is shown; first name, last name, email and message show only their placeholders and the subject list shows \"Select a subject\"", "status": "Pass" },
+      { "number": 2, "expected": "The message \"First name is required\" is shown under the field \"First name\"", "actual": "After one click on \"Send\" the message \"First name is required\" is shown under the field \"First name\"", "status": "Pass" },
+      { "number": 3, "expected": "The message \"Last name is required\" is shown under the field \"Last name\"", "actual": "The message \"Last name is required\" is shown under the field \"Last name\"", "status": "Pass" },
+      { "number": 4, "expected": "The message \"Email is required\" is shown under the field \"Email address\"", "actual": "The message \"Email is required\" is shown under the field \"Email address\"", "status": "Pass" },
+      { "number": 5, "expected": "The message \"Subject is required\" is shown under the field \"Subject\"", "actual": "The message \"Subject is required\" is shown under the field \"Subject\", which shows \"Select a subject\"", "status": "Pass" },
+      { "number": 6, "expected": "The message \"Message is required\" is shown under the field \"Message *\"", "actual": "The message \"Message is required\" is shown under the message field (label \"Message\", placeholder \"Massage\")", "status": "Pass" },
+      { "number": 7, "expected": "The form is still shown and the text \"Thanks for your message! We will contact you shortly.\" is not shown", "actual": "The form with the button \"Send\" is still shown; no text containing \"Thanks\" is on the page", "status": "Pass" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-003_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CONTACT-003_step7.png"
+    ],
+    "startedAt": "2026-12-18T08:58:42Z", "finishedAt": "2026-12-18T08:58:44Z",
+    "notes": "Steps 2 to 7 are shown in one full-page screenshot (step7). The message field is labelled \"Message\", not \"Message *\"; the message under it was checked, so step 6 is Pass (see the doubt in TC-CONTACT-001)."
+  }
+]

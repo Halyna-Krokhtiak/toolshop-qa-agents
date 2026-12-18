@@ -16,5 +16,129 @@
     ],
     "startedAt": "2026-12-17T16:17:26Z", "finishedAt": "2026-12-17T16:19:00Z",
     "notes": "Same result in both attempts. finishedAt is the last named page snapshot; the 30 second wait for the tab in the second attempt ended after it. Outside the expected results: the message \"Oeps, something went wrong.\" is shown after \"Add to cart\"."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-002", "requirementId": "REQ-CHECKOUT-002", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"", "actual": "The checkout step \"Sign in\" is shown with the form \"Customer login\" only. The tab \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The three fields show the entered values", "actual": "Not carried out: there is no tab \"Continue as Guest\" and no guest form", "status": "Not run" },
+      { "number": 4, "expected": "The message \"Email format is invalid\" is shown under the \"Email address *\" field and the form \"Continue as Guest\" is still shown", "actual": "Not carried out: there is no button \"Continue as Guest\"", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-002_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-002_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-002_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-002_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:37:17Z", "finishedAt": "2026-12-18T08:39:11Z",
+    "notes": "Same result in both attempts. The email validation of the guest form could not be checked, because the guest form is not shown."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-003", "requirementId": "REQ-CHECKOUT-003", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "After \"Proceed to checkout\" the step \"Sign in\" shows the form \"Customer login\" only. The tab and form \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "Not carried out: there is no guest form, and signing in is not allowed in this run", "status": "Not run" },
+      { "number": 4, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 5, "expected": "The field \"City\" is empty and the button \"Proceed to checkout\" is disabled", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-003_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-003_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-003_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-003_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:39:51Z", "finishedAt": "2026-12-18T08:41:45Z",
+    "notes": "Same result in both attempts. The address validation could not be checked, because the guest path to the address step is not shown."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-004", "requirementId": "REQ-CHECKOUT-004", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "After \"Proceed to checkout\" the step \"Sign in\" shows the form \"Customer login\" only. The tab and form \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "Not carried out: there is no guest form, and signing in is not allowed in this run", "status": "Not run" },
+      { "number": 4, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 5, "expected": "The step \"Payment\" is shown", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 6, "expected": "The button \"Confirm\" can be selected", "actual": "Not carried out: the step \"Payment\" was not reached", "status": "Not run" },
+      { "number": 7, "expected": "A text that starts with \"Thanks for your order! Your invoice number is INV-\" and ends with a number is shown", "actual": "Not carried out: the step \"Payment\" was not reached; no order was submitted", "status": "Not run" },
+      { "number": 8, "expected": "The cart icon is no longer shown in the header", "actual": "Not carried out: no order was submitted", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-004_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-004_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-004_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-004_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:42:27Z", "finishedAt": "2026-12-18T08:44:23Z",
+    "notes": "Same result in both attempts. No order was placed, so ordering as a guest was not verified."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-005", "requirementId": "REQ-CHECKOUT-005", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown", "actual": "After \"Proceed to checkout\" the step \"Sign in\" shows the form \"Customer login\" only. The tab and form \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The step \"Billing Address\" is shown", "actual": "Not carried out: there is no guest form, and signing in is not allowed in this run", "status": "Not run" },
+      { "number": 4, "expected": "All fields are filled in", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 5, "expected": "The field \"City\" shows \"Wien\", the street and the state are still filled in and the button \"Proceed to checkout\" is enabled", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 6, "expected": "The step \"Payment\" is shown", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 7, "expected": "The button \"Confirm\" can be selected", "actual": "Not carried out: the step \"Payment\" was not reached", "status": "Not run" },
+      { "number": 8, "expected": "Either a text that starts with \"Thanks for your order!\" or an error message that names the address as the problem is shown", "actual": "Not carried out: the step \"Payment\" was not reached; no order was submitted", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-005_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-005_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-005_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-005_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:45:12Z", "finishedAt": "2026-12-18T08:47:07Z",
+    "notes": "Same result in both attempts. No order was placed, so an order with the city \"Wien\" was not verified."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-006", "requirementId": "REQ-CHECKOUT-006", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 2", "actual": "The plus button left the quantity at 1. After \"Add to cart\" the cart icon shows the number 1, also after 30 seconds", "status": "Fail" },
+      { "number": 2, "expected": "The cart (path `/checkout`) shows one line with quantity 2, and CART_TOTAL is noted", "actual": "The cart at /checkout shows one line, \"Combination Pliers\", with quantity 1 and price $14.15. CART_TOTAL = $14.15", "status": "Fail" },
+      { "number": 3, "expected": "The form \"Continue as Guest\" is shown", "actual": "After \"Proceed to checkout\" the step \"Sign in\" shows the form \"Customer login\" only. The tab and form \"Continue as Guest\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 4, "expected": "The step \"Billing Address\" is shown", "actual": "Not carried out: there is no guest form, and signing in is not allowed in this run", "status": "Not run" },
+      { "number": 5, "expected": "All fields are filled in and the button \"Proceed to checkout\" is enabled", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 6, "expected": "The step \"Payment\" is shown", "actual": "Not carried out: the step \"Billing Address\" was not reached", "status": "Not run" },
+      { "number": 7, "expected": "The step \"Payment\" displays an amount equal to CART_TOTAL", "actual": "Not carried out: the step \"Payment\" was not reached", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step3.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step2_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-006_step3_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:48:08Z", "finishedAt": "2026-12-18T08:50:45Z",
+    "notes": "Same result in both attempts. Steps 1 and 2 fail for the same reason as the cart cases: the plus button has no effect. The case went on with quantity 1. The \"Total\" of the line shows $00.00. The amount on the payment step was not verified."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-007", "requirementId": "REQ-CHECKOUT-007", "environment": "with-bugs", "role": "Guest",
+    "status": "Fail", "attempts": 2, "blockedBy": null,
+    "steps": [
+      { "number": 1, "expected": "The cart icon in the header shows the number 1", "actual": "After adding \"Combination Pliers\" the cart icon shows the number 1", "status": "Pass" },
+      { "number": 2, "expected": "The form \"Continue as Guest\" is shown and the fields \"Email address *\", \"First name *\" and \"Last name *\" are empty", "actual": "After \"Proceed to checkout\" the step \"Sign in\" shows the form \"Customer login\" only, with the fields \"Your Email *\" and \"Your Password *\". The form \"Continue as Guest\" and the fields \"Email address *\", \"First name *\" and \"Last name *\" did not appear within 30 seconds", "status": "Fail" },
+      { "number": 3, "expected": "The message \"Email is required\" is shown under the \"Email address *\" field", "actual": "Not carried out: there is no button \"Continue as Guest\"", "status": "Not run" },
+      { "number": 4, "expected": "The message \"First name is required\" is shown under the \"First name *\" field", "actual": "Not carried out: there is no field \"First name *\"", "status": "Not run" },
+      { "number": 5, "expected": "The message \"Last name is required\" is shown under the \"Last name *\" field", "actual": "Not carried out: there is no field \"Last name *\"", "status": "Not run" },
+      { "number": 6, "expected": "The form \"Continue as Guest\" is still shown and the text \"Continuing as guest:\" is not shown", "actual": "Not carried out: the guest form was never shown and could not be submitted", "status": "Not run" }
+    ],
+    "evidence": [
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-007_step1.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-007_step2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-007_step1_attempt2.png",
+      "evidence/20261217-1515_with-bugs_TC-CHECKOUT-007_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-18T08:51:53Z", "finishedAt": "2026-12-18T08:53:46Z",
+    "notes": "Same result in both attempts. The required-field messages of the guest form could not be checked, because the guest form is not shown."
   }
 ]
