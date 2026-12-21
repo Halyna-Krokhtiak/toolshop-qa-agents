@@ -1,0 +1,16 @@
+[
+  {
+    "testCaseId": "TC-CART-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": ["BUG-006", "BUG-007"],
+    "rationale": "The requirement is valid. The plus button on the product page does not change the quantity, so one item is added instead of two, and adding shows an error message although the product is added. Same defects as in run 20261217-1515."
+  },
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": ["BUG-013"],
+    "rationale": "The requirement is valid. The checkout step \"Sign in\" offers only \"Customer login\" and no guest option, so a guest cannot buy. Same defect as in run 20261217-1515."
+  }
+]

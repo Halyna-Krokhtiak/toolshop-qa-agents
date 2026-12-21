@@ -1,0 +1,46 @@
+[
+  {
+    "testCaseId": "TC-CART-001",
+    "requirementId": "REQ-CART-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The product page opens and the quantity field shows 1",
+        "actual": "The product page \"Combination Pliers\" ($14.15) opened at /product/01MAC7JT2JRFATXDNY3FN3CP93 and the quantity field shows 1",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The quantity field shows 2",
+        "actual": "After one click on the plus button the quantity field shows 2",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The message \"Product added to shopping cart.\" is shown",
+        "actual": "The message \"Product added to shopping cart.\" is shown at the top right of the page",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The cart icon shows the number 2",
+        "actual": "The cart icon in the header shows the number 2",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_clean_TC-CART-001_step1.png",
+      "evidence/20261221-1410_clean_TC-CART-001_step2.png",
+      "evidence/20261221-1410_clean_TC-CART-001_step3.png",
+      "evidence/20261221-1410_clean_TC-CART-001_step4.png"
+    ],
+    "startedAt": "2026-12-21T12:12:55Z",
+    "finishedAt": "2026-12-21T12:13:12Z",
+    "notes": "The first card in the list, \"Combination Pliers\", had no \"Out of stock\" label and was used. No cart icon was shown in the header before the product was added."
+  }
+]

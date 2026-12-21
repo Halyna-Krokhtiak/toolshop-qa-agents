@@ -1,0 +1,44 @@
+[
+  {
+    "testCaseId": "TC-PRODUCT-001",
+    "requirementId": "REQ-PRODUCT-001",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of product cards with names and prices",
+        "actual": "The home page shows 9 product cards, each with a name and a price: Combination Pliers $14.15, Pliers $12.01, Bolt Cutters $48.41, Long Nose Pliers $14.24, Slip Joint Pliers $9.17, Claw Hammer with Shock Reduction Grip $13.41, Hammer $12.58, Claw Hammer $11.48, Thor Hammer $11.14",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "NAME_A and PRICE_A are noted",
+        "actual": "The first card has no label \"Out of stock\". NAME_A is \"Combination Pliers\", PRICE_A is \"$14.15\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "A page with a path that starts with `/product/` opens and its heading is NAME_A",
+        "actual": "The page https://with-bugs.practicesoftwaretesting.com/#/product/1 opened (path \"/product/1\" after the base URL) and its heading is \"Combination Pliers\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The price equals PRICE_A",
+        "actual": "The product page shows the price \"$14.15\", the same as on the card",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_with-bugs_TC-PRODUCT-001_step2.png",
+      "evidence/20261221-1410_with-bugs_TC-PRODUCT-001_step4.png"
+    ],
+    "startedAt": "2026-12-21T12:19:45Z",
+    "finishedAt": "2026-12-21T12:19:53Z",
+    "notes": "Outside the expected results: the site logo and the icon next to \"Search\" are shown as broken images; the texts \"Sorth\", \"Serch\", \"Contakt\" and \"Reltded products\" are misspelled; some product names, including the heading of the product page, are aligned to the right while others are aligned to the left; the menu item \"Home\" has the link target \"#/contact\" (read from the page, not selected)."
+  }
+]

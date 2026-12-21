@@ -1,0 +1,46 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "requirementId": "REQ-CHECKOUT-001",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The cart icon in the header shows the number 1",
+        "actual": "After \"Add to cart\" was selected once for \"Combination Pliers\", the cart icon appeared in the header with the number \"1\"",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"",
+        "actual": "The checkout step \"Sign in\" (step 2) is shown with only the form \"Customer login\": fields \"Your Email *\" and \"Your Password *\", button \"Login\", links \"Register your account\" and \"Forgot your Password?\". No tab \"Continue as Guest\" appeared within 30 seconds",
+        "status": "Fail"
+      },
+      {
+        "number": 3,
+        "expected": "The three fields show the entered values",
+        "actual": "Not carried out: there is no tab \"Continue as Guest\" to open",
+        "status": "Not run"
+      },
+      {
+        "number": 4,
+        "expected": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown and the button \"Proceed to checkout\" is shown below it",
+        "actual": "Not carried out: there is no button \"Continue as Guest\" to select",
+        "status": "Not run"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_with-bugs_TC-CHECKOUT-001_step1.png",
+      "evidence/20261221-1410_with-bugs_TC-CHECKOUT-001_step2.png",
+      "evidence/20261221-1410_with-bugs_TC-CHECKOUT-001_step1_attempt2.png",
+      "evidence/20261221-1410_with-bugs_TC-CHECKOUT-001_step2_attempt2.png"
+    ],
+    "startedAt": "2026-12-21T12:14:20Z",
+    "finishedAt": "2026-12-21T12:15:55Z",
+    "notes": "Same result in both attempts. In the step 1 screenshots the alert partly covers the cart number; the number 1 was read from the page and is fully visible in the step 2 screenshots. Outside the expected results, in both attempts: after \"Add to cart\" the alert \"Oeps, something went wrong.\" was shown although the item was added; in the cart the line for \"Combination Pliers\" (quantity 1, price $14.15) showed the line total \"$00.00\" while the cart total was \"$14.15\"."
+  }
+]

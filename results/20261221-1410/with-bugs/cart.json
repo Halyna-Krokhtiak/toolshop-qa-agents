@@ -1,0 +1,50 @@
+[
+  {
+    "testCaseId": "TC-CART-001",
+    "requirementId": "REQ-CART-001",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The product page opens and the quantity field shows 1",
+        "actual": "The product page \"Combination Pliers\" ($14.15) opened and the quantity field shows \"1\"",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The quantity field shows 2",
+        "actual": "After the plus button was selected once, the quantity field still shows \"1\"; it did not change within 30 seconds",
+        "status": "Fail"
+      },
+      {
+        "number": 3,
+        "expected": "The message \"Product added to shopping cart.\" is shown",
+        "actual": "The message \"Oeps, something went wrong.\" is shown in a red alert. The message \"Product added to shopping cart.\" did not appear within 30 seconds",
+        "status": "Fail"
+      },
+      {
+        "number": 4,
+        "expected": "The cart icon shows the number 2",
+        "actual": "The cart icon shows the number \"1\"",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step1.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step2.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step3.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step4.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step1_attempt2.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step2_attempt2.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step3_attempt2.png",
+      "evidence/20261221-1410_with-bugs_TC-CART-001_step4_attempt2.png"
+    ],
+    "startedAt": "2026-12-21T12:16:26Z",
+    "finishedAt": "2026-12-21T12:19:12Z",
+    "notes": "Same result in both attempts. The quantity field showed 1 when \"Add to cart\" was selected, so the number 1 on the cart icon in step 4 matches the quantity that was shown and follows from the difference in step 2. The error message in step 3 was shown although the cart icon appeared with the number 1. Outside the expected results: the heading of the related products reads \"Reltded products\" and the menu item reads \"Contakt\"."
+  }
+]

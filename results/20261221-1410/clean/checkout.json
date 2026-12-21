@@ -1,0 +1,46 @@
+[
+  {
+    "testCaseId": "TC-CHECKOUT-001",
+    "requirementId": "REQ-CHECKOUT-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The cart icon in the header shows the number 1",
+        "actual": "After \"Combination Pliers\" ($14.15) was added once, the cart icon in the header shows \"1\"",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The checkout step \"Sign in\" is shown with the tab \"Continue as Guest\"",
+        "actual": "Step 2 \"Sign in\" of the checkout is shown with two tabs: \"Sign in\" (open) and \"Continue as Guest\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The three fields show the entered values",
+        "actual": "\"Email address *\" shows \"quinn.tester@example.com\", \"First name *\" shows \"Quinn\", \"Last name *\" shows \"Tester\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown and the button \"Proceed to checkout\" is shown below it",
+        "actual": "The text \"Continuing as guest: Quinn Tester (quinn.tester@example.com)\" is shown and the button \"Proceed to checkout\" is shown below it, on the right",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_clean_TC-CHECKOUT-001_step1.png",
+      "evidence/20261221-1410_clean_TC-CHECKOUT-001_step2.png",
+      "evidence/20261221-1410_clean_TC-CHECKOUT-001_step3.png",
+      "evidence/20261221-1410_clean_TC-CHECKOUT-001_step4.png"
+    ],
+    "startedAt": "2026-12-21T12:11:17Z",
+    "finishedAt": "2026-12-21T12:12:22Z",
+    "notes": "The duration includes about 30 seconds of a tool wait after step 4 that matched the hidden \"Proceed to checkout\" button of the cart step; the visible button was already on the page. Outside the expected results: the browser console counted 29 errors by the time the cart was open; their content was not examined."
+  }
+]

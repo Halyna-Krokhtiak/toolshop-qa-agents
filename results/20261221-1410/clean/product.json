@@ -1,0 +1,44 @@
+[
+  {
+    "testCaseId": "TC-PRODUCT-001",
+    "requirementId": "REQ-PRODUCT-001",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of product cards with names and prices",
+        "actual": "The home page shows 9 product cards, each with a name and a price: Combination Pliers $14.15, Pliers $12.01, Bolt Cutters $48.41, Long Nose Pliers $14.24, Slip Joint Pliers $9.17, Claw Hammer with Shock Reduction Grip $13.41, Hammer $12.58, Claw Hammer $11.48, Thor Hammer $11.14",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "NAME_A and PRICE_A are noted",
+        "actual": "The first card has no label \"Out of stock\". NAME_A = \"Combination Pliers\", PRICE_A = \"$14.15\"",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "A page with a path that starts with `/product/` opens and its heading is NAME_A",
+        "actual": "The page /product/01MAC7JT2JRFATXDNY3FN3CP93 opened; its heading is \"Combination Pliers\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The price equals PRICE_A",
+        "actual": "The product page shows the price \"$14.15\", the same as on the card",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1410_clean_TC-PRODUCT-001_step2.png",
+      "evidence/20261221-1410_clean_TC-PRODUCT-001_step4.png"
+    ],
+    "startedAt": "2026-12-21T12:13:41Z",
+    "finishedAt": "2026-12-21T12:13:53Z",
+    "notes": "The step 2 screenshot also shows the list from step 1; the step 4 screenshot also shows the heading from step 3."
+  }
+]
