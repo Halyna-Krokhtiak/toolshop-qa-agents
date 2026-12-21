@@ -3,6 +3,15 @@
     "playwright": {
       "command": "cmd",
       "args": ["/c", "npx", "-y", "@playwright/mcp@latest", "--browser", "msedge", "--isolated", "--output-dir", "./evidence"]
+    },
+    "qase": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@qase/mcp-server"],
+      "env": { "QASE_API_TOKEN": "${QASE_API_TOKEN}" }
+    },
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     }
   }
 }
