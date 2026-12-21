@@ -1,0 +1,111 @@
+# Toolshop QA: a test process run by AI agents
+
+A complete manual-style QA process for a web shop, run by AI agents in Claude Code: strategy → requirements → test cases → execution in a real browser → bug reports → report. A person owns the strategy and has the final word on every defect.
+
+The shop is [Toolshop](https://practicesoftwaretesting.com), a public practice site by [testsmith-io](https://github.com/testsmith-io). It has two versions:
+
+| Name here | Address | Used for |
+|---|---|---|
+| `clean` | https://practicesoftwaretesting.com | The reference: requirements are written from it, all cases run on it |
+| `with-bugs` | https://with-bugs.practicesoftwaretesting.com | **A training version with intentional defects**: P1 and P2 cases run on it |
+
+The defects found on `with-bugs` were put there on purpose, for practice. They say nothing about the quality of the author's work.
+
+## How it works
+
+```mermaid
+flowchart TD
+    Owner([Project owner]) -->|approves strategy| Lead[QA Lead<br/>sets tasks, checks, triages]
+    Lead --> RA[requirements-analyst<br/>explores the clean site]
+    RA -->|REQ| G1{Gate}
+    G1 --> TD[test-case-designer<br/>no access to the site]
+    TD -->|TC| G2{Gate}
+    G2 --> TE[test-executor<br/>real browser, screenshots]
+    TE -->|results as JSON| G3{Gate}
+    G3 --> TR[Triage by the QA Lead]
+    TR --> Review([Owner reviews the triage])
+    Review -->|confirmed defects| BR[test-executor<br/>writes bug reports]
+    BR --> Files[(Project files<br/>source of truth)]
+    Files --> Report[HTML report<br/>built by a script]
+    Files --> SA[sync-agent<br/>one way, never deletes]
+    SA -->|requirements, bugs| Jira[(Jira)]
+    SA -->|cases, runs, results| Qase[(Qase)]
+    G1 -.->|rework| RA
+    G2 -.->|rework| TD
+    G3 -.->|rework| TE
+```
+
+- **Separate roles.** Each agent writes only to its own files. The designer cannot open the site, so an unclear requirement goes back instead of being guessed. The executor is not told that defects are expected.
+- **Proof.** Every `Pass` and `Fail` has a screenshot. A `Fail` counts only if it happens twice, from a clean session.
+- **Traceability.** `BUG-008` → `TC-CART-002` → `REQ-CART-002`. A script checks every link.
+- **Gates.** A stage starts only after a script and the QA Lead have checked the previous one.
+
+## Jira and Qase
+
+`sync-agent` is the only agent that writes to Jira and Qase, and it runs when the QA Lead asks for it.
+
+- **Jira:** requirements are Stories. Confirmed defects are Bugs, linked to their requirements.
+- **Qase:** test cases are linked to their Jira requirement. Each run and environment has its own test run with results and screenshots.
+- The sync goes one way, from the files to the services. [`docs/sync-map.json`](docs/sync-map.json) stores the matching IDs, so a repeated sync updates records instead of duplicating them.
+
+Both workspaces are private. The files in this repository are complete without them.
+
+## Run it in 3 steps
+
+You need [Claude Code](https://code.claude.com), Node.js and Microsoft Edge. The browser setup in `.mcp.json` is written for Windows.
+
+1. Open this folder in Claude Code and approve the `playwright` server. `qase` and `atlassian` are needed only for the sync; Qase reads its token from the `QASE_API_TOKEN` environment variable.
+2. Type `/qa-run smoke` for a short run of up to 5 P1 cases on both versions.
+3. Open `reports/<run-id>.html`.
+
+Other modes: `/qa-run` (everything), `/qa-run cart` (one module), `/qa-run execute` (existing cases only).
+
+## Results of the full run
+
+Run `20261217-1515`, Microsoft Edge, 1440x900. Full report: [`reports/20261217-1515.html`](reports/20261217-1515.html).
+
+| | `clean` | `with-bugs` |
+|---|---|---|
+| Cases assigned | 44 | 42 |
+| Pass | 40 | 10 |
+| Fail | 2 | 29 |
+| Flaky | 0 | 0 |
+| Blocked | 2 | 3 |
+| Pass rate, without Blocked | 95% (40 of 42) | 26% (10 of 39) |
+
+| Module | `clean` | `with-bugs` |
+|---|---|---|
+| auth | 9 Pass, 2 Blocked | 3 Pass, 5 Fail, 2 Blocked |
+| catalog | 8 Pass | 3 Pass, 3 Fail, 1 Blocked |
+| product | 3 Pass | 3 Pass |
+| cart | 12 Pass | 12 Fail |
+| checkout | 5 Pass, 2 Fail | 7 Fail |
+| contact | 3 Pass | 1 Pass, 2 Fail |
+
+- **Defects: 13** (5 Critical, 7 Major, 1 Minor): 2 on `clean` and 11 on `with-bugs`. One defect often fails several cases.
+- **Not every `Fail` is a defect.** Of 31 failed results, 25 are defects and 6 are differences between the two versions.
+- **The owner reviewed all 31** and changed the QA Lead's decision in 4 of them.
+- **Requirements: 39**, all covered by test cases, 37 verified by at least one executed case.
+
+**The exit criteria were not met.** Seven of the eight measures are within their thresholds. The eighth, the share of known defects that the process finds, was not measured, because no list of expected defects was prepared before the run. So this run shows what the process found, not what it missed.
+
+## What was not verified
+
+- Anything that needs an account: the agents do not type passwords, so 2 cases are `Blocked` on both versions.
+- Payment methods that need a card or bank account number.
+- P3 cases on `with-bugs`.
+- Checkout after the sign-in step on `with-bugs`, because guests cannot get past it (`BUG-013`).
+- Other browsers and mobile layouts.
+
+The database is public and shared, so a repeated run can give different results.
+
+## Where things are
+
+| Path | Content |
+|---|---|
+| `docs/test-strategy.md` | Scope, risks, priorities, thresholds |
+| `docs/requirements/`, `docs/test-cases/` | Requirements and test cases by module |
+| `results/<run-id>/` | Results, triage and bug reports |
+| `evidence/` | Screenshots |
+| `.claude/agents/`, `.claude/skills/qa-run/` | The four agents and the command |
+| `scripts/` | Checks and the report generator |

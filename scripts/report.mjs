@@ -1,8 +1,12 @@
 // Usage: node scripts/report.mjs [--run <run-id>]   builds reports/<run-id>.html (latest run by default)
 //        node scripts/report.mjs --new-run-id       prints a run ID for the current local time
 // Every figure comes from the files in results/<run-id>/. Titles come from docs/.
+// Links to Jira and Qase come from docs/sync-map.json; a run that was not synced has none.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import {
   MODULES, ENVIRONMENTS, SEVERITIES, RUN_ID,
   parseArgs, splitIds, moduleOf, loadRequirements, loadTestCases, loadRun, listRuns, count, exitCriteria, detectionOf, triageReviewOf, FULL_MODES,
@@ -55,6 +59,17 @@ const verdict = `${envs.map((e) => {
 }).join('; ')}; ${plural(bugs.length, 'defect')} reported${criteria ? `; exit criteria ${criteria.every((c) => c.met) ? 'met' : 'not met'}` : ''}.`.replace(/^./, (c) => c.toUpperCase());
 
 const badge = (status) => `<span class="badge ${esc(status.toLowerCase().replace(/\s+/g, '-'))}">${esc(status)}</span>`;
+
+// Links to the synced copies. Only for runs that are in the map.
+const mapFile = path.join(root, 'docs', 'sync-map.json');
+const fullMap = fs.existsSync(mapFile) ? JSON.parse(fs.readFileSync(mapFile, 'utf8')) : null;
+const map = fullMap && envs.some((e) => fullMap.runs?.[`${runId}/${e}`]) ? fullMap : null;
+const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const jiraLink = (entry) => (map && entry?.jiraKey ? external(`https://${map.jira.site}/browse/${entry.jiraKey}`, entry.jiraKey) : '');
+const qaseCaseLink = (id) => {
+  const n = map?.testCases?.[id]?.qaseId;
+  return n ? external(`https://app.qase.io/case/${map.qase.project}-${n}`, `${map.qase.project}-${n}`) : '';
+};
 const bugLink = (id) => `<a href="#${esc(id)}">${esc(id)}</a>`;
 
 // Plain text from a bug report: numbered lines, "- " lines and paragraphs.
@@ -79,11 +94,58 @@ function richText(text) {
   return html;
 }
 
+// On Windows screenshots are embedded as JPEG to keep the file small; one process converts
+// them all. Anywhere else, or if a conversion fails, the original PNG is embedded.
+// The files in evidence/ never change.
+const jpegs = new Map();
+function convertToJpeg(files) {
+  if (process.platform !== 'win32' || !files.length) return;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshop-report-'));
+  const list = path.join(dir, 'list.txt');
+  fs.writeFileSync(list, files.map((f, i) => `${path.join(root, f)}|${path.join(dir, `${i}.jpg`)}`).join('\n'));
+  const command = `Add-Type -AssemblyName System.Drawing
+    $c = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+    $p = New-Object Drawing.Imaging.EncoderParameters 1
+    $p.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), ([long]80)
+    foreach ($line in Get-Content -Encoding UTF8 $env:REPORT_LIST) {
+      $in, $out = $line.Split('|')
+      $i = [Drawing.Image]::FromFile($in); $i.Save($out, $c, $p); $i.Dispose()
+    }`;
+  spawnSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', command], { env: { ...process.env, REPORT_LIST: list } });
+  files.forEach((f, i) => {
+    const jpg = path.join(dir, `${i}.jpg`);
+    if (!fs.existsSync(jpg)) return;
+    const data = fs.readFileSync(jpg);
+    if (data.length && data.length < fs.statSync(path.join(root, f)).size) jpegs.set(f, data);
+  });
+  fs.rmSync(dir, { recursive: true });
+}
+
 function image(file) {
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return `<p class="muted">Screenshot not found: ${esc(file)}</p>`;
-  const src = `data:image/png;base64,${fs.readFileSync(full).toString('base64')}`;
+  const jpeg = jpegs.get(file);
+  const src = `data:image/${jpeg ? 'jpeg' : 'png'};base64,${(jpeg ?? fs.readFileSync(full)).toString('base64')}`;
   return `<figure><img loading="lazy" src="${src}" alt="Screenshot ${esc(path.basename(file))}"><figcaption>${esc(path.basename(file))}</figcaption></figure>`;
+}
+
+// The report stays small enough for a phone: each defect shows up to MAX_IMAGES different
+// screenshots, first attempts before repeated ones. The other files are listed by name.
+const MAX_IMAGES = 2;
+function selectImages(files) {
+  const seen = new Set();
+  return [...files].sort((a, b) => /_attempt\d/.test(a) - /_attempt\d/.test(b)).filter((f) => {
+    const full = path.join(root, f);
+    const hash = fs.existsSync(full) ? createHash('sha256').update(fs.readFileSync(full)).digest('hex') : f;
+    return !seen.has(hash) && seen.add(hash);
+  }).slice(0, MAX_IMAGES);
+}
+
+function screenshots(files) {
+  const shown = selectImages(files);
+  const rest = files.filter((f) => !shown.includes(f));
+  const list = rest.length ? `<p class="muted">${plural(rest.length, 'more file')} in <code>evidence/</code>, including repeated attempts:</p><ul class="files">${rest.map((f) => `<li>${esc(path.basename(f))}</li>`).join('')}</ul>` : '';
+  return `<details><summary>${plural(files.length, 'screenshot')}${rest.length ? `, ${shown.length} shown here` : ''}</summary>${shown.map(image).join('')}${list}</details>`;
 }
 
 function cards() {
@@ -133,22 +195,24 @@ function matrix() {
         const note = t && t.classification !== 'Defect' ? `<br><small>${esc(t.classification)}</small>` : '';
         return `<td>${badge(r.status)}${note}</td>`;
       }).join('');
-      const first = i === 0 ? `<th scope="rowgroup" rowspan="${ids.length}">${esc(req)}<br><small>${esc(titles.get(req))}</small></th>` : '';
-      return `<tr>${first}<td>${esc(tc)}<br><small>${esc(titles.get(tc))}</small></td>${cells}<td>${[...bugIds].map(bugLink).join(', ') || '<span class="muted">none</span>'}</td></tr>`;
+      const first = i === 0 ? `<th scope="rowgroup" rowspan="${ids.length}">${esc(req)}<br><small>${esc(titles.get(req))}</small>${jiraLink(map?.requirements?.[req]) && `<br><small>Jira ${jiraLink(map.requirements[req])}</small>`}</th>` : '';
+      return `<tr>${first}<td>${esc(tc)}<br><small>${esc(titles.get(tc))}</small>${qaseCaseLink(tc) && `<br><small>Qase ${qaseCaseLink(tc)}</small>`}</td>${cells}<td>${[...bugIds].map(bugLink).join(', ') || '<span class="muted">none</span>'}</td></tr>`;
     });
   });
   return `<div class="scroll"><table class="matrix"><thead><tr><th>Requirement</th><th>Test case</th>${envs.map((e) => `<th>${esc(e)}</th>`).join('')}<th>Bug</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
+
+convertToJpeg([...new Set(bugs.flatMap((b) => selectImages(b.evidence)))].filter((f) => fs.existsSync(path.join(root, f))));
 
 function defects() {
   if (!bugs.length) return '<p>No defects were reported in this run.</p>';
   return bugs.map((b) => {
     return `<article id="${esc(b.id)}"><h3>${esc(b.id)}: ${esc(b.title)}</h3>
       <p><span class="badge sev-${esc(b.severity.toLowerCase())}">${esc(b.severity)}</span>
-      <span class="muted">${esc([...b.testCases, ...b.requirements].join(' · '))} · ${esc(b.environment)} · ${esc(b.role)} · ${esc(b.browser)} · reproduced ${esc(b.reproducibility)}</span></p>
+      <span class="muted">${esc([...b.testCases, ...b.requirements].join(' · '))} · ${esc(b.environment)} · ${esc(b.role)} · ${esc(b.browser)} · reproduced ${esc(b.reproducibility)}${jiraLink(map?.bugs?.[b.id]) && ` · Jira ${jiraLink(map.bugs[b.id])}`}</span></p>
       <h4>Steps to reproduce</h4>${richText(b.steps)}
       <div class="pair"><div><h4>Expected</h4>${richText(b.expected)}</div><div><h4>Actual</h4>${richText(b.actual)}</div></div>
-      <details><summary>${plural(b.evidence.length, 'screenshot')}</summary>${b.evidence.map(image).join('')}</details></article>`;
+      ${screenshots(b.evidence)}</article>`;
   }).join('');
 }
 
@@ -181,6 +245,18 @@ function limits() {
   return items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '<p>No limitations were recorded.</p>';
 }
 
+function syncSection() {
+  if (!map) return '';
+  const runs = envs.filter((e) => map.runs?.[`${runId}/${e}`]).map((e) => {
+    const n = map.runs[`${runId}/${e}`].qaseRunId;
+    return external(`https://app.qase.io/run/${map.qase.project}/dashboard/${n}`, `${e} (run ${n})`);
+  }).join(', ');
+  return `<section><h2>Jira and Qase</h2><p>A separate agent, <code>sync-agent</code>, copied this run from the project files to Jira and Qase. The files are the source of truth, and nothing is copied back.</p>
+    <ul><li>Jira, project ${esc(map.jira.project)}: requirements as Stories, confirmed defects as Bugs linked to their requirements.</li>
+    <li>Qase, project ${esc(map.qase.project)}: test cases linked to their Jira requirement, and the results with screenshots in the runs ${runs}.</li></ul>
+    <p class="muted">These links open only for people with access to both workspaces. This report is complete without them.</p></section>`;
+}
+
 const css = `
 :root{color-scheme:light dark;--bg:#f6f7f9;--panel:#fff;--text:#1c2430;--muted:#5b6675;--line:#dde2e8;--link:#1f5f99;--pass:#17693a;--pass-bg:#dff3e6;--fail:#a3221b;--fail-bg:#fbe3e1;--flaky:#7a4d00;--flaky-bg:#fdeecb;--none-bg:#e7eaee}
 @media(prefers-color-scheme:dark){:root{--bg:#13171c;--panel:#1c2229;--text:#e6eaf0;--muted:#a0abb9;--line:#333c47;--link:#8cc0f0;--pass:#8fdcab;--pass-bg:#193b27;--fail:#ffaba5;--fail-bg:#4a1f1c;--flaky:#f5cf82;--flaky-bg:#44330f;--none-bg:#2e363f}}
@@ -192,7 +268,7 @@ main{max-width:1080px;margin:auto;padding:24px 16px 64px}h1{font-size:1.7rem;lin
 .t-pass{color:var(--pass)}.t-fail{color:var(--fail);font-weight:600}.t-flaky{color:var(--flaky)}
 .badge{display:inline-block;padding:1px 8px;border-radius:4px;font-size:.85rem;font-weight:600;background:var(--none-bg)}.pass{color:var(--pass);background:var(--pass-bg)}.fail,.sev-critical,.sev-major{color:var(--fail);background:var(--fail-bg)}.flaky,.sev-minor{color:var(--flaky);background:var(--flaky-bg)}
 article{padding:20px;margin-bottom:16px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}.pair p{margin:0;white-space:pre-line}
-details{margin-top:16px}summary{cursor:pointer;color:var(--link)}figure{margin:12px 0 0}img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption{font-size:.8rem;color:var(--muted)}li{margin:4px 0;overflow-wrap:anywhere}`;
+details{margin-top:16px}summary{cursor:pointer;color:var(--link)}figure{margin:12px 0 0}img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption,.files{font-size:.8rem;color:var(--muted)}li{margin:4px 0;overflow-wrap:anywhere}`;
 
 const date = runId.replace(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)$/, '$1-$2-$3 $4:$5');
 const html = `<!DOCTYPE html>
@@ -209,6 +285,7 @@ const html = `<!DOCTYPE html>
 <section><h2>Defect detection</h2>${detectionSection()}</section>
 ${otherFindings()}
 <section><h2>Traceability</h2>${matrix()}</section>
+${syncSection()}
 <section><h2>What was not verified</h2>${limits()}</section>
 </main></body></html>
 `;
