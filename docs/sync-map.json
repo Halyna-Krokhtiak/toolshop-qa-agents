@@ -189,18 +189,18 @@
     "20261217-1515/with-bugs/TC-PRODUCT-003": { "status": "Pass", "qaseResultHash": "04a9392ae575b022e8a2cb26797bd3ad3aa0fc55", "syncedAt": "2026-12-18T16:18:00Z" }
   },
   "bugs": {
-    "BUG-002": { "jiraKey": "KAN-43", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
-    "BUG-003": { "jiraKey": "KAN-44", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
-    "BUG-004": { "jiraKey": "KAN-45", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
-    "BUG-005": { "jiraKey": "KAN-46", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
-    "BUG-006": { "jiraKey": "KAN-47", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-007": { "jiraKey": "KAN-48", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-008": { "jiraKey": "KAN-49", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-009": { "jiraKey": "KAN-50", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-010": { "jiraKey": "KAN-51", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-011": { "jiraKey": "KAN-52", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-012": { "jiraKey": "KAN-53", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-013": { "jiraKey": "KAN-54", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
-    "BUG-014": { "jiraKey": "KAN-55", "relatesLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" }
+    "BUG-002": { "jiraKey": "KAN-43", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
+    "BUG-003": { "jiraKey": "KAN-44", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
+    "BUG-004": { "jiraKey": "KAN-45", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
+    "BUG-005": { "jiraKey": "KAN-46", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
+    "BUG-006": { "jiraKey": "KAN-47", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-007": { "jiraKey": "KAN-48", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-008": { "jiraKey": "KAN-49", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-009": { "jiraKey": "KAN-50", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-010": { "jiraKey": "KAN-51", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-011": { "jiraKey": "KAN-52", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-012": { "jiraKey": "KAN-53", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-013": { "jiraKey": "KAN-54", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" },
+    "BUG-014": { "jiraKey": "KAN-55", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:44:00Z" }
   }
 }

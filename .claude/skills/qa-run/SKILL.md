@@ -37,8 +37,8 @@ For any other argument show this table and stop.
    - Pass the gate: `node scripts/validate.mjs results --run <run-id>`.
 7. **Sync to Jira and Qase.** Commit the results, the triage and the bug reports first. Ask the user whether to sync this run; if not, or if the `qase` or `atlassian` server is not connected, skip this stage and say so at the end.
    - Never sync results before stage 6 is finished: they are written once and cannot be corrected in Qase later.
-   - Call `sync-agent` with the run ID, the modules, the Jira site, project and bug type, the Qase project, and the confirmation that triage is final. Order: requirements and test cases, then bugs, then runs, then results with their final status and bug keys.
-   - Check in both services that the records match the files: number of results per final status, bug keys in the comments of `Defect` results, screenshots. Report a wrong result to the user; do not have it updated.
+   - Call `sync-agent` with the run ID, the modules, the Jira site, project and bug type, the Qase project, and the confirmation that triage is final. Order: requirements and test cases, then runs, then bugs, then results with their final status and bug keys.
+   - Check in both services that the records match the files: number of results per final status, bug keys in the comments of `Defect` results, screenshots, and in every Jira bug the links to its cases and its run. Report a wrong result to the user; do not have it updated.
    - Commit `docs/sync-map.json`.
 8. **Report.** If the plan has a `benchmarkSha256`, ask the user to add `detection.json` as `docs/benchmark.md` describes, and do not change bug reports after that. Then run `node scripts/report.mjs --run <run-id>`, check the figures against the validator output, then commit.
 

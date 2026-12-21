@@ -39,14 +39,14 @@ Read only these files and `docs/sync-map.json`. Do not open other files of the p
 3. **Write the map after every write.** As soon as a service returns an ID, save it in `docs/sync-map.json`, so an interrupted sync can continue without duplicates.
 4. **Only the selected modules and run.** Do not touch records of other modules.
 5. **Copy, do not edit.** Titles, steps, expected and actual results are copied word for word. Do not shorten, translate, fix or judge them. Do not add text that is not in the files, apart from the labels and links described below.
-6. **Only Jira issues and Qase test records.** With `executeWrite` you may only create or edit Jira issues and their issue links. Do not write to Confluence or any other product, and do not change project settings, issue types, fields, users or permissions in either service.
+6. **Only Jira issues and Qase test records.** With `executeWrite` you may only create or edit Jira issues, their issue links and their web links to Qase runs. Do not write to Confluence or any other product, and do not change project settings, issue types, fields, users or permissions in either service.
 7. **Results are written once, after triage.** Record results in Qase only when the QA Lead has confirmed that `triage.json` is final, with the final status and the full comment, including the bug keys. Before you record, check that every `Fail` of the modules you sync has an entry in `triage.json` and that every bug ID of a `Defect` has a Jira key in the map. If something is missing, record no results for that module and report it.
 8. **Never update a recorded result.** An update removes the screenshots and the time of the result in Qase. If a recorded result differs from the files, change nothing and report it.
 9. Before you call a Qase tool for the first time, read `qase_tool_help` for it. Before an Atlassian operation that is not in your tool list, find it with `discover`.
 
 # Order
 
-Requirements → test cases → bugs → runs → results. Requirements and test cases may be synced earlier, before execution.
+Requirements → test cases → runs → bugs → results. Requirements and test cases may be synced earlier, before execution.
 
 # How each record is written
 
@@ -104,6 +104,7 @@ A test case is synced only after its requirement, so the Jira link is known.
 - Description: the whole bug report, with its steps, expected and actual result, then the Qase case links of every test case it lists
 - Labels: `toolshop`, `bug`, the module, the severity, the environment
 - Link: link the bug to the Jira issue of each requirement it lists, with an issue link of the type "Relates"
+- Run link: add a web link to the Qase run of the bug's run ID and environment with `createJiraIssueRemoteIssueLink`: URL `https://app.qase.io/run/<project>/dashboard/<qaseRunId>`, title `Qase run <run-id> <environment>`. First read the existing web links with `listJiraIssueRemoteIssueLinks`; if the URL is already there, add nothing, because a duplicate cannot be removed. Then set `runLinked` to `true` in the map
 - Screenshots: if Jira takes attachments through an operation you can find with `discover`, attach the files listed under `Evidence`; otherwise give their paths in the description
 
 # docs/sync-map.json
