@@ -107,3 +107,12 @@ Only `sync-agent` writes to Jira and Qase. The files are the source of truth and
 - Sync only after the stage's quality gate is passed and committed, and only bugs whose triage is final.
 - Results go to Qase only after the run's triage is final and its bugs are in Jira, once, with the final status and the bug keys in the comment. Recorded results are never updated: an update removes their screenshots and time.
 - After a sync, check in both services that the records exist and match the files, then commit `docs/sync-map.json`.
+
+## Demo mode
+
+`/qa-run demo` is a short run for a video, described in `.claude/skills/qa-run/demo.md`. All hard rules above apply. These exceptions hold only in this mode:
+
+- The agents `demo-requirements-analyst`, `demo-test-case-designer` and `demo-test-executor` write only to `demo/<run-id>/` and create their own records in Jira (epic `Demo`) and Qase (suite `Demo` and its runs). `sync-agent` and `docs/sync-map.json` are not used.
+- The QA Lead creates the epic and the suite, keeps `demo/<run-id>/records.json`, and in `demo reset` marks old demo records as `demo-old`.
+- `Pass`, `Flaky` and `Blocked` go to Qase right after the case. A `Fail` goes there only after the project owner's decision, with the bug key. Recorded results are never updated.
+- Demo IDs start at 901. Demo results are not part of the project's figures.

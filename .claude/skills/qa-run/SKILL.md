@@ -1,7 +1,7 @@
 ---
 name: qa-run
-description: Runs the Toolshop QA process with three agents, from requirements to an HTML report. Use when the user types /qa-run or asks to start a QA run. Arguments are empty for the whole process, a module name (auth, catalog, product, cart, checkout, contact), smoke, or execute.
-argument-hint: "[auth|catalog|product|cart|checkout|contact|smoke|execute]"
+description: Runs the Toolshop QA process with three agents, from requirements to an HTML report. Use when the user types /qa-run or asks to start a QA run. Arguments are empty for the whole process, a module name (auth, catalog, product, cart, checkout, contact), smoke, execute, demo, or demo reset.
+argument-hint: "[auth|catalog|product|cart|checkout|contact|smoke|execute|demo|demo reset]"
 ---
 
 # /qa-run
@@ -16,6 +16,9 @@ Act as the QA Lead described in `CLAUDE.md`. All its rules apply, including gues
 | module name | 1–8, that module | all in the module | P1 and P2 in the module |
 | `smoke` | 1, 4–8 | smoke set | smoke set |
 | `execute` | 1, 4–8 | all | P1 and P2 |
+| `demo`, `demo reset` | only those in [demo.md](demo.md) | 2 demo cases | 2 demo cases |
+
+For `demo` and `demo reset` read `.claude/skills/qa-run/demo.md` and follow it instead of the stages below.
 
 For any other argument show this table and stop.
 
