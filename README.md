@@ -107,11 +107,13 @@ In later runs results go to Qase only after triage, so a `Version difference` is
 
 ## What was not verified
 
-- Anything that needs an account: the agents do not type passwords, so 2 cases are `Blocked` on both versions.
+- Anything that needs an account: `TC-AUTH-007` and `TC-AUTH-009` are `Blocked` on both versions.
 - Payment methods that need a card or bank account number.
 - P3 cases on `with-bugs`.
 - Checkout after the sign-in step on `with-bugs`, because guests cannot get past it (`BUG-013`).
 - Other browsers and mobile layouts.
+
+**Why accounts and cards are left out.** Toolshop is a public demo site of another author with a shared database. The safety rules of the agents do not let them create or store passwords, or enter card or bank account numbers, on such a site, not even invented ones. This is a limit of the agents, not of the shop. A local copy run with Docker could remove it in the future. Details: section 6 of the [test strategy](docs/test-strategy.md).
 
 The database is public and shared, so a repeated run can give different results.
 

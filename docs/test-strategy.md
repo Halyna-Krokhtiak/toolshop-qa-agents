@@ -63,6 +63,24 @@ System-level black-box testing through the user interface: functional, negative 
 - Negative sign-in uses an invented address and an invented password, never a published account, to avoid locking shared accounts.
 - Orders and contact messages are submitted only where a case requires it, once per attempt.
 
+**Accounts and payment data.** The test object is a public demo site of another author, with a shared database.
+
+- On this site the agents do not create or store account passwords and do not enter card or bank account numbers, not even invented or test ones. This limit comes from the safety rules of the agents for public sites of other people, not from the site itself.
+- No accounts are registered. The only accounts that could be used are the test accounts published by the author. The agents do not type their passwords either, so no run has used them so far.
+- Cases that need registration, a typed account password or card data get the status `Blocked` with this reason (`blockedBy: Planned limit`).
+
+Effect on coverage:
+
+| Requirement | Case | Priority | Effect |
+|---|---|---|---|
+| REQ-AUTH-007: Signing out returns the customer to guest state | TC-AUTH-007 | P2 | Not verified on either version |
+| REQ-AUTH-009: Valid credentials sign the customer in | TC-AUTH-009 | P2 | Not verified on either version |
+| REQ-AUTH-006: A guest cannot open customer pages by address | TC-AUTH-007 | P2 | Verified for a guest by TC-AUTH-006; not verified after sign-out |
+
+Registration, the pages of a signed-in customer (such as profile, order history and favourites) and payment by card or bank account have no requirements or cases, so the coverage figures do not show this gap.
+
+**Possible solution in the future:** run Toolshop locally with Docker. On a local copy an agent could prepare accounts and payment data itself. This has not been tried. A draft of such an agent is in `docs/drafts/test-data-manager.md`.
+
 ## 7. Environment
 
 - Microsoft Edge through Playwright MCP, viewport 1440 × 900, English interface.
@@ -167,7 +185,7 @@ Items that only a P3 case could reveal stay in scope and count as missed. Bugs t
 
 ## 13. Known limitations
 
-- Signed-in behaviour and some payment methods are not verified.
+- Signed-in behaviour, registration and payment methods that need a card or bank account number are not verified. The reason is the safety rules of the agents for public sites of other people, not the site. Affected cases and requirements: section 6.
 - **P3 cases do not run on `with-bugs`.** This saves time, but defects that only a P3 case would reveal are missed there.
 - **The detection rate is only partly repeatable.** The database is public, shared and not pinned: products, prices, stock and the site itself can change between runs, and other people's actions can hide or reveal a defect. A rate belongs to one run. A difference between two runs does not by itself show that the process became better or worse.
 - The list of expected defects may be incomplete, and the rate says nothing about defects that are not on it.

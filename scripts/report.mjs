@@ -254,7 +254,11 @@ function limits() {
     ...(plan.limitations ?? []).map(esc),
     ...[...blocked].map(([id, b]) => `${badge('Blocked')} ${esc(id)} (${esc(b.environments.join(', '))}): ${esc(b.notes)}`),
   ];
-  return items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '<p>No limitations were recorded.</p>';
+  const planned = results.filter((r) => r.status === 'Blocked' && r.blockedBy === 'Planned limit');
+  const unique = (list) => [...new Set(list)].sort().map(esc).join(', ');
+  const plannedRequirements = unique(planned.flatMap((r) => splitIds(r.requirementId)).filter((id) => !verified.includes(id)));
+  const why = planned.length ? `<p>Toolshop is a public demo site of another author with a shared database. The safety rules of the agents do not let them create or store passwords, or enter card or bank account numbers, on such a site, not even invented or test ones. This is a limit of the agents, not of the site. Cases blocked for this reason: ${unique(planned.map((r) => r.testCaseId))}.${plannedRequirements ? ` Requirements not verified because of it: ${plannedRequirements}.` : ''} A local copy of Toolshop run with Docker could remove this limit in the future.</p>` : '';
+  return why + (items.length ? `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>` : '<p>No limitations were recorded.</p>');
 }
 
 function syncSection() {
