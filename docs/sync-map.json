@@ -26,7 +26,7 @@
     "REQ-CATALOG-003": { "jiraKey": "KAN-17", "syncedAt": "2026-12-18T15:54:07Z" },
     "REQ-CATALOG-004": { "jiraKey": "KAN-18", "syncedAt": "2026-12-18T15:54:10Z" },
     "REQ-CATALOG-005": { "jiraKey": "KAN-19", "syncedAt": "2026-12-18T15:54:13Z" },
-    "REQ-CATALOG-006": { "jiraKey": "KAN-20", "syncedAt": "2026-12-18T15:54:16Z" },
+    "REQ-CATALOG-006": { "jiraKey": "KAN-20", "syncedAt": "2026-12-21T10:43:06Z" },
     "REQ-CATALOG-007": { "jiraKey": "KAN-21", "syncedAt": "2026-12-18T15:54:19Z" },
     "REQ-CHECKOUT-001": { "jiraKey": "KAN-33", "syncedAt": "2026-12-18T15:56:39Z" },
     "REQ-CHECKOUT-002": { "jiraKey": "KAN-34", "syncedAt": "2026-12-18T15:56:42Z" },
