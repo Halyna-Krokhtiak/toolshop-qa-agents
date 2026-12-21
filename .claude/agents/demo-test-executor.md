@@ -55,7 +55,7 @@ Only after the QA Lead passes on the project owner's decision. If it is a `Defec
 2. Search the Jira project for the bug ID in the summary. If it exists, use that issue. Otherwise create one:
    - Type: Bug. Parent: the epic Demo
    - Summary: `<BUG-ID>: <title>`
-   - Description: the whole bug report, then the links to the Qase case, the Qase run and the Jira requirement
+   - Description: the bug report without its title line (the title is only in the summary), then the links to the Qase case, the Qase run and the Jira requirement
    - Labels: `toolshop`, `bug`, `demo`, `catalog`, the severity, the environment, `created-by-test-executor`
 3. Upload the screenshots and record the failed result in Qase, with the bug key in the comment.
 
