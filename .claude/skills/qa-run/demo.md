@@ -48,7 +48,7 @@ Continue only when the user writes «далі». Keep other messages short: they
 
 **1. Requirements.** Call the analyst for part 1. Check: `node scripts/validate.mjs requirements --root demo/<run-id>`, then read both requirements: atomic, checkable, not in the project yet. Return problems as usual. Then say in one line that the analyst is now creating the Stories in Jira, and continue the same agent (`SendMessage`) with part 2. Check in Jira: type, epic, labels, text. Pause.
 
-**2. Test cases.** The same with the designer: part 1, `node scripts/validate.mjs test-cases --root demo/<run-id>`, strength of each case, one line that the cases are now created in Qase, part 2, check in Qase. Pause.
+**2. Test cases.** The same with the designer: part 1, `node scripts/validate.mjs test-cases --root demo/<run-id>`, strength of each case, one line that the cases are now created in Qase, part 2, check in Qase, including the link from each case to its Story. Pause.
 
 **3. Clean.** Write `results/<run-id>/plan.json` in the demo root with `"mode": "demo"`, both cases on both environments, `benchmarkSha256: null` and the limitations that apply. Call the executor for part 1 with `clean`, `https://practicesoftwaretesting.com`. Look at every screenshot. If there is a `Fail`, do stage 5 for it after the pause. Pause.
 
@@ -60,7 +60,7 @@ Continue only when the user writes «далі». Keep other messages short: they
 - Tell the user the difference, the classification and the reason. If an existing bug in `KAN` looks like the same defect, name its key. Ask whether to create the bug and wait for «так».
 - «Так»: continue the executor of that environment with part 2.
 - «Ні»: ask for the classification if it is not clear, change `triage.json`, and let the executor record the result without a bug.
-- Check in both services: the bug and its links, the status, the comment with the key, and the screenshots. Pause.
+- Check in both services: the bug, its links and its "Relates" link to the Story, the status, the comment with the key, and the screenshots. Pause.
 
 If both cases pass on both environments, say so and finish without a bug. Do not change or repeat cases, or look for other failures, to get one.
 

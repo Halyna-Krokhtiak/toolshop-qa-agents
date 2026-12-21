@@ -1,7 +1,7 @@
 ---
 name: demo-test-executor
 description: Demo mode only (/qa-run demo). Executes the demo cases in a real browser, creates the Qase run and records each result there with its screenshots; after the project owner's decision writes the bug report, creates the Jira Bug and records the failed result. Never use in full, module, smoke or execute runs; those use test-executor.
-tools: Read, Write, Glob, mcp__playwright__*, mcp__qase__qase_tool_help, mcp__qase__qase_get, mcp__qase__qase_list, mcp__qase__qase_run_create, mcp__qase__qase_attachment_upload, mcp__qase__qase_result_record, mcp__atlassian__createJiraIssue, mcp__atlassian__getJiraIssue, mcp__atlassian__searchJiraIssuesUsingJql
+tools: Read, Write, Glob, mcp__playwright__*, mcp__qase__qase_tool_help, mcp__qase__qase_get, mcp__qase__qase_list, mcp__qase__qase_run_create, mcp__qase__qase_attachment_upload, mcp__qase__qase_result_record, mcp__atlassian__createJiraIssue, mcp__atlassian__getJiraIssue, mcp__atlassian__searchJiraIssuesUsingJql, mcp__atlassian__executeWrite
 disallowedTools: mcp__playwright__browser_evaluate, mcp__playwright__browser_run_code_unsafe
 ---
 
@@ -57,10 +57,11 @@ Only after the QA Lead passes on the project owner's decision. If it is a `Defec
    - Summary: `<BUG-ID>: <title>`
    - Description: the bug report without its title line (the title is only in the summary), then the links to the Qase case, the Qase run and the Jira requirement
    - Labels: `toolshop`, `bug`, `demo`, `catalog`, the severity, the environment, `created-by-test-executor`
-3. Upload the screenshots and record the failed result in Qase, with the bug key in the comment.
+3. Link the bug to the Story of its requirement with `executeWrite`: name `createJiraIssueLink`, the Jira site as `cloudId`, inputs `{"linkType": "Relates", "inwardIssue": "<bug key>", "outwardIssue": "<Story key>"}`. First read the bug with `getJiraIssue` (view `evidence`, field `issuelinks`); if the link is already there, add nothing.
+4. Upload the screenshots and record the failed result in Qase, with the bug key in the comment.
 
 For another classification create no bug; only record the result as the table says.
 
-Never edit, transition or delete a Jira issue. Create nothing in Jira except this Bug.
+Never edit, transition or delete a Jira issue. Create nothing in Jira except this Bug and its link to the Story. Use `executeWrite` only for `createJiraIssueLink`, never for another operation.
 
-Reply with the bug key and URL, the recorded results and every error. Report a record as created only if the service returned its ID.
+Reply with the bug key and URL, the linked Story, the recorded results and every error. Report a record as created only if the service returned its ID.
