@@ -100,15 +100,17 @@
 - Technique: Decision table
 - Role: Guest
 - Preconditions: A new browser session is open. The cart is empty. No filter, search or sort order has been selected.
-- Test data: Category "Pliers", brand "ForgeFlex Tools"
+- Test data: No fixed names. BRAND_A is the name of the first checkbox under "By brand:" on the site under test. CATEGORY_A is the category label of the first product listed for BRAND_A. Both are noted during the case.
 
 | # | Action | Expected result |
 |---|--------|-----------------|
 | 1 | Open `<base URL>/` | The home page shows a list of products and no checkbox under "By category:" or "By brand:" is selected |
-| 2 | Select the checkbox "Pliers" under "By category:" and wait until the list has been updated (at most 30 seconds) | Only the checkbox "Pliers" is selected and the list shows products |
-| 3 | Select the checkbox "ForgeFlex Tools" under "By brand:" and wait until the list has been updated (at most 30 seconds) | Both checkboxes are selected and the list shows at least one product |
-| 4 | Count the products on every page of the filtered list and note the count and the names | The count and the names of all listed products are noted |
-| 5 | Open the product page of every counted product by selecting its card, also when two cards have the same name, and look at the labels under the product name. Return to the list with the Back button of the browser after each product; if one of the two checkboxes is no longer selected, select it again | Every listed product has both labels "Pliers" and "ForgeFlex Tools" under its name |
+| 2 | Note the name of the first checkbox under "By brand:" as BRAND_A, select this checkbox and wait until the list has been updated (at most 30 seconds) | Only the checkbox BRAND_A is selected and the list shows at least one product |
+| 3 | Open the product page of the first listed product by selecting its card, look at the labels under the product name and note the category label as CATEGORY_A | The brand label is BRAND_A and CATEGORY_A is noted |
+| 4 | Return to the home page with the Back button of the browser. If the checkbox BRAND_A is not selected, select it again. Wait until the list has been updated (at most 30 seconds) | Only the checkbox BRAND_A is selected and the list shows at least one product |
+| 5 | Select the checkbox CATEGORY_A under "By category:" and wait until the list has been updated (at most 30 seconds) | The checkboxes BRAND_A and CATEGORY_A are both selected and the list shows at least one product |
+| 6 | Count the products on every page of the filtered list and note the count and the names | The count and the names of all listed products are noted |
+| 7 | Open the product page of every counted product by selecting its card, also when two cards have the same name, and look at the labels under the product name. After each product, return to the list with the Back button of the browser, select each of the two checkboxes BRAND_A and CATEGORY_A again if it is not selected, wait until the list has been updated (at most 30 seconds) and, if the list has several pages, go to the page with the next product | Every listed product has the brand label BRAND_A (only products of this brand are listed) and the category label CATEGORY_A under its name. The number of products checked equals the count from step 6 |
 
 ### TC-CATALOG-008: Page 2 shows no product from page 1
 - Requirement: REQ-CATALOG-007

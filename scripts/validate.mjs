@@ -1,7 +1,9 @@
 // Usage: node scripts/validate.mjs [requirements|test-cases|results] [--module <name>] [--run <run-id>]
 // Without a stage: requirements, test cases and the latest run. Exit code 1 when there are errors.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import {
   MODULES, ENVIRONMENTS, SEVERITIES, CASE_STATUSES, CLASSIFICATIONS, BLOCKED_BY, FULL_MODES, RUN_ID,
   parseArgs, splitIds, normalise, moduleOf, loadRequirements, loadTestCases, loadBugs, loadRun, listRuns, count, exitCriteria, triageReviewOf,
@@ -97,6 +99,43 @@ function checkTestCases() {
   }
 }
 
+// Differences between a recorded result and a version of its case.
+function caseDifferences(r, steps, test) {
+  const list = [];
+  if (splitIds(r.requirementId).join() !== test.requirements.join()) list.push(`requirementId is "${r.requirementId}"`);
+  if (r.role !== test.fields.Role) list.push(`role is "${r.role}", the case says "${test.fields.Role}"`);
+  if (r.status !== 'Blocked' && steps.length !== test.steps.length) list.push(`has ${steps.length} steps, the case has ${test.steps.length}`);
+  for (const s of steps) {
+    const original = test.steps.find((x) => x.number === s.number);
+    if (!original) list.push(`step ${s.number} is not in the case`);
+    else if (normalise(s.expected) !== normalise(original.expected)) list.push(`step ${s.number}: expected result differs from the case`);
+  }
+  return list;
+}
+
+// The case as it was when the results of this module were first committed. Results are never
+// edited, so a case that was changed after the run is compared with the version that was run.
+const versions = new Map();
+function executedVersion(runId, environment, module, id) {
+  const resultFile = `results/${runId}/${environment}/${module}.json`;
+  if (!versions.has(resultFile)) {
+    const git = (...a) => spawnSync('git', ['-C', root, ...a], { encoding: 'utf8' });
+    const commit = (git('log', '--diff-filter=A', '--format=%h', '--', resultFile).stdout ?? '').trim().split('\n').at(-1);
+    const old = commit ? git('show', `${commit}:./docs/test-cases/${module}.md`) : null;
+    let cases = [];
+    if (old?.status === 0) {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'toolshop-validate-'));
+      fs.mkdirSync(path.join(dir, 'docs', 'test-cases'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'docs', 'test-cases', `${module}.md`), old.stdout);
+      cases = loadTestCases(dir);
+      fs.rmSync(dir, { recursive: true });
+    }
+    versions.set(resultFile, { commit, cases });
+  }
+  const { commit, cases } = versions.get(resultFile);
+  return { commit, test: cases.find((t) => t.id === id) };
+}
+
 function checkResults(runId) {
   let run;
   try {
@@ -126,14 +165,10 @@ function checkResults(runId) {
     const test = caseById.get(r.testCaseId);
     if (!test) error(where, 'test case does not exist');
     else {
-      if (splitIds(r.requirementId).join() !== test.requirements.join()) error(where, `requirementId is "${r.requirementId}"`);
-      if (r.role !== test.fields.Role) error(where, `role is "${r.role}", the case says "${test.fields.Role}"`);
-      if (r.status !== 'Blocked' && steps.length !== test.steps.length) error(where, `has ${steps.length} steps, the case has ${test.steps.length}`);
-      for (const s of steps) {
-        const original = test.steps.find((x) => x.number === s.number);
-        if (!original) error(where, `step ${s.number} is not in the case`);
-        else if (normalise(s.expected) !== normalise(original.expected)) error(where, `step ${s.number}: expected result differs from the case`);
-      }
+      const differences = caseDifferences(r, steps, test);
+      const old = differences.length ? executedVersion(runId, r._environment, r._module, r.testCaseId) : null;
+      if (old?.test && !caseDifferences(r, steps, old.test).length) warn(where, `the case was changed after this run; checked against its version in commit ${old.commit}`);
+      else for (const d of differences) error(where, d);
     }
     for (const s of steps) {
       oneOf(where, `step ${s.number} status`, s.status, STEP_STATUSES);

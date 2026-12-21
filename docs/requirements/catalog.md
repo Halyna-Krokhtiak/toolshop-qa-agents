@@ -53,9 +53,9 @@
 - Source: Observed
 - Rationale: A customer who narrows the list by two conditions must not get products that meet only one of them. Names do not prove the category or brand, so each product is checked by the two labels on its own page.
 
-**Given** a guest is on the home page (path `/`), only the checkbox "Pliers" under "By category:" is selected and the list shows products
-**When** the guest selects the checkbox "ForgeFlex Tools" under "By brand:"
-**Then** the list shows at least one product, and the product page of every listed product has both labels "Pliers" and "ForgeFlex Tools" under the product name
+**Given** a guest is on the home page (path `/`), only the first checkbox under "By brand:" is selected (its name is noted as BRAND_A), the list shows products, and the category label under the product name on the product page of the first listed product is noted as CATEGORY_A
+**When** the guest selects the checkbox named CATEGORY_A under "By category:"
+**Then** the list shows at least one product, and the product page of every product on every page of the list has both labels CATEGORY_A and BRAND_A under the product name
 
 ### REQ-CATALOG-007: The second page shows other products than the first
 - Priority: P2
