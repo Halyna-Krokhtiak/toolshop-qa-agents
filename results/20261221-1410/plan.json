@@ -1,0 +1,48 @@
+{
+  "runId": "20261221-1410",
+  "mode": "smoke",
+  "browser": "Microsoft Edge",
+  "viewport": "1440x900",
+  "requirementIds": [
+    "REQ-CHECKOUT-001",
+    "REQ-CHECKOUT-002",
+    "REQ-CHECKOUT-003",
+    "REQ-CHECKOUT-004",
+    "REQ-CHECKOUT-005",
+    "REQ-CHECKOUT-006",
+    "REQ-CHECKOUT-007",
+    "REQ-CART-001",
+    "REQ-CART-002",
+    "REQ-CART-003",
+    "REQ-CART-004",
+    "REQ-CART-005",
+    "REQ-CART-006",
+    "REQ-CART-007",
+    "REQ-CART-008",
+    "REQ-PRODUCT-001",
+    "REQ-PRODUCT-002",
+    "REQ-PRODUCT-003"
+  ],
+  "benchmarkSha256": null,
+  "assignments": {
+    "clean": [
+      "TC-CHECKOUT-001",
+      "TC-CART-001",
+      "TC-PRODUCT-001"
+    ],
+    "with-bugs": [
+      "TC-CHECKOUT-001",
+      "TC-CART-001",
+      "TC-PRODUCT-001"
+    ]
+  },
+  "limitations": [
+    "Smoke run: one P1 positive guest case each for checkout, cart and product. The modules catalog and contact have no such case and were not run; auth is not part of the smoke set.",
+    "The quality thresholds do not apply to a smoke run, and the detection rate is not measured.",
+    "Signed-in behaviour, registration and payment methods that need a card or bank account number were not verified.",
+    "P3 cases did not run on with-bugs.",
+    "The database is public, shared and not pinned, so products, prices and stock can change between runs.",
+    "One browser and one desktop viewport; mobile and tablet layouts were not checked.",
+    "The with-bugs site announces its purpose in its address and banner, so the executor is not fully blind."
+  ]
+}
