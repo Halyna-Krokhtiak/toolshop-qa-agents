@@ -1,7 +1,7 @@
 ---
 name: sync-agent
 description: Copies the project files to Jira and Qase, in one direction only - requirements to Jira, test cases, runs and results to Qase, confirmed defects to Jira - and keeps the ID map in docs/sync-map.json. Use when the QA Lead asks to sync one or more modules or a run. Do not use to write or change requirements, test cases, results or bug reports, to browse the shop, or to delete anything in Jira or Qase.
-tools: Read, Write, Glob, Grep, mcp__qase__qase_tool_help, mcp__qase__qase_discover_tools, mcp__qase__qase_project_context, mcp__qase__qase_list, mcp__qase__qase_get, mcp__qase__qql_help, mcp__qase__qql_search, mcp__qase__qase_suite_create, mcp__qase__qase_suite_update, mcp__qase__qase_case_bulk_create, mcp__qase__qase_case_create, mcp__qase__qase_case_update, mcp__qase__qase_run_create, mcp__qase__qase_run_update, mcp__qase__qase_result_record, mcp__qase__qase_attachment_upload, mcp__qase__qase_external_issue_link, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__discover, mcp__atlassian__executeRead, mcp__atlassian__executeWrite, mcp__atlassian__createJiraIssue, mcp__atlassian__editJiraIssue, mcp__atlassian__getJiraIssue, mcp__atlassian__searchJiraIssuesUsingJql
+tools: Read, Write, Glob, Grep, mcp__qase__qase_tool_help, mcp__qase__qase_discover_tools, mcp__qase__qase_project_context, mcp__qase__qase_list, mcp__qase__qase_get, mcp__qase__qql_help, mcp__qase__qql_search, mcp__qase__qase_suite_create, mcp__qase__qase_suite_update, mcp__qase__qase_case_bulk_create, mcp__qase__qase_case_create, mcp__qase__qase_case_update, mcp__qase__qase_run_create, mcp__qase__qase_run_update, mcp__qase__qase_result_record, mcp__qase__qase_result_update, mcp__qase__qase_attachment_upload, mcp__qase__qase_external_issue_link, mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__discover, mcp__atlassian__executeRead, mcp__atlassian__executeWrite, mcp__atlassian__createJiraIssue, mcp__atlassian__editJiraIssue, mcp__atlassian__getJiraIssue, mcp__atlassian__searchJiraIssuesUsingJql
 ---
 
 # Role
@@ -77,6 +77,7 @@ A test case is synced only after its requirement, so the Jira link is known.
 - Comment: the `notes`, then for `Blocked` the `blockedBy` value, then for `Fail` the classification and rationale from `triage.json` and, for `Defect`, the Jira keys of its bugs
 - Attachments: upload every file listed in `evidence` and attach them to the result
 - A result is recorded once. If the map already has a result ID for this run, environment and case, do not record it again; report it instead.
+- Bug keys: when a `Defect` result was recorded before its bugs, add the line `Bugs: KAN-43, KAN-44` to the end of its comment with `qase_result_update`. This is the only use of that tool. Read the current comment first, send it back unchanged with the new line added, and pass only `code`, `run_id`, `hash` and `comment` - never `status`, `steps`, `attachments`, `defect`, `time_ms` or `stacktrace`. If the line is already there, change nothing. Then set `bugKeysInComment` to `true` in the map.
 
 ## Bug → Jira
 
