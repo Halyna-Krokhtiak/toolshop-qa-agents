@@ -98,7 +98,9 @@
   },
   "runs": {
     "20261217-1515/clean": { "qaseRunId": 1 },
-    "20261217-1515/with-bugs": { "qaseRunId": 2 }
+    "20261217-1515/with-bugs": { "qaseRunId": 2 },
+    "20261221-1410/clean": { "qaseRunId": 3 },
+    "20261221-1410/with-bugs": { "qaseRunId": 4 }
   },
   "results": {
     "20261217-1515/clean/TC-AUTH-001": { "status": "Pass", "qaseResultHash": "fc4c6f2c5359c0790d98a65f3a334f0abbc2bfaa", "syncedAt": "2026-12-18T15:35:00Z" },
@@ -186,7 +188,13 @@
     "20261217-1515/with-bugs/TC-CONTACT-003": { "status": "Pass", "qaseResultHash": "2847d5e161dceb69075b9892f13e51f1fecfde80", "syncedAt": "2026-12-18T16:35:00Z" },
     "20261217-1515/with-bugs/TC-PRODUCT-001": { "status": "Pass", "qaseResultHash": "7c82daf363c2112c96beeb834ec4f0633f82f60d", "syncedAt": "2026-12-18T16:18:00Z" },
     "20261217-1515/with-bugs/TC-PRODUCT-002": { "status": "Pass", "qaseResultHash": "fe6e70e56a7de2dc25d605de06444b70b4e78a5b", "syncedAt": "2026-12-18T16:18:00Z" },
-    "20261217-1515/with-bugs/TC-PRODUCT-003": { "status": "Pass", "qaseResultHash": "04a9392ae575b022e8a2cb26797bd3ad3aa0fc55", "syncedAt": "2026-12-18T16:18:00Z" }
+    "20261217-1515/with-bugs/TC-PRODUCT-003": { "status": "Pass", "qaseResultHash": "04a9392ae575b022e8a2cb26797bd3ad3aa0fc55", "syncedAt": "2026-12-18T16:18:00Z" },
+    "20261221-1410/clean/TC-CART-001": { "status": "Pass", "qaseStatus": "passed", "qaseResultHash": "398129202b3168e7cc71005b6d607d1f66a01332", "syncedAt": "2026-12-21T12:27:39Z" },
+    "20261221-1410/clean/TC-CHECKOUT-001": { "status": "Pass", "qaseStatus": "passed", "qaseResultHash": "8e01a0a9191e0321d00e93e43939064dc4ba8b67", "syncedAt": "2026-12-21T12:27:39Z" },
+    "20261221-1410/clean/TC-PRODUCT-001": { "status": "Pass", "qaseStatus": "passed", "qaseResultHash": "32b605a4e65e448a1256f69e726a2bf0a70a8390", "syncedAt": "2026-12-21T12:27:39Z" },
+    "20261221-1410/with-bugs/TC-CART-001": { "status": "Fail", "qaseStatus": "failed", "qaseResultHash": "4f41feffff36d4635d694f4e89f4de09ee87fb62", "syncedAt": "2026-12-21T12:27:54Z" },
+    "20261221-1410/with-bugs/TC-CHECKOUT-001": { "status": "Fail", "qaseStatus": "failed", "qaseResultHash": "4b622b14c9d5db373f5f7ce2395b15da8ec66c35", "syncedAt": "2026-12-21T12:27:54Z" },
+    "20261221-1410/with-bugs/TC-PRODUCT-001": { "status": "Pass", "qaseStatus": "passed", "qaseResultHash": "ae8f77a7acc8fe0516f958c9b175a6dd6fbb8399", "syncedAt": "2026-12-21T12:27:54Z" }
   },
   "bugs": {
     "BUG-002": { "jiraKey": "KAN-43", "relatesLinked": true, "runLinked": true, "attachments": false, "syncedAt": "2026-12-18T16:45:00Z" },
