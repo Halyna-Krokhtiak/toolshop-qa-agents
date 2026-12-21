@@ -105,4 +105,5 @@ Only `sync-agent` writes to Jira and Qase. The files are the source of truth and
 - `docs/sync-map.json` maps project IDs to service IDs, so a repeated sync updates records instead of creating new ones.
 - Nothing is deleted in the services.
 - Sync only after the stage's quality gate is passed and committed, and only bugs whose triage is final.
+- Results go to Qase only after the run's triage is final and its bugs are in Jira, once, with the final status and the bug keys in the comment. Recorded results are never updated: an update removes their screenshots and time.
 - After a sync, check in both services that the records exist and match the files, then commit `docs/sync-map.json`.

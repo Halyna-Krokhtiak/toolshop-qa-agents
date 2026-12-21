@@ -46,7 +46,8 @@ flowchart TD
 
 - **Jira:** requirements are Stories. Confirmed defects are Bugs, linked to their requirements.
 - **Qase:** test cases are linked to their Jira requirement. Each run and environment has its own test run with results and screenshots.
-- The sync goes one way, from the files to the services. [`docs/sync-map.json`](docs/sync-map.json) stores the matching IDs, so a repeated sync updates records instead of duplicating them.
+- The sync goes one way, from the files to the services. [`docs/sync-map.json`](docs/sync-map.json) stores the matching IDs, so a repeated sync updates requirements, cases and bugs instead of duplicating them.
+- Results are written once, after triage, with their final status and bug keys. They are never updated afterwards.
 
 Both workspaces are private. The files in this repository are complete without them.
 
@@ -83,9 +84,24 @@ Run `20261217-1515`, Microsoft Edge, 1440x900. Full report: [`reports/20261217-1
 | contact | 3 Pass | 1 Pass, 2 Fail |
 
 - **Defects: 13** (5 Critical, 7 Major, 1 Minor): 2 on `clean` and 11 on `with-bugs`. One defect often fails several cases.
-- **Not every `Fail` is a defect.** Of 31 failed results, 25 are defects and 6 are differences between the two versions.
+- **Not every `Fail` is a defect.** Of 31 failed results, 25 are defects and 6 are differences between the two versions (see below).
 - **The owner reviewed all 31** and changed the QA Lead's decision in 4 of them.
 - **Requirements: 39**, all covered by test cases, 37 verified by at least one executed case.
+
+### Why Qase shows 29 Failed on `with-bugs`, but only 23 are defects
+
+For this run Qase holds the statuses as the executor recorded them: 29 Failed on `with-bugs`. The executor only compares the page with the expected result. Triage then decides what each failure means: 23 of the 29 are defects and 6 are `Version difference`. The 23 failed results come from 11 different bugs, because one bug can fail several cases.
+
+| Case | Why it is not a defect |
+|---|---|
+| `TC-AUTH-001` | The fields are named "Your E-mail *" and "Your password *". The meaning is the same and the form works, so the user loses nothing. |
+| `TC-AUTH-002` | Owner decision: this version shows one general message, "Invalid email or password", for all invalid inputs, which may be its design. |
+| `TC-AUTH-003` | Owner decision, same reason as `TC-AUTH-002`. |
+| `TC-AUTH-008` | Owner decision, same reason as `TC-AUTH-002`. |
+| `TC-AUTH-011` | Owner decision, same reason as `TC-AUTH-002`. |
+| `TC-CONTACT-002` | Only the label differs ("Message" without an asterisk); the length check under test works. |
+
+In later runs results go to Qase only after triage, so a `Version difference` is recorded there as Skipped, not Failed.
 
 **The exit criteria were not met.** Seven of the eight measures are within their thresholds. The eighth, the share of known defects that the process finds, was not measured, because no list of expected defects was prepared before the run. So this run shows what the process found, not what it missed.
 

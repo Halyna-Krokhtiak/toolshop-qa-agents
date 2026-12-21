@@ -222,14 +222,26 @@ function reviewNote() {
   return `<p class="muted">Triage check by the project owner: ${plural(reviewed.length, 'item')} reviewed, ${agreed} agreed with the QA Lead, ${pending.length} pending.</p>`;
 }
 
+// Failed results that triage did not class as defects, and how that explains the two totals.
 function otherFindings() {
-  const items = results.flatMap((r) => {
+  const failed = results.filter((r) => r.status === 'Fail' && triageOf(r));
+  const other = failed.filter((r) => triageOf(r).classification !== 'Defect');
+  const flaky = results.filter((r) => r.status === 'Flaky');
+  if (!other.length && !flaky.length) return '';
+  const totals = envs.filter((e) => other.some((r) => r._environment === e)).map((e) => {
+    const all = failed.filter((r) => r._environment === e);
+    const defects = all.filter((r) => triageOf(r).classification === 'Defect');
+    const ids = new Set(defects.flatMap((r) => triageOf(r).bugIds ?? []));
+    const kinds = [...new Set(other.filter((r) => r._environment === e).map((r) => triageOf(r).classification))]
+      .map((k) => `${all.filter((r) => triageOf(r).classification === k).length} ${k}`).join(', ');
+    return `<p>On <code>${esc(e)}</code> the executor recorded ${plural(all.length, 'failed result')}. ${map && other.some((r) => r._environment === e && !map.results?.[`${runId}/${e}/${r.testCaseId}`]?.qaseStatus) ? 'Qase shows the same number, because its results hold the statuses as the executor recorded them, before triage. ' : ''}Triage classed ${defects.length} of them as Defect and ${esc(kinds)}. The ${defects.length} Defect results come from ${plural(ids.size, 'different bug')}, because one bug can fail several cases.</p>`;
+  }).join('');
+  const table = other.length ? `<div class="scroll"><table><thead><tr><th>Test case</th><th>Environment</th><th>Classification</th><th>Reason</th></tr></thead><tbody>${other.map((r) => {
     const t = triageOf(r);
-    if (t && t.classification !== 'Defect') return [`${badge(r.status)} ${esc(r.testCaseId)} on ${esc(r._environment)}, ${esc(t.classification)}: ${esc(t.rationale)}`];
-    if (r.status === 'Flaky') return [`${badge(r.status)} ${esc(r.testCaseId)} on ${esc(r._environment)}: ${esc(r.notes)}`];
-    return [];
-  });
-  return items.length ? `<section><h2>Other findings, not counted as defects</h2><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></section>` : '';
+    return `<tr><th scope="row">${esc(r.testCaseId)}<br><small>${esc(titles.get(r.testCaseId))}</small>${qaseCaseLink(r.testCaseId) && `<br><small>Qase ${qaseCaseLink(r.testCaseId)}</small>`}</th><td>${esc(r._environment)}</td><td>${esc(t.classification)}</td><td>${esc(t.rationale)}</td></tr>`;
+  }).join('')}</tbody></table></div>` : '';
+  const list = flaky.length ? `<ul>${flaky.map((r) => `<li>${badge(r.status)} ${esc(r.testCaseId)} on ${esc(r._environment)}: ${esc(r.notes)}</li>`).join('')}</ul>` : '';
+  return `<section><h2>Failed results that are not defects</h2>${totals}${table}${list}</section>`;
 }
 
 function limits() {

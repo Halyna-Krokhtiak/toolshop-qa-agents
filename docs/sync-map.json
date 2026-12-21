@@ -136,7 +136,7 @@
     "20261217-1515/clean/TC-CHECKOUT-002": { "status": "Pass", "qaseResultHash": "7145ca029ce1fec2cec9edd738f2eba2b777f5c6", "syncedAt": "2026-12-18T16:14:00Z" },
     "20261217-1515/clean/TC-CHECKOUT-003": { "status": "Pass", "qaseResultHash": "45e4f4d6a85f53f37c21f02dfff336de46e62f2c", "syncedAt": "2026-12-18T16:14:00Z" },
     "20261217-1515/clean/TC-CHECKOUT-004": { "status": "Pass", "qaseResultHash": "cda7e9d36ba38250da2e652e1300c2fd6e4020ce", "syncedAt": "2026-12-18T16:14:00Z" },
-    "20261217-1515/clean/TC-CHECKOUT-005": { "status": "Fail", "qaseResultHash": "696ef96640b53e86655dcef6b1de450eddc569e0", "bugKeysInComment": false, "syncedAt": "2026-12-18T16:14:00Z" },
+    "20261217-1515/clean/TC-CHECKOUT-005": { "status": "Fail", "qaseResultHash": "696ef96640b53e86655dcef6b1de450eddc569e0", "bugKeysInComment": true, "syncedAt": "2026-12-18T16:14:00Z" },
     "20261217-1515/clean/TC-CHECKOUT-006": { "status": "Fail", "qaseResultHash": "7bd2d82b0f658d81afeea7f1085df045d2b008bc", "bugKeysInComment": false, "syncedAt": "2026-12-18T16:14:00Z" },
     "20261217-1515/clean/TC-CHECKOUT-007": { "status": "Pass", "qaseResultHash": "728bd8826077d8108478799711ded5da5b354c2d", "syncedAt": "2026-12-18T16:14:00Z" },
     "20261217-1515/clean/TC-CONTACT-001": { "status": "Pass", "qaseResultHash": "7d3fb6aa88bcbb29c1b38c5be336621c99e7edde", "syncedAt": "2026-12-18T16:15:00Z" },

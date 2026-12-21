@@ -12,10 +12,10 @@ Act as the QA Lead described in `CLAUDE.md`. All its rules apply, including gues
 
 | Argument | Stages | Cases on `clean` | Cases on `with-bugs` |
 |---|---|---|---|
-| none (mode `full`) | 1–7, all modules | all | P1 and P2 |
-| module name | 1–7, that module | all in the module | P1 and P2 in the module |
-| `smoke` | 1, 4–7 | smoke set | smoke set |
-| `execute` | 1, 4–7 | all | P1 and P2 |
+| none (mode `full`) | 1–8, all modules | all | P1 and P2 |
+| module name | 1–8, that module | all in the module | P1 and P2 in the module |
+| `smoke` | 1, 4–8 | smoke set | smoke set |
+| `execute` | 1, 4–8 | all | P1 and P2 |
 
 For any other argument show this table and stop.
 
@@ -35,7 +35,12 @@ For any other argument show this table and stop.
    - For each `Defect` use the bug ID from an earlier run if it is the same defect, otherwise the next unused number across all runs.
    - Ask `test-executor` to write the bug reports.
    - Pass the gate: `node scripts/validate.mjs results --run <run-id>`.
-7. **Report.** Commit the bug reports first. If the plan has a `benchmarkSha256`, ask the user to add `detection.json` as `docs/benchmark.md` describes, and do not change bug reports after that. Then run `node scripts/report.mjs --run <run-id>`, check the figures against the validator output, then commit.
+7. **Sync to Jira and Qase.** Commit the results, the triage and the bug reports first. Ask the user whether to sync this run; if not, or if the `qase` or `atlassian` server is not connected, skip this stage and say so at the end.
+   - Never sync results before stage 6 is finished: they are written once and cannot be corrected in Qase later.
+   - Call `sync-agent` with the run ID, the modules, the Jira site, project and bug type, the Qase project, and the confirmation that triage is final. Order: requirements and test cases, then bugs, then runs, then results with their final status and bug keys.
+   - Check in both services that the records match the files: number of results per final status, bug keys in the comments of `Defect` results, screenshots. Report a wrong result to the user; do not have it updated.
+   - Commit `docs/sync-map.json`.
+8. **Report.** If the plan has a `benchmarkSha256`, ask the user to add `detection.json` as `docs/benchmark.md` describes, and do not change bug reports after that. Then run `node scripts/report.mjs --run <run-id>`, check the figures against the validator output, then commit.
 
 Apply the gate and rework rules from `CLAUDE.md` after stages 2, 3, 5 and 6.
 
