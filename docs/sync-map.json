@@ -80,7 +80,7 @@
     "TC-CATALOG-004": { "qaseId": 15, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
     "TC-CATALOG-005": { "qaseId": 16, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
     "TC-CATALOG-006": { "qaseId": 17, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
-    "TC-CATALOG-007": { "qaseId": 18, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
+    "TC-CATALOG-007": { "qaseId": 18, "jiraLinked": true, "syncedAt": "2026-12-21T10:39:57Z" },
     "TC-CATALOG-008": { "qaseId": 19, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
     "TC-CHECKOUT-001": { "qaseId": 35, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
     "TC-CHECKOUT-002": { "qaseId": 36, "jiraLinked": true, "syncedAt": "2026-12-18T17:00:00Z" },
