@@ -1,0 +1,97 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-901",
+    "requirementId": "REQ-CATALOG-901",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the page navigation, and no checkbox under \"By category:\" is selected",
+        "actual": "The home page shows 9 products. LIST_A: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. The page navigation shows 1, 2, 3, so PAGES_A is 3. No checkbox under \"By category:\" is selected",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The checkbox \"Hammer\" is selected and the list shows other products than LIST_A",
+        "actual": "The checkbox \"Hammer\" is selected. The list differs from LIST_A and shows 7 products: Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer, Sledgehammer, Claw Hammer with Fiberglass Handle, Court Hammer. No page numbers are shown",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The checkbox \"Hammer\" is not selected, and page 1 shows exactly the names in LIST_A in the same order, with none missing and none added",
+        "actual": "The checkbox \"Hammer\" is not selected. Page 1 shows 9 products: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. The names and their order are the same as in LIST_A",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The highest page number is equal to PAGES_A",
+        "actual": "The page navigation shows 1, 2, 3; the highest page number is 3, equal to PAGES_A",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-901_step1.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-901_step2.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-901_step4.png"
+    ],
+    "startedAt": "2026-12-21T16:00:16Z",
+    "finishedAt": "2026-12-21T16:00:35Z",
+    "notes": "Step 2: four of the seven filtered products are also in LIST_A; the expected result was read as \"the list is different from LIST_A\". Outside the expected results: the heading of the sort list reads \"Sorth\", the search button reads \"Serch\", the menu item reads \"Contakt\", the logo and the search icon are shown as broken images, and some product names are aligned to the right, different ones after each list update."
+  },
+  {
+    "testCaseId": "TC-CATALOG-902",
+    "requirementId": "REQ-CATALOG-902",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products, and the page navigation below the list offers more than one page",
+        "actual": "The home page shows 9 products: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. They are not in alphabetical order, so the case can be carried out. The page navigation offers pages 1, 2, 3",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "Every name on page 1 is the same as the name before it or comes after it in alphabetical order",
+        "actual": "The sort list shows \"Name (A - Z)\". Page 1 shows: Wood Saw, Thor Hammer, Slip Joint Pliers, Sledgehammer, Sheet Sander, Random Orbit Sander, Pliers, Phillips Screwdriver, Open-end Spanners (Set). Every name from the second to the ninth comes before the previous name in alphabetical order; the list runs from Z to A",
+        "status": "Fail"
+      },
+      {
+        "number": 3,
+        "expected": "LAST_NAME_1 is recorded",
+        "actual": "LAST_NAME_1 is \"Open-end Spanners (Set)\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "Page 2 is shown, and its first name is the same as LAST_NAME_1 or comes after it in alphabetical order",
+        "actual": "Page 2 is shown. Its first name is \"Mini Screwdriver\", which comes before \"Open-end Spanners (Set)\" in alphabetical order",
+        "status": "Fail"
+      },
+      {
+        "number": 5,
+        "expected": "Every name on page 2 is the same as the name before it or comes after it in alphabetical order",
+        "actual": "Page 2 shows: Mini Screwdriver, Long Nose Pliers, Hammer, Court Hammer, Cordless Drill 24V, Cordless Drill 20V, Cordless Drill 18V, Cordless Drill 12V, Combination Pliers. Every name from the second to the ninth comes before the previous name in alphabetical order. The sort list still shows \"Name (A - Z)\"",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step1.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step2.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step5.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step1_attempt2.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step2_attempt2.png",
+      "evidence/20261221-1601_with-bugs_TC-CATALOG-902_step5_attempt2.png"
+    ],
+    "startedAt": "2026-12-21T16:01:28Z",
+    "finishedAt": "2026-12-21T16:02:07Z",
+    "notes": "Same names in the same order in both attempts. The step 5 screenshots also show the difference in step 4. The heading of the sort list reads \"Sorth\", not \"Sort\" as in the case; it is the only sort list on the page and was used for step 2."
+  }
+]

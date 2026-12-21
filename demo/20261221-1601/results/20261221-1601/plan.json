@@ -1,0 +1,18 @@
+{
+  "runId": "20261221-1601",
+  "mode": "demo",
+  "browser": "Microsoft Edge",
+  "viewport": "1440x900",
+  "requirementIds": ["REQ-CATALOG-901", "REQ-CATALOG-902"],
+  "benchmarkSha256": null,
+  "assignments": {
+    "clean": ["TC-CATALOG-901", "TC-CATALOG-902"],
+    "with-bugs": ["TC-CATALOG-901", "TC-CATALOG-902"]
+  },
+  "limitations": [
+    "Demo run: two catalog requirements only. Its results are not part of the project's figures.",
+    "Signed-in behaviour was not verified.",
+    "One browser and one desktop viewport; mobile and tablet layouts were not checked.",
+    "The database is public and shared: products can change between runs."
+  ]
+}

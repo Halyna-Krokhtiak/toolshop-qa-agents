@@ -1,0 +1,95 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-901",
+    "requirementId": "REQ-CATALOG-901",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products and the page navigation, and no checkbox under \"By category:\" is selected",
+        "actual": "The home page shows 9 products (LIST_A): Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. The page navigation shows pages 1 to 5 (PAGES_A = 5). No checkbox under \"By category:\" is selected",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "The checkbox \"Hammer\" is selected and the list shows other products than LIST_A",
+        "actual": "The checkbox \"Hammer\" is selected. The list differs from LIST_A and shows 7 products: Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer, Sledgehammer, Claw Hammer with Fiberglass Handle, Court Hammer. No page navigation is shown",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "The checkbox \"Hammer\" is not selected, and page 1 shows exactly the names in LIST_A in the same order, with none missing and none added",
+        "actual": "The checkbox \"Hammer\" is not selected. Page 1 shows 9 products: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. Names and order are identical to LIST_A",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "The highest page number is equal to PAGES_A",
+        "actual": "The highest page number is 5, equal to PAGES_A (5)",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1601_clean_TC-CATALOG-901_step1.png",
+      "evidence/20261221-1601_clean_TC-CATALOG-901_step2.png",
+      "evidence/20261221-1601_clean_TC-CATALOG-901_step4.png"
+    ],
+    "startedAt": "2026-12-21T15:19:03Z",
+    "finishedAt": "2026-12-21T15:19:22Z",
+    "notes": "Step 2: four of the seven products shown with the filter are also in LIST_A; \"other products than LIST_A\" was read as a list that differs from LIST_A. The step 4 screenshot also shows the final state of step 3."
+  },
+  {
+    "testCaseId": "TC-CATALOG-902",
+    "requirementId": "REQ-CATALOG-902",
+    "environment": "clean",
+    "role": "Guest",
+    "status": "Pass",
+    "attempts": 1,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products, and the page navigation below the list offers more than one page",
+        "actual": "The home page shows 9 products: Combination Pliers, Pliers, Bolt Cutters, Long Nose Pliers, Slip Joint Pliers, Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer. They are not in alphabetical order, so the case continued. The page navigation offers pages 1 to 5",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "Every name on page 1 is the same as the name before it or comes after it in alphabetical order",
+        "actual": "\"Name (A - Z)\" is selected. Page 1 shows: Adjustable Wrench, Angled Spanner, Belt Sander, Bolt Cutters, Chisels Set, Circular Saw, Claw Hammer, Claw Hammer with Fiberglass Handle, Claw Hammer with Shock Reduction Grip. Every name comes after the name before it",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "LAST_NAME_1 is recorded",
+        "actual": "LAST_NAME_1 = \"Claw Hammer with Shock Reduction Grip\"",
+        "status": "Pass"
+      },
+      {
+        "number": 4,
+        "expected": "Page 2 is shown, and its first name is the same as LAST_NAME_1 or comes after it in alphabetical order",
+        "actual": "Page 2 is highlighted in the page navigation. Its first name is \"Combination Pliers\", which comes after \"Claw Hammer with Shock Reduction Grip\"",
+        "status": "Pass"
+      },
+      {
+        "number": 5,
+        "expected": "Every name on page 2 is the same as the name before it or comes after it in alphabetical order",
+        "actual": "Page 2 shows: Combination Pliers, Construction Helmet, Cordless Drill 12V, Cordless Drill 24V, Court Hammer, Cross-head screws, Drawer Tool Cabinet, Ear Protection, Flat-Head Wood Screws. Every name comes after the name before it",
+        "status": "Pass"
+      }
+    ],
+    "evidence": [
+      "evidence/20261221-1601_clean_TC-CATALOG-902_step1.png",
+      "evidence/20261221-1601_clean_TC-CATALOG-902_step2.png",
+      "evidence/20261221-1601_clean_TC-CATALOG-902_step5.png",
+      "evidence/20261221-1601_clean_TC-CATALOG-902_step4.png"
+    ],
+    "startedAt": "2026-12-21T15:20:15Z",
+    "finishedAt": "2026-12-21T15:21:00Z",
+    "notes": "The step 4 screenshot was taken after the step 5 one; both show the same page 2. Outside the expected results: in the step 5 screenshot the Price Range slider handles overlap at the left with the label \"1 - 100\"; in the later step 4 screenshot the slider is displayed normally (1 and 100)."
+  }
+]
