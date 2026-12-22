@@ -72,7 +72,7 @@ const qaseCaseLink = (id) => {
 };
 const bugLink = (id) => `<a href="#${esc(id)}">${esc(id)}</a>`;
 
-// Plain text from a bug report: numbered lines, "- " lines and paragraphs.
+// Text from a bug report: numbered lines, "- " lines, Markdown tables and paragraphs.
 function richText(text) {
   const lines = text.split('\n').filter((l) => l.trim());
   const numbered = /^\s*\d+[.)]\s+/;
@@ -85,9 +85,24 @@ function richText(text) {
     return html;
   };
   const block = (marker, tag, isChild) => (lines.length && marker.test(lines[0]) ? `<${tag}>${item(marker, isChild)}</${tag}>` : '');
+  // A table is a line with "|" followed by a separator line such as |---|:---:|.
+  const separator = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+  const isTable = () => lines.length > 1 && lines[0].includes('|') && lines[1].includes('|') && separator.test(lines[1]);
+  const cells = (line) => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map((c) => esc(c.trim().replace(/\\\|/g, '|')));
+  const table = () => {
+    const head = cells(lines.shift());
+    lines.shift();
+    let rows = '';
+    while (lines.length && lines[0].includes('|')) {
+      const row = cells(lines.shift());
+      rows += `<tr>${head.map((_, i) => `<td>${row[i] ?? ''}</td>`).join('')}</tr>`;
+    }
+    return `<div class="scroll"><table><thead><tr>${head.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
   let html = '';
   while (lines.length) {
-    if (numbered.test(lines[0])) html += block(numbered, 'ol', false);
+    if (isTable()) html += table();
+    else if (numbered.test(lines[0])) html += block(numbered, 'ol', false);
     else if (bullet.test(lines[0])) html += block(bullet, 'ul', true);
     else html += `<p>${esc(lines.shift().trim())}</p>`;
   }
@@ -283,7 +298,7 @@ main{max-width:1080px;margin:auto;padding:24px 16px 64px}h1{font-size:1.7rem;lin
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}tbody tr:last-child>*{border-bottom:0}.matrix{min-width:720px}.matrix th{font-weight:600}.matrix small{font-weight:400}.counts span{margin-right:10px;white-space:nowrap}
 .t-pass{color:var(--pass)}.t-fail{color:var(--fail);font-weight:600}.t-flaky{color:var(--flaky)}
 .badge{display:inline-block;padding:1px 8px;border-radius:4px;font-size:.85rem;font-weight:600;background:var(--none-bg)}.pass{color:var(--pass);background:var(--pass-bg)}.fail,.sev-critical,.sev-major{color:var(--fail);background:var(--fail-bg)}.flaky,.sev-minor{color:var(--flaky);background:var(--flaky-bg)}
-article{padding:20px;margin-bottom:16px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}.pair p{margin:0;white-space:pre-line}
+article{padding:20px;margin-bottom:16px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}.pair p{margin:0;white-space:pre-line}.pair:has(table){grid-template-columns:minmax(0,1fr)}.pair .scroll{margin:12px 0}.pair table{min-width:520px;overflow-wrap:normal}
 details{margin-top:16px}summary{cursor:pointer;color:var(--link)}figure{margin:12px 0 0}img{max-width:100%;height:auto;border:1px solid var(--line)}figcaption,.files{font-size:.8rem;color:var(--muted)}li{margin:4px 0;overflow-wrap:anywhere}`;
 
 const date = runId.replace(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)$/, '$1-$2-$3 $4:$5');
