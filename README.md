@@ -77,7 +77,7 @@ Both workspaces are private. The files in this repository are complete without t
 
 You need [Claude Code](https://code.claude.com), Node.js and Microsoft Edge. The browser setup in `.mcp.json` is written for Windows.
 
-1. Clone the repository: `git clone <repository URL>`.
+1. Clone the repository: `git clone https://github.com/Halyna-Krokhtiak/toolshop-qa-agents.git`.
 2. Open its folder in Claude Code and approve the `playwright` server. `qase` and `atlassian` are needed only for the sync; Qase reads its token from the `QASE_API_TOKEN` environment variable.
 3. Type `/qa-run smoke` for a short run of up to 5 P1 cases on both versions.
 4. Open `reports/<run-id>.html`.
