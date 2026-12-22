@@ -1,16 +1,69 @@
-# Toolshop QA: a test process run by AI agents
+# Toolshop QA: Multi-Agent AI Testing Framework
 
-AI agents test a web shop from requirements to bug reports, in a real browser. A person owns the strategy and has the final word on every defect.\
-**39 requirements · 86 test cases assigned across two versions, 81 executed and 5 blocked · 13 defects**\
-Video: [QA process run by AI agents](https://youtu.be/VblvzYDegb0)
+An AI-powered, end-to-end software testing framework that orchestrates specialized AI agents across the QA lifecycle: from requirements analysis and test design to browser-based execution, defect triage, reporting and test management integration.
 
-[![Watch the demo video on YouTube](https://img.youtube.com/vi/VblvzYDegb0/maxresdefault.jpg)](https://youtu.be/VblvzYDegb0)
+Designed with human-in-the-loop validation, automated quality gates, full traceability and evidence-based defect reporting.
+
+**Tech stack:** Claude Code · Playwright MCP · Qase MCP · Atlassian MCP · Node.js
+
+**[Open the full HTML report](https://halyna-krokhtiak.github.io/toolshop-qa-agents/reports/20261217-1515.html)** · **[Watch the video](https://youtu.be/VblvzYDegb0)**
+
+[![Watch the video: QA process run by AI agents](https://img.youtube.com/vi/VblvzYDegb0/maxresdefault.jpg)](https://youtu.be/VblvzYDegb0)
+
+## Project highlights
+
+- Multi-agent orchestration with clearly defined responsibilities
+- Real browser-based test execution
+- Automated quality gates and traceability validation
+- Human oversight of AI-generated decisions
+- Jira and Qase integration
+- Screenshot-based test evidence
+- Reproducible defect verification
+
+## Execution results
+
+**39 requirements · 86 assigned test executions · 81 executed · 13 confirmed defects**
+
+![39 requirements, 86 assigned executions, 13 confirmed defects. clean: 40 passed, 2 failed, 2 blocked. with-bugs: 10 passed, 29 failed, 3 blocked. Severity: 5 Critical, 7 Major, 1 Minor](docs/images/results.svg)
+
+The 86 executions are 44 test cases: all 44 ran on `clean`, and 42 of them also on `with-bugs`, a training version with intentional defects. That is why so many cases fail there.
+
+All 31 failed results were reviewed by the project owner, resulting in 4 corrections to AI-generated triage decisions. One exit criterion, the detection rate, was not measured: see [Exit criteria](#exit-criteria).
 
 ## My role
 
-I designed the process, the roles of the agents and the quality gates. I reviewed the triage of all 31 failed results and changed 4 decisions of the QA Lead (also an AI role).
+I designed and implemented the multi-agent QA workflow, combining traditional software testing practices with AI-driven execution.
 
-**Built with:** Claude Code, Playwright MCP, Qase MCP, Atlassian MCP, Node.js.
+My responsibilities included:
+
+- Designing the multi-agent architecture and defining agent responsibilities.
+- Establishing the test strategy, quality gates and exit criteria.
+- Defining agent instructions, access restrictions and validation rules.
+- Designing requirements-to-defect traceability.
+- Defining Jira and Qase integration workflows.
+- Establishing evidence collection and defect reproducibility rules.
+- Evaluating AI-generated test results and triage decisions.
+- Reviewing all 31 failed results and correcting 4 AI-generated triage decisions.
+- Identifying limitations and risks of AI-driven software testing.
+
+The AI agents perform operational testing tasks, while I retain ownership of the QA strategy, quality standards and final defect decisions.
+
+## AI agent evaluation
+
+The project evaluates not only the application under test but also the reliability of AI-generated QA decisions.
+
+| Metric | Result |
+|---|---:|
+| AI triage decisions reviewed | 31 |
+| Decisions accepted without changes | 27 |
+| Decisions corrected by the human reviewer | 4 |
+| Human–AI agreement rate | 87.1% |
+| Human correction rate | 12.9% |
+| Human review coverage | 100% |
+
+All four corrections were of one kind: the AI called a different sign-in error message a defect, and I classified it as an acceptable difference between the versions. This shows why human oversight remains important in AI-driven testing, particularly when distinguishing actual defects from acceptable behavioral differences.
+
+These metrics represent human–AI agreement for a single run, not independently validated AI accuracy. Source: [`triage-review.json`](results/20261217-1515/triage-review.json).
 
 ## What is tested
 
@@ -18,8 +71,10 @@ The shop is [Toolshop](https://practicesoftwaretesting.com), a public practice s
 
 | Name here | Address | Used for |
 |---|---|---|
-| `clean` | https://practicesoftwaretesting.com | The reference: requirements are written from it, all cases run on it |
+| `clean` | https://practicesoftwaretesting.com | The reference version: requirements are written from it, all cases run on it |
 | `with-bugs` | https://with-bugs.practicesoftwaretesting.com | **A training version with intentional defects**: P1 and P2 cases run on it |
+
+**`clean` is a reference, not a defect-free version.** It is the version without intentional defects, so its behavior is the baseline for the requirements. It can still have defects of its own: this run confirmed two there, `BUG-002` and `BUG-003`. There is one more consequence: if the reference itself behaves wrongly, a requirement written from it can repeat the mistake.
 
 The defects found on `with-bugs` were put there on purpose, for practice. They say nothing about the quality of the author's work.
 
@@ -51,6 +106,22 @@ flowchart TD
 - **Proof.** Every `Pass` and `Fail` has a screenshot. A `Fail` counts only if it happens twice, from a clean session.
 - **Traceability.** `BUG-008` → `TC-CART-002` → `REQ-CART-002`. A script checks every link.
 - **Gates.** A stage starts only after a script and the QA Lead have checked the previous one.
+
+### Agent access restrictions
+
+Some restrictions are technical: Claude Code gives an agent only the tools listed in its file in `.claude/agents/`. The others are instructions in the prompts: the agent is told to follow them, but nothing blocks it.
+
+| Restriction | Type | How it is enforced or checked |
+|---|---|---|
+| The designer cannot open the site | **Technical** | It has no browser tools |
+| The main analyst, designer and executor cannot write to Jira or Qase | **Technical** | They have no Jira or Qase tools |
+| Agents with a browser cannot run their own JavaScript on the page | **Technical** | These two browser tools are disabled |
+| `sync-agent` cannot delete records in Jira or Qase, or update recorded results in Qase | **Technical** | It has no tools for this |
+| Jira issues are not closed or moved to another status | Instruction | Rule in the prompt of `sync-agent` |
+| Each agent writes only to its own folders | Instruction | The QA Lead checks `git diff` after every stage |
+| Only the two Toolshop addresses are opened | Instruction | The browser itself has no list of allowed sites |
+| No passwords, card or bank account numbers, no new accounts | Instruction | Cases that need them are `Blocked` in the plan |
+| The executor is not told that defects are expected | Instruction | Rule for the QA Lead's briefing |
 
 ## Jira and Qase
 
@@ -94,9 +165,9 @@ Other modes: `/qa-run` (everything), `/qa-run cart` (one module), `/qa-run execu
 
 This mode needs Jira and Qase. The names of the author's workspaces are in `CLAUDE.md` and in the [scenario](.claude/skills/qa-run/demo.md); replace them with your own.
 
-## Results of the full run
+## Results in detail
 
-Run `20261217-1515`, Microsoft Edge, 1440x900. Full report: [`reports/20261217-1515.html`](reports/20261217-1515.html).
+Run `20261217-1515`, Microsoft Edge, 1440x900. Report: [open in the browser](https://halyna-krokhtiak.github.io/toolshop-qa-agents/reports/20261217-1515.html) or [as a file](reports/20261217-1515.html).
 
 | | `clean` | `with-bugs` |
 |---|---|---|
@@ -118,7 +189,6 @@ Run `20261217-1515`, Microsoft Edge, 1440x900. Full report: [`reports/20261217-1
 
 - **Defects: 13** (5 Critical, 7 Major, 1 Minor): 2 on `clean` and 11 on `with-bugs`. One defect often fails several cases.
 - **Not every `Fail` is a defect.** Of 31 failed results, 25 are defects and 6 are differences between the two versions (see below).
-- **The owner reviewed all 31** and changed the QA Lead's decision in 4 of them.
 - **Requirements: 39**, all covered by test cases, 37 verified by at least one executed case.
 
 **The low pass rate on `with-bugs` is expected.** This version has intentional defects, and the cases are there to find them. One defect often fails several cases, so the rate says nothing about how many defects there are.
@@ -154,6 +224,19 @@ In later runs results go to Qase only after triage, so a `Version difference` is
 
 The database is public and shared, so a repeated run can give different results.
 
+## Lessons learned
+
+| Problem | What I changed |
+|---|---|
+| **The AI treated a difference as a defect.** Four sign-in cases failed because `with-bugs` shows one general error message. | Triage has a separate class, `Version difference`, and the owner's decision is final. |
+| **A `Pass` from an agent is not proof in itself.** | Before the full run the executor got two deliberately wrong cases, and it reported both as `Fail`. Every `Pass` and `Fail` needs a screenshot, and a `Fail` must happen twice. |
+| **Loose instructions gave uneven evidence.** | The executor's prompt now fixes the file names of screenshots, when to take them, and that a result is saved before the next case starts. |
+| **One failed case can show several defects.** The first triage format allowed only one bug per case. | Triage now stores a list of bugs, and a script checks the links in both directions. |
+| **Updating a result in Qase removed its screenshots and time.** | Results are written once, after triage, and `sync-agent` no longer has the tool to update them. |
+| **Agents do only what is written down.** The first demo agents created cases and bugs but did not link them to their Jira stories. | The links became explicit steps, and the agents got the tools for them. |
+| **Fixed test data is fragile on a shared public database.** | A catalog case no longer names a brand; it takes the first one in the filter during the run. |
+| **Without a list of known defects there is no detection rate.** The run shows what was found, not what was missed. | Still open. The method is in [`docs/benchmark.md`](docs/benchmark.md); the list must be ready before the next full run. |
+
 ## Where things are
 
 | Path | Content |
@@ -164,4 +247,5 @@ The database is public and shared, so a repeated run can give different results.
 | `evidence/` | Screenshots |
 | `.claude/agents/`, `.claude/skills/qa-run/` | The four main agents, the three demo agents and the command |
 | `demo/<run-id>/` | Files of the demo mode |
-| `scripts/` | Checks and the report generator |
+| `scripts/` | Checks, the report generator and the results chart |
+| `index.html` | Start page of the reports on GitHub Pages |

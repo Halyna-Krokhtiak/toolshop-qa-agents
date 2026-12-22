@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 608" width="920" height="608" role="img" aria-label="Results of run 20261217-1515" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="919" height="607" rx="12" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="32" y="44" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Requirements</text>
+<text x="32" y="80" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">39</text>
+<text x="322" y="44" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Assigned executions</text>
+<text x="322" y="80" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">86</text>
+<text x="612" y="44" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Confirmed defects</text>
+<text x="612" y="80" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">13</text>
+<text x="32" y="130" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Execution rate</text>
+<text x="32" y="166" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">94.2%</text>
+<text x="322" y="130" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Design coverage</text>
+<text x="322" y="166" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">100%</text>
+<text x="612" y="130" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Verified requirements</text>
+<text x="612" y="166" font-size="32" font-weight="600" fill="#0b0b0b" text-anchor="start">94.9%</text>
+<line x1="32" x2="888" y1="194" y2="194" stroke="#e7e7e7"/>
+<text x="32" y="230" font-size="18" font-weight="600" fill="#0b0b0b" text-anchor="start">Test execution results</text>
+<text x="32" y="262" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="start">clean</text>
+<text x="888" y="262" font-size="15" font-weight="400" fill="#5c5c5c" text-anchor="end">44 assigned</text>
+<clipPath id="clean"><rect x="32" y="272" width="856" height="28" rx="4"/></clipPath><g clip-path="url(#clean)">
+<rect x="32.0" y="272" width="774.5" height="28" fill="#0aac23"/>
+<text x="419.3" y="291" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">40</text>
+<rect x="808.5" y="272" width="38.7" height="28" fill="#dc3c3d"/>
+<text x="827.9" y="291" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="849.3" y="272" width="38.7" height="28" fill="#fbb315"/>
+<text x="868.6" y="291" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">2</text>
+</g>
+<text x="32" y="334" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="start">with-bugs</text>
+<text x="888" y="334" font-size="15" font-weight="400" fill="#5c5c5c" text-anchor="end">42 assigned</text>
+<clipPath id="with-bugs"><rect x="32" y="344" width="856" height="28" rx="4"/></clipPath><g clip-path="url(#with-bugs)">
+<rect x="32.0" y="344" width="202.9" height="28" fill="#0aac23"/>
+<text x="133.4" y="363" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">10</text>
+<rect x="236.9" y="344" width="588.3" height="28" fill="#dc3c3d"/>
+<text x="531.0" y="363" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">29</text>
+<rect x="827.1" y="344" width="60.9" height="28" fill="#fbb315"/>
+<text x="857.6" y="363" font-size="15" font-weight="600" fill="#0b0b0b" text-anchor="middle">3</text>
+</g>
+<rect x="32" y="395" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="51" y="406" font-size="15" font-weight="400" fill="#5c5c5c" text-anchor="start">Passed</text>
+<rect x="142" y="395" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="161" y="406" font-size="15" font-weight="400" fill="#5c5c5c" text-anchor="start">Failed</text>
+<rect x="252" y="395" width="12" height="12" rx="3" fill="#fbb315"/>
+<text x="271" y="406" font-size="15" font-weight="400" fill="#5c5c5c" text-anchor="start">Blocked</text>
+<line x1="32" x2="888" y1="432" y2="432" stroke="#e7e7e7"/>
+<text x="32" y="468" font-size="18" font-weight="600" fill="#0b0b0b" text-anchor="start">Defect severity</text>
+<text x="32" y="504" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="start">Critical</text>
+<path d="M130 489h460.3a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-460.3z" fill="#dc3c3d"/>
+<text x="604.3" y="504" font-size="16" font-weight="600" fill="#0b0b0b" text-anchor="start">5</text>
+<text x="32" y="540" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="start">Major</text>
+<path d="M130 525h646.0a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-646.0z" fill="#f18a59"/>
+<text x="790.0" y="540" font-size="16" font-weight="600" fill="#0b0b0b" text-anchor="start">7</text>
+<text x="32" y="576" font-size="15" font-weight="400" fill="#0b0b0b" text-anchor="start">Minor</text>
+<path d="M130 561h88.9a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-88.9z" fill="#fbb315"/>
+<text x="232.9" y="576" font-size="16" font-weight="600" fill="#0b0b0b" text-anchor="start">1</text>
+</svg>
