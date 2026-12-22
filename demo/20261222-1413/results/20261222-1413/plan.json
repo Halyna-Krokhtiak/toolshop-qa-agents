@@ -1,0 +1,17 @@
+{
+  "runId": "20261222-1413",
+  "mode": "demo",
+  "browser": "Microsoft Edge",
+  "viewport": "1440x900",
+  "requirementIds": ["REQ-CATALOG-902"],
+  "benchmarkSha256": null,
+  "assignments": { "with-bugs": ["TC-CATALOG-903"] },
+  "limitations": [
+    "Check of the links between Jira and Qase, not a test of the shop: the QA Lead chose a requirement that had already failed on with-bugs in demo run 20261221-1601.",
+    "The case was not run on clean.",
+    "Its results are not part of the project's figures.",
+    "Signed-in behaviour was not verified.",
+    "One browser and one desktop viewport; mobile and tablet layouts were not checked.",
+    "The database is public and shared: products can change between runs."
+  ]
+}

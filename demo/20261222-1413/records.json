@@ -1,0 +1,6 @@
+{
+  "runId": "20261222-1413",
+  "archived": false,
+  "jira": { "epic": "KAN-56", "requirements": { "REQ-CATALOG-902": "KAN-58" }, "bugs": { "BUG-902": "KAN-60" } },
+  "qase": { "suite": 7, "testCases": { "TC-CATALOG-903": 47 }, "runs": { "with-bugs": 6 } }
+}

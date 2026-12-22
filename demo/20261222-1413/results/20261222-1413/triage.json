@@ -1,0 +1,9 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-903",
+    "environment": "with-bugs",
+    "classification": "Defect",
+    "bugIds": ["BUG-902"],
+    "rationale": "The requirement is valid. With \"Name (A - Z)\" selected, the products are listed from Z to A on pages 1 and 2, in both attempts."
+  }
+]

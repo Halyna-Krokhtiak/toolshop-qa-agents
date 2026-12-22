@@ -1,0 +1,58 @@
+[
+  {
+    "testCaseId": "TC-CATALOG-903",
+    "requirementId": "REQ-CATALOG-902",
+    "environment": "with-bugs",
+    "role": "Guest",
+    "status": "Fail",
+    "attempts": 2,
+    "blockedBy": null,
+    "steps": [
+      {
+        "number": 1,
+        "expected": "The home page shows a list of products, the \"Sort\" list and page controls with at least pages 1 and 2",
+        "actual": "The home page shows 9 products (the first is \"Combination Pliers\"), the sort list with the heading \"Sorth\" and page controls with pages 1, 2 and 3",
+        "status": "Pass"
+      },
+      {
+        "number": 2,
+        "expected": "\"Name (A - Z)\" is selected in the \"Sort\" list and page 1 of the products is shown",
+        "actual": "\"Name (A - Z)\" is selected in the sort list, the product list has changed and page 1 is the current page",
+        "status": "Pass"
+      },
+      {
+        "number": 3,
+        "expected": "Every name on page 1, from the second to the last, is the same as the name before it or comes after it in alphabetical order",
+        "actual": "Page 1 shows: Wood Saw, Thor Hammer, Slip Joint Pliers, Sledgehammer, Sheet Sander, Random Orbit Sander, Pliers, Phillips Screwdriver, Open-end Spanners (Set). Every name from the second to the last comes before the previous one in alphabetical order. LAST_1 is \"Open-end Spanners (Set)\"",
+        "status": "Fail"
+      },
+      {
+        "number": 4,
+        "expected": "Page 2 is the current page in the page controls and its products are shown",
+        "actual": "Page 2 is the current page in the page controls and 9 products are shown, the first is \"Mini Screwdriver\"",
+        "status": "Pass"
+      },
+      {
+        "number": 5,
+        "expected": "Every name on page 2, from the second to the last, is the same as the name before it or comes after it in alphabetical order",
+        "actual": "Page 2 shows: Mini Screwdriver, Long Nose Pliers, Hammer, Court Hammer, Cordless Drill 24V, Cordless Drill 20V, Cordless Drill 18V, Cordless Drill 12V, Combination Pliers. Every name from the second to the last comes before the previous one in alphabetical order. FIRST_2 is \"Mini Screwdriver\"",
+        "status": "Fail"
+      },
+      {
+        "number": 6,
+        "expected": "FIRST_2 is the same as LAST_1 or comes after it in alphabetical order",
+        "actual": "FIRST_2 \"Mini Screwdriver\" comes before LAST_1 \"Open-end Spanners (Set)\" in alphabetical order",
+        "status": "Fail"
+      }
+    ],
+    "evidence": [
+      "evidence/20261222-1413_with-bugs_TC-CATALOG-903_step3.png",
+      "evidence/20261222-1413_with-bugs_TC-CATALOG-903_step6.png",
+      "evidence/20261222-1413_with-bugs_TC-CATALOG-903_step3_attempt2.png",
+      "evidence/20261222-1413_with-bugs_TC-CATALOG-903_step6_attempt2.png"
+    ],
+    "startedAt": "2026-12-22T12:15:33Z",
+    "finishedAt": "2026-12-22T12:16:13Z",
+    "notes": "Same product names in the same order in both attempts: with \"Name (A - Z)\" selected the names run from Z to A across pages 1 and 2. Outside the expected results: the heading of the sort list reads \"Sorth\" and the search button reads \"Serch\"; some product names are aligned to the right of the card and others to the left."
+  }
+]
