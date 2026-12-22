@@ -2,9 +2,9 @@
 
 AI agents test a web shop from requirements to bug reports, in a real browser. A person owns the strategy and has the final word on every defect.\
 **39 requirements · 86 test cases assigned across two versions, 81 executed and 5 blocked · 13 defects**\
-Video: [QA - AI Agents Demo](https://youtu.be/VblvzYDegb0)
+Video: [QA process run by AI agents](https://youtu.be/VblvzYDegb0)
 
-[![Watch the demo video on YouTube](https://img.youtube.com/vi/VblvzYDegb0/sddefault.jpg)](https://youtu.be/VblvzYDegb0)
+[![Watch the demo video on YouTube](https://img.youtube.com/vi/VblvzYDegb0/maxresdefault.jpg)](https://youtu.be/VblvzYDegb0)
 
 ## My role
 
