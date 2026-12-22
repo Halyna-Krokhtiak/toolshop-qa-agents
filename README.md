@@ -42,7 +42,7 @@ flowchart TD
 
 ## Jira and Qase
 
-`sync-agent` is the only agent that writes to Jira and Qase, and it runs when the QA Lead asks for it.
+In the main process `sync-agent` is the only agent that writes to Jira and Qase, and it runs when the QA Lead asks for it.
 
 - **Jira:** requirements are Stories. Confirmed defects are Bugs, linked to their requirements.
 - **Qase:** test cases are linked to their Jira requirement. Each run and environment has its own test run with results and screenshots.
@@ -60,6 +60,17 @@ You need [Claude Code](https://code.claude.com), Node.js and Microsoft Edge. The
 3. Open `reports/<run-id>.html`.
 
 Other modes: `/qa-run` (everything), `/qa-run cart` (one module), `/qa-run execute` (existing cases only).
+
+## Demo mode
+
+`/qa-run demo` is a short run for recording a video: 2 new `catalog` requirements and 2 test cases, run on `clean` and then on `with-bugs`. The results are real, and the run pauses after each stage.
+
+- **Its own agents.** `demo-requirements-analyst`, `demo-test-case-designer` and `demo-test-executor` follow the rules of the main agents, but create their records in Jira and Qase themselves. `sync-agent` is not used.
+- **Its own files.** Each run is in `demo/<run-id>/`, with IDs from 901. Its results are not part of the figures below.
+- **The owner decides.** A failed case goes to Qase, and its bug to Jira, only after the owner's decision.
+- `demo/20261222-1413/` is not a demo run but a one-case check of the links between Jira and Qase. Its `BUG-902` is a deliberate duplicate of `BUG-901`.
+
+This mode needs Jira and Qase. The names of the author's workspaces are in `CLAUDE.md` and in the [scenario](.claude/skills/qa-run/demo.md); replace them with your own.
 
 ## Results of the full run
 
@@ -125,5 +136,6 @@ The database is public and shared, so a repeated run can give different results.
 | `docs/requirements/`, `docs/test-cases/` | Requirements and test cases by module |
 | `results/<run-id>/` | Results, triage and bug reports |
 | `evidence/` | Screenshots |
-| `.claude/agents/`, `.claude/skills/qa-run/` | The four agents and the command |
+| `.claude/agents/`, `.claude/skills/qa-run/` | The four main agents, the three demo agents and the command |
+| `demo/<run-id>/` | Files of the demo mode |
 | `scripts/` | Checks and the report generator |

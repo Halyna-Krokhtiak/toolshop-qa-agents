@@ -1,7 +1,22 @@
 node_modules/
 *.exe
+
+# Local settings and secrets
+.claude/settings.local.json
+.env*
+
+# Browser session data
+*.har
+storageState*.json
+storage-state*.json
+cookies*.json
+.playwright-mcp/
+
 # Playwright MCP working files (named screenshots are kept)
 evidence/*.yml
 evidence/*.log
 evidence/phase0_*
 evidence/page-*.png
+demo/*/evidence/*.yml
+demo/*/evidence/*.log
+demo/*/evidence/page-*.png
