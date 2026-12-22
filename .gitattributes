@@ -1,0 +1,4 @@
+# Generated files: GitHub leaves them out of the language statistics.
+reports/*.html linguist-generated
+index.html linguist-generated
+evidence/** linguist-generated
