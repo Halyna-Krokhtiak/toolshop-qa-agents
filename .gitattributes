@@ -1,4 +1,4 @@
 # Generated files: GitHub leaves them out of the language statistics.
-reports/*.html linguist-generated
-index.html linguist-generated
-evidence/** linguist-generated
+reports/*.html linguist-generated linguist-detectable=false
+index.html linguist-generated linguist-detectable=false
+evidence/** linguist-generated linguist-detectable=false
